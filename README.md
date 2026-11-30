@@ -25,7 +25,7 @@ brew install --cask chentao1006/tap/flux-monitor
 - **System Monitor**: Display CPU, memory, disk, and network usage, run terminal commands.
 - **Process Management**: View running processes and monitor resource consumption.
 - **Port Manager**: Inspect listening and active ports, trace owning processes, and release occupied ports.
-- **Firewall**: Allow or block inbound ports by source address (CIDR) with ordered macOS PF rules, and turn the firewall on or off in one click. Rules survive reboots, and outbound replies are never blocked.
+- **Firewall**: Allow or block inbound ports by source address (CIDR) with ordered macOS PF rules, turn the firewall on or off in one click, and inspect source-grouped block logs and TCP connection alerts. Rules survive reboots, and outbound replies are never blocked.
 - **Log Analysis**: Browse system logs.
 - **Configuration Management**: Edit system configuration files.
 - **LaunchAgent**: Manage macOS LaunchAgents and LaunchDaemons.
@@ -132,7 +132,13 @@ Once installed, use **Turn on firewall** / **Turn off firewall** at the top of t
 
 ### What gets installed
 
-Installation places the helper at `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf`, adds a scoped sudoers rule in `/etc/sudoers.d/com_ct106_flux_monitor_pf`, and registers a LaunchDaemon that restores saved rules after reboot. For every blocked inbound port and peer set, the helper also installs a non-quick `pass out ... keep state` rule so replies to outbound connections initiated by your Mac are not blocked.
+Installation places the PF helper at `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf` and the packet log collector at `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf-log`, adds a scoped sudoers rule in `/etc/sudoers.d/com_ct106_flux_monitor_pf`, and registers LaunchDaemons that restore saved rules after reboot and collect blocked packet logs in the background. For every blocked inbound port and peer set, the helper also installs a non-quick `pass out ... keep state` rule so replies to outbound connections initiated by your Mac are not blocked.
+
+### Block log & alerts
+
+After installing or upgrading the component, PF logs packets matched by FluxMonitor inbound block rules via `pflog13`. On the **Block log** tab, the dashboard groups recorded packets by source IP, lets you sort sources by recent time, first time, or blocked packet count, drill into per-packet details, copy the IP, or create a rule directly from a log entry. Logs are stored in SQLite and retained for up to 14 days with a 64 MiB database limit, removing the oldest entries first when space is needed.
+
+Ten distinct blocked TCP connection attempts from a single IP within five minutes raise a dashboard alert, with a six-hour cooldown per IP. Packet counts include SYN retransmissions, while alert counts deduplicate retries using the endpoints and initial TCP sequence number. Existing installations upgrading from earlier versions can click **Install component** in the Block log tab (or re-run `setup.sh install`) to enable log collection.
 
 ### Manual setup from the command line
 

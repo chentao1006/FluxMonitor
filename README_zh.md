@@ -25,7 +25,7 @@ brew install --cask chentao1006/tap/flux-monitor
 - **系统概览**: 显示 CPU、内存、磁盘使用率及网络流量，运行终端命令。
 - **进程管理**: 展示运行进程及其资源消耗。
 - **端口管理**: 查看监听与活跃端口，定位占用进程并释放端口。
-- **防火墙**: 基于 macOS PF，按顺序匹配规则，按来源地址（CIDR）放行或拦截入站端口，一键启用或禁用。规则重启后自动恢复，本机主动发起的连接回包不会被拦截。
+- **防火墙**: 基于 macOS PF，按顺序匹配规则，按来源地址（CIDR）放行或拦截入站端口，一键启用或禁用，并支持查看按来源汇总的拦截日志与 TCP 连接告警。规则重启后自动恢复，本机主动发起的连接回包不会被拦截。
 - **日志分析**: 查看系统日志。
 - **配置文件管理**: 编辑并管理系统配置文件。
 - **自启服务管理**: 管理 macOS 的 LaunchAgents 与 LaunchDaemons 服务。
@@ -130,7 +130,13 @@ chmod +x deploy.sh
 
 ### 安装内容
 
-安装会放置 `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf`，写入受限的 `/etc/sudoers.d/com_ct106_flux_monitor_pf` 规则，并注册用于开机恢复规则的 LaunchDaemon。针对入站拒绝规则覆盖的本机端口与远端地址，管理组件会自动生成非 quick 的 `pass out ... keep state` 规则，确保本机主动出站请求的回包不被拦截。
+安装会放置 PF 管理组件 `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf` 与拦截日志采集组件 `/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf-log`，写入受限的 `/etc/sudoers.d/com_ct106_flux_monitor_pf` 规则，并注册用于开机恢复规则与后台采集拦截日志的 LaunchDaemon。针对入站拒绝规则覆盖的本机端口与远端地址，管理组件会自动生成非 quick 的 `pass out ... keep state` 规则，确保本机主动出站请求的回包不被拦截。
+
+### 拦截日志与告警
+
+安装或升级管理组件后，PF 会通过 `pflog13` 记录命中本应用入站拒绝规则的包头信息。在防火墙页面的 **拦截日志** 标签页中，面板按来源 IP 汇总拦截包数、首次和最近时间，支持按最近时间、首次时间或拦截包数排序，点击 IP 可查看逐包明细、复制来源地址或直接基于日志创建规则。日志保存在 SQLite 中，最多保留 14 天，数据库上限为 64 MiB，达到容量上限时优先清理最早记录。
+
+同一来源 IP 在 5 分钟内达到 10 次不同的被拒 TCP 连接尝试时，面板会记录一条告警，6 小时内同一来源只提醒一次。同一次连接的 SYN 重传会计入拦截包数，但告警按地址、端口和 TCP 初始序列号去重。从早期版本升级的用户可在拦截日志页点击 **安装组件**（或重新运行 `setup.sh install`）以启用日志采集。
 
 ### 命令行手动安装
 
