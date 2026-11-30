@@ -208,7 +208,7 @@ def blocked_prefixes(rules):
 
 
 def discover_interfaces():
-    interfaces = sorted(name for _, name in socket.if_nameindex() if not name.startswith("lo"))
+    interfaces = sorted(name for _, name in socket.if_nameindex() if not name.startswith(("lo", "pflog")))
     if not all(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.-]{0,14}", name) for name in interfaces):
         raise RuntimeError("unsupported PF destination interface")
     return interfaces
@@ -261,7 +261,7 @@ def render(value):
                 # Leaving out quick lets later system rules still decide on outgoing traffic.
                 for statement in (
                     f"pass out on ! lo0 proto {proto} from {local} to <{name}> keep state",
-                    f"block drop in quick on ! lo0 proto {proto} from <{name}> to {local}",
+                    f"block drop in log (to pflog13) quick on ! lo0 proto {proto} from <{name}> to {local}",
                 ):
                     label = "fm_" + digest(statement)[:20]
                     filters.append(f'{statement} label "{label}"')
@@ -444,6 +444,9 @@ def main():
             if len(data) > LIMIT:
                 raise Invalid("request_size")
             request = json.loads(data)
+            if isinstance(request, dict) and request.get("action") in ("logs", "alerts"):
+                reader = Path(__file__).with_name(Path(__file__).name + "-log")
+                return subprocess.run([str(reader), "query", str(DATA)], input=data, timeout=15).returncode
         result = handle(request, restore)
         if not restore:
             print(json.dumps(result))

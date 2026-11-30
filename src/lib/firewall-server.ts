@@ -5,6 +5,8 @@ import fs from 'fs';
 import path from 'path';
 import { verifySessionToken } from './auth';
 import { getConfig } from './config';
+import { parseFirewallReadQuery } from './firewall-log-query';
+import { isFirewallLogPage } from './firewall-logs';
 import {
   FIREWALL_LIMITS,
   extractClientIp,
@@ -311,7 +313,7 @@ function isSudoPermissionError(stderr: string): boolean {
   );
 }
 
-function classifyHelperResult(result: HelperExecResult): Response {
+function classifyHelperResult(result: HelperExecResult, expectLogs: boolean): Response {
   if (result.spawnErrorCode === 'ENOENT') {
     return errorResponse('setup_required', 503);
   }
@@ -333,6 +335,11 @@ function classifyHelperResult(result: HelperExecResult): Response {
   }
 
   if (result.exitCode === 0) {
+    if (expectLogs) {
+      return isFirewallLogPage(parsedStdout)
+        ? jsonResponse(parsedStdout, 200)
+        : errorResponse('unavailable', 503);
+    }
     const parsedStatus = parseFirewallStatus(parsedStdout);
     if (parsedStatus.ok) {
       return jsonResponse(parsedStatus.value, 200);
@@ -346,6 +353,9 @@ function classifyHelperResult(result: HelperExecResult): Response {
       return errorResponse('conflict', 409);
     }
     if (record.error === 'invalid') {
+      if (expectLogs && record.detail === 'request') {
+        return errorResponse('upgrade_required', 503);
+      }
       const code = normalizeFirewallErrorCode(record.detail);
       return errorResponse(code, code === 'request_size' ? 413 : 400);
     }
@@ -380,14 +390,14 @@ export function createFirewallHandlers(overrides?: Partial<FirewallServerRuntime
         return errorResponse('setup_required', 503);
       }
       const result = await runtime.execHelper(helperPath, [], serialized);
-      return classifyHelperResult(result);
+      return classifyHelperResult(result, payload.action === 'logs');
     }
 
     if (!runtime.helperExists(DEFAULT_HELPER_PATH)) {
       return errorResponse('setup_required', 503);
     }
     const result = await runtime.execHelper(SUDO_PATH, ['-n', '--', DEFAULT_HELPER_PATH], serialized);
-    return classifyHelperResult(result);
+    return classifyHelperResult(result, payload.action === 'logs');
   }
 
   async function GET(request: Request): Promise<Response> {
@@ -395,7 +405,8 @@ export function createFirewallHandlers(overrides?: Partial<FirewallServerRuntime
     if (authError) {
       return authError;
     }
-    return invokeHelper({ action: 'status' });
+    const query = parseFirewallReadQuery(new URL(request.url).searchParams);
+    return query ? invokeHelper(query) : errorResponse('invalid_request', 400);
   }
 
   async function PUT(request: Request): Promise<Response> {

@@ -64,7 +64,7 @@ try {
     }
   }
 
-  const pythonTests = ['firewall_helper_tests.py'];
+  const pythonTests = ['firewall_helper_tests.py', 'firewall_log_tests.py'];
   if (fs.existsSync(path.join(repoRoot, 'tests', 'firewall_locale_test.py'))) {
     pythonTests.push('firewall_locale_test.py');
   }

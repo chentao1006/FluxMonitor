@@ -1,0 +1,346 @@
+#!/usr/bin/python3 -I
+"""Capture packet metadata from the FluxMonitor PF rules and query retained events."""
+import ctypes
+import fcntl
+import ipaddress
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import socket
+import sqlite3
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import closing, contextmanager
+
+INTERFACE = "pflog13"
+DAY = 86_400_000
+RETENTION = 14 * DAY
+FILE_LIMIT = 64 * 1024 * 1024
+ATTEMPT_WINDOW = 5 * 60_000
+ALERT_THRESHOLD = 10
+COOLDOWN = 6 * 3_600_000
+PAGE = 50
+HEARTBEAT = 5
+DB_NAME = "blocked.sqlite3"
+
+
+class Invalid(ValueError):
+    pass
+
+
+def now_ms():
+    return time.time_ns() // 1_000_000
+
+
+def ensure_interface():
+    try:
+        socket.if_nametoindex(INTERFACE)
+    except OSError:
+        result = subprocess.run(["/sbin/ifconfig", INTERFACE, "create"], capture_output=True)
+        if result.returncode:
+            socket.if_nametoindex(INTERFACE)  # Another process may have created it.
+    subprocess.run(["/sbin/ifconfig", INTERFACE, "up"], check=True)
+
+
+class Timeval(ctypes.Structure):
+    _fields_ = [("sec", ctypes.c_long), ("usec", ctypes.c_int32)]
+
+
+class PacketHeader(ctypes.Structure):
+    _fields_ = [("ts", Timeval), ("captured", ctypes.c_uint32), ("length", ctypes.c_uint32)]
+
+
+@contextmanager
+def capture():
+    ensure_interface()
+    lib = ctypes.CDLL("/usr/lib/libpcap.A.dylib")
+    handle_type = ctypes.c_void_p
+    error = ctypes.create_string_buffer(256)
+    lib.pcap_open_live.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_char_p]
+    lib.pcap_open_live.restype = handle_type
+    handle = lib.pcap_open_live(INTERFACE.encode(), 65535, 0, 100, error)
+    if not handle:
+        raise RuntimeError(error.value.decode(errors="replace"))
+    try:
+        lib.pcap_close.argtypes = [handle_type]
+        lib.pcap_datalink.argtypes = [handle_type]
+        lib.pcap_setnonblock.argtypes = [handle_type, ctypes.c_int, ctypes.c_char_p]
+        lib.pcap_get_selectable_fd.argtypes = [handle_type]
+        lib.pcap_geterr.argtypes = [handle_type]
+        lib.pcap_geterr.restype = ctypes.c_char_p
+        hdr = ctypes.POINTER(PacketHeader)
+        buf = ctypes.POINTER(ctypes.c_ubyte)
+        lib.pcap_next_ex.argtypes = [handle_type, ctypes.POINTER(hdr), ctypes.POINTER(buf)]
+        if lib.pcap_datalink(handle) != 117:  # DLT_PFLOG
+            raise RuntimeError("unexpected capture link type")
+        if lib.pcap_setnonblock(handle, 1, error) != 0:
+            raise RuntimeError(error.value.decode(errors="replace"))
+        fd = lib.pcap_get_selectable_fd(handle)
+        if fd < 0:
+            raise RuntimeError("no selectable packet capture descriptor")
+
+        def read_packet():
+            header, data = hdr(), buf()
+            result = lib.pcap_next_ex(handle, ctypes.byref(header), ctypes.byref(data))
+            if result == 0:
+                return None
+            if result != 1:
+                raise RuntimeError(lib.pcap_geterr(handle).decode(errors="replace"))
+            meta = header.contents
+            return meta.ts.sec * 1000 + meta.ts.usec // 1000, ctypes.string_at(data, meta.captured)
+
+        yield fd, read_packet
+    finally:
+        lib.pcap_close(handle)
+
+
+def decode(frame, anchor):
+    # Darwin's pfloghdr has 61 significant bytes and a 4-byte-aligned IP header.
+    if len(frame) < 64 or frame[0] < 61 or frame[2] != 1 or frame[60] != 1:
+        return None
+    name = anchor.rsplit("/", 1)[-1].encode()
+    if frame[20:36].split(b"\0", 1)[0] not in (name[:15], name[:16]):
+        return None
+    ip = frame[(frame[0] + 3) & ~3:]
+    if not ip:
+        return None
+    version = ip[0] >> 4
+    if version == 4 and len(ip) >= 20 and frame[1] == socket.AF_INET:
+        src, dst = ip[12:16], ip[16:20]
+        offset, proto = (ip[0] & 15) * 4, ip[9]
+        if offset < 20:
+            return None
+        fragment = int.from_bytes(ip[6:8], "big") & 0x1fff
+    elif version == 6 and len(ip) >= 40 and frame[1] == socket.AF_INET6:
+        src, dst, offset, proto, fragment = ip[8:24], ip[24:40], 40, ip[6], 0
+        while proto in (0, 43, 44, 51, 60):  # Hop-by-hop, routing, fragment, AH, options
+            if offset + 2 > len(ip):
+                break
+            nxt, size = ip[offset], ip[offset + 1]
+            if proto == 44:
+                if offset + 8 > len(ip):
+                    break
+                fragment = int.from_bytes(ip[offset + 2:offset + 4], "big") >> 3
+                step = 8
+            elif proto == 51:
+                step = (size + 2) * 4
+            else:
+                step = (size + 1) * 8
+            offset += step
+            proto = nxt
+            if fragment:
+                break
+    else:
+        return None
+    protocol = {6: "tcp", 17: "udp"}.get(proto, "other")
+    sport = dport = seq = None
+    if not fragment and protocol in ("tcp", "udp") and len(ip) >= offset + 4:
+        sport, dport = struct.unpack_from("!HH", ip, offset)
+        if proto == 6 and len(ip) >= offset + 14 and ip[offset + 13] & 0x12 == 2:
+            seq = struct.unpack_from("!I", ip, offset + 4)[0]
+    return (str(ipaddress.ip_address(src)), sport, str(ipaddress.ip_address(dst)), dport, protocol, seq)
+
+
+def database(directory, limit=FILE_LIMIT):
+    db = sqlite3.connect(directory / DB_NAME, timeout=5)
+    db.execute("PRAGMA auto_vacuum=FULL")
+    db.execute("PRAGMA journal_mode=DELETE")
+    page_size = db.execute("PRAGMA page_size").fetchone()[0]
+    db.execute("PRAGMA max_page_count=%d" % (limit // page_size))
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS packets(
+            at INTEGER NOT NULL, ip TEXT NOT NULL, sport INTEGER, destination TEXT NOT NULL,
+            dport INTEGER, protocol TEXT NOT NULL, seq INTEGER, attempt INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS packet_time ON packets(at);
+        CREATE INDEX IF NOT EXISTS packet_ip_time ON packets(ip,at);
+        CREATE INDEX IF NOT EXISTS packet_syn ON packets(ip,sport,destination,dport,seq,at) WHERE seq IS NOT NULL;
+        CREATE INDEX IF NOT EXISTS packet_attempt ON packets(ip,at) WHERE attempt=1;
+        CREATE TABLE IF NOT EXISTS alerts(
+            id INTEGER PRIMARY KEY AUTOINCREMENT, ip TEXT NOT NULL, attempts INTEGER NOT NULL, at INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS alert_source ON alerts(ip,at);
+    """)
+    return db
+
+
+def expire(db, now):
+    for table in ("packets", "alerts"):
+        while True:
+            with db:
+                deleted = db.execute(
+                    f"DELETE FROM {table} WHERE rowid IN (SELECT rowid FROM {table} WHERE at < ? LIMIT 1024)",
+                    (now - RETENTION,)).rowcount
+            if deleted < 1024:
+                break
+
+
+def make_room(db):
+    maximum = db.execute("PRAGMA max_page_count").fetchone()[0]
+    # Keep space for one 128-packet transaction before SQLite's hard limit.
+    while db.execute("PRAGMA page_count").fetchone()[0] > maximum * 0.90:
+        with db:
+            removed = db.execute("DELETE FROM packets WHERE rowid IN "
+                                 "(SELECT rowid FROM packets ORDER BY at,rowid LIMIT 512)").rowcount
+            if not removed:
+                removed = db.execute("DELETE FROM alerts WHERE id IN "
+                                     "(SELECT id FROM alerts ORDER BY id LIMIT 128)").rowcount
+            if not removed:
+                break
+
+
+def record(db, batch):
+    make_room(db)
+    with db:
+        for at, (ip, sport, dst, dport, proto, seq) in batch:
+            attempt = seq is not None and not db.execute(
+                "SELECT 1 FROM packets WHERE ip=? AND sport=? AND destination=? AND dport=? AND seq=? "
+                "AND at>=? LIMIT 1", (ip, sport, dst, dport, seq, at - RETENTION)).fetchone()
+            db.execute("INSERT INTO packets VALUES (?,?,?,?,?,?,?,?)", (at, ip, sport, dst, dport, proto, seq, attempt))
+            if not attempt or db.execute(
+                "SELECT 1 FROM alerts WHERE ip=? AND at>? LIMIT 1", (ip, at - COOLDOWN)).fetchone():
+                continue
+            count = db.execute("SELECT count(*) FROM packets WHERE attempt=1 AND ip=? AND at BETWEEN ? AND ?",
+                               (ip, at - ATTEMPT_WINDOW, at)).fetchone()[0]
+            if count >= ALERT_THRESHOLD:
+                db.execute("INSERT INTO alerts(ip,attempts,at) VALUES (?,?,?)", (ip, count, at))
+
+
+def write_state(directory, started, active):
+    fd, name = tempfile.mkstemp(dir=directory, prefix=".capture-")
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump({"startedAt": started, "active": active, "heartbeatAt": now_ms()}, f)
+        os.replace(name, directory / "capture.json")
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+def collect(directory, anchor):
+    os.umask(0o077)
+    with (directory / "capture.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        started, stopping = None, False
+
+        def stop(*_):
+            nonlocal stopping
+            stopping = True
+
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        try:
+            with closing(database(directory)) as db, capture() as (fd, read_packet):
+                started = now_ms()
+                write_state(directory, started, True)
+                deadline = time.monotonic() + HEARTBEAT
+                expire(db, started)
+                while not stopping:
+                    batch = []
+                    for _ in range(128):
+                        packet = read_packet()
+                        if packet is None:
+                            break
+                        at, frame = packet
+                        meta = decode(frame, anchor)
+                        if meta:
+                            batch.append((at, meta))
+                    if batch:
+                        record(db, batch)
+                    if packet is None:
+                        # libpcap may hold buffered records even when BPF has no new data.
+                        select.select([fd], [], [], min(0.5, max(0, deadline - time.monotonic())))
+                    if time.monotonic() >= deadline:
+                        expire(db, now_ms())
+                        write_state(directory, started, True)
+                        deadline = time.monotonic() + HEARTBEAT
+        finally:
+            if started is not None:
+                write_state(directory, started, False)
+
+
+def validate(request):
+    if not isinstance(request, dict):
+        raise Invalid()
+    if request.get("action") == "alerts" and set(request) <= {"action", "after"}:
+        key, maximum = "after", 2**63 - 1
+    elif request.get("action") == "logs" and set(request) <= {"action", "ip", "offset"}:
+        key, maximum = "offset", 2**31 - 1
+        if "ip" in request:
+            try:
+                if not isinstance(request["ip"], str) or "%" in request["ip"]:
+                    raise Invalid()
+                request["ip"] = str(ipaddress.ip_address(request["ip"]))
+            except ValueError:
+                raise Invalid() from None
+    else:
+        raise Invalid()
+    if type(request.get(key, 0)) is not int or not 0 <= request.get(key, 0) <= maximum:
+        raise Invalid()
+
+
+def query(directory, request, now=None):
+    validate(request)
+    now = now_ms() if now is None else now
+    try:
+        state = json.loads((directory / "capture.json").read_text())
+    except FileNotFoundError:
+        state = {}
+    path = directory / DB_NAME
+    active = state.get("active") is True and 0 <= now - state["heartbeatAt"] < 3 * HEARTBEAT * 1000
+    result = {"active": active, "startedAt": state.get("startedAt"), "sources": [], "details": [],
+              "hasMore": False, "alerts": []}
+    alerts_only = request["action"] == "alerts"
+    if not path.is_file():
+        return {"alerts": [], "hasMore": False} if alerts_only else result
+
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=5)) as db:
+        cutoff = now - RETENTION
+        db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
+        alert_cols = "SELECT id, ip, attempts, at FROM alerts"
+        if alerts_only:
+            rows = list(db.execute(alert_cols + " WHERE at>=? AND id>? ORDER BY id LIMIT ?",
+                                   (cutoff, request.get("after", 0), PAGE + 1)))
+            return {"alerts": [dict(row) for row in rows[:PAGE]], "hasMore": len(rows) > PAGE}
+        result["alerts"] = [dict(row) for row in db.execute(
+            alert_cols + " WHERE at>=? ORDER BY id DESC LIMIT 10", (cutoff,))]
+        offset = request.get("offset", 0)
+        if "ip" in request:
+            target = "details"
+            rows = db.execute("SELECT at, sport AS sourcePort, destination, dport AS destinationPort, protocol "
+                              "FROM packets WHERE ip=? AND at>=? ORDER BY at DESC,rowid DESC LIMIT ? OFFSET ?",
+                              (request["ip"], cutoff, PAGE + 1, offset))
+        else:
+            target = "sources"
+            rows = db.execute("SELECT ip,count(*) AS packets,min(at) AS firstAt,max(at) AS lastAt FROM packets "
+                              "WHERE at>=? GROUP BY ip ORDER BY packets DESC,ip LIMIT ? OFFSET ?",
+                              (cutoff, PAGE + 1, offset))
+        page = list(rows)
+        result[target] = [dict(row) for row in page[:PAGE]]
+        result["hasMore"] = len(page) > PAGE
+    return result
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 3 and args[0] == "collect":
+        collect(Path(args[1]), args[2])
+    elif len(args) == 2 and args[0] == "query":
+        try:
+            raw = sys.stdin.buffer.read(1025)
+            if len(raw) > 1024:
+                raise Invalid()
+            print(json.dumps(query(Path(args[1]), json.loads(raw))))
+        except (Invalid, UnicodeError, json.JSONDecodeError):
+            print('{"error":"invalid","detail":"request"}')
+            return 1
+    else:
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
