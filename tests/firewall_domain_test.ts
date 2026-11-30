@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { signSessionToken, verifySessionToken } from '../src/lib/auth';
+import { sortBlockedSources, type SourceSummary } from '../src/lib/firewall-logs';
 import {
   createBlankRule,
   extractClientIp,
@@ -253,4 +254,40 @@ test('auth helper signs and verifies HS256 session tokens', async () => {
       process.env.JWT_SECRET = prevSecret;
     }
   }
+});
+
+test('sortBlockedSources sorts by recent time, first time, and packet count with deterministic tie-breakers', () => {
+  const sample: SourceSummary[] = [
+    { ip: '198.51.100.20', packets: 5, firstAt: 200, lastAt: 500 },
+    { ip: '198.51.100.10', packets: 12, firstAt: 100, lastAt: 400 },
+    { ip: '198.51.100.30', packets: 12, firstAt: 300, lastAt: 400 },
+    { ip: '198.51.100.05', packets: 3, firstAt: 100, lastAt: 600 },
+  ];
+  const originalOrder = sample.map((item) => item.ip);
+
+  assert.deepEqual(
+    sortBlockedSources(sample, 'lastAt', 'desc').map((item) => item.ip),
+    ['198.51.100.05', '198.51.100.20', '198.51.100.10', '198.51.100.30']
+  );
+  assert.deepEqual(
+    sortBlockedSources(sample, 'lastAt', 'asc').map((item) => item.ip),
+    ['198.51.100.10', '198.51.100.30', '198.51.100.20', '198.51.100.05']
+  );
+  assert.deepEqual(
+    sortBlockedSources(sample, 'firstAt', 'asc').map((item) => item.ip),
+    ['198.51.100.05', '198.51.100.10', '198.51.100.20', '198.51.100.30']
+  );
+  assert.deepEqual(
+    sortBlockedSources(sample, 'firstAt', 'desc').map((item) => item.ip),
+    ['198.51.100.30', '198.51.100.20', '198.51.100.05', '198.51.100.10']
+  );
+  assert.deepEqual(
+    sortBlockedSources(sample, 'packets', 'desc').map((item) => item.ip),
+    ['198.51.100.10', '198.51.100.30', '198.51.100.20', '198.51.100.05']
+  );
+  assert.deepEqual(
+    sortBlockedSources(sample, 'packets', 'asc').map((item) => item.ip),
+    ['198.51.100.05', '198.51.100.20', '198.51.100.10', '198.51.100.30']
+  );
+  assert.deepEqual(sample.map((item) => item.ip), originalOrder);
 });

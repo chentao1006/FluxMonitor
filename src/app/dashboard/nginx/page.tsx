@@ -682,7 +682,7 @@ export default function NginxDashboard() {
                 disabled={isLogAnalyzing || !nginxLogs}
                 style={{ color: 'var(--color-success)', background: 'var(--color-primary-light)', fontSize: '0.7rem' }}
               >
-                <Sparkles size={12} style={{ marginRight: '0.3rem' }} />
+                <Sparkles size={12} />
                 {t.nginx.aiAnalyzeLogs}
               </button>
               <div className="tabs" style={{ background: 'var(--color-surface-bg)', padding: '0.2rem', borderRadius: 'var(--radius-md)', display: 'flex', gap: '0.2rem', border: '1px solid var(--color-surface-border)' }}>
@@ -842,7 +842,7 @@ export default function NginxDashboard() {
                   disabled={siteLoading || isAiAnalyzing || !siteContent}
                   style={{ color: 'var(--color-success)', background: 'var(--color-primary-light)', height: '32px' }}
                 >
-                  <Sparkles size={14} style={{ marginRight: '0.4rem' }} className={isAiAnalyzing ? 'animate-pulse' : ''} />
+                  <Sparkles size={14} className={isAiAnalyzing ? 'animate-pulse' : ''} />
                   {isAiAnalyzing ? t.common.analyzing : t.nginx.aiAudit}
                 </button>
                 <button
@@ -851,7 +851,7 @@ export default function NginxDashboard() {
                   disabled={siteLoading || isAiEditing || !siteContent}
                   style={{ color: 'var(--color-primary)', background: 'var(--color-primary-light)', height: '32px' }}
                 >
-                  <Wand2 size={14} style={{ marginRight: '0.4rem' }} />
+                  <Wand2 size={14} />
                   {t.common.aiAdjust}
                 </button>
                 <button className="btn btn-ghost btn-sm" style={{ height: '32px' }} onClick={() => setEditingSite(null)}>&times;</button>

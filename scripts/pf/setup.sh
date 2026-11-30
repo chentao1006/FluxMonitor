@@ -6,6 +6,8 @@ HELPER_SRC="${SCRIPT_DIR}/fluxmonitor-pf"
 HELPER_DST="/Library/PrivilegedHelperTools/com.ct106.flux-monitor-pf"
 PLIST_LABEL="com.ct106.flux-monitor-pf"
 PLIST_DST="/Library/LaunchDaemons/${PLIST_LABEL}.plist"
+CAPTURE_LABEL="${PLIST_LABEL}-log"
+CAPTURE_PLIST="/Library/LaunchDaemons/${CAPTURE_LABEL}.plist"
 LOG_PATH="/var/log/${PLIST_LABEL}.log"
 SUDOERS_DST="/etc/sudoers.d/com_ct106_flux_monitor_pf"
 DATA_DIR="/var/db/${PLIST_LABEL}"
@@ -127,7 +129,7 @@ do_install() {
         echo "Error: --purge is only valid with uninstall." >&2
         exit 2
     fi
-    if [[ ! -f "${HELPER_SRC}" ]]; then
+    if [[ ! -f "${HELPER_SRC}" || ! -f "${HELPER_SRC}-log" ]]; then
         echo "Error: bundled helper not found at ${HELPER_SRC}" >&2
         exit 1
     fi
@@ -195,6 +197,7 @@ PY
     fi
 
     install -d -o root -g wheel -m 0755 "/Library/PrivilegedHelperTools"
+    install -o root -g wheel -m 0755 "${HELPER_SRC}-log" "${HELPER_DST}-log"
     install -o root -g wheel -m 0755 "${HELPER_SRC}" "${HELPER_DST}"
 
     install -d -o root -g wheel -m 0700 "${DATA_DIR}"
@@ -256,7 +259,10 @@ PLIST
     chmod 0644 "${tmp_plist}"
     mv "${tmp_plist}" "${PLIST_DST}"
 
+    /bin/launchctl bootout "system/${CAPTURE_LABEL}" 2>/dev/null || true
     /bin/launchctl bootout "system/${PLIST_LABEL}" 2>/dev/null || true
+    install -o root -g wheel -m 0644 "${SCRIPT_DIR}/com.ct106.flux-monitor-pf-log.plist" "${CAPTURE_PLIST}"
+    /bin/launchctl bootstrap system "${CAPTURE_PLIST}"
     "${HELPER_DST}" --restore
     /bin/launchctl bootstrap system "${PLIST_DST}"
 
@@ -274,8 +280,9 @@ do_uninstall() {
         exit 2
     fi
 
+    /bin/launchctl bootout "system/${CAPTURE_LABEL}" 2>/dev/null || true
     /bin/launchctl bootout "system/${PLIST_LABEL}" 2>/dev/null || true
-    rm -f "${SUDOERS_DST}" "${HELPER_DST}" "${PLIST_DST}"
+    rm -f "${SUDOERS_DST}" "${HELPER_DST}" "${PLIST_DST}" "${HELPER_DST}-log" "${CAPTURE_PLIST}"
 
     if [[ -f "${TOKEN_FILE}" ]]; then
         local token
@@ -297,6 +304,11 @@ do_uninstall() {
 }
 
 do_status() {
+    if /bin/launchctl print "system/${CAPTURE_LABEL}" >/dev/null 2>&1; then
+        echo "Packet log collector: loaded"
+    else
+        echo "Packet log collector: not loaded"
+    fi
     if [[ -x "${HELPER_DST}" ]]; then
         if [[ -f "${HELPER_SRC}" ]]; then
             if cmp -s "${HELPER_SRC}" "${HELPER_DST}"; then

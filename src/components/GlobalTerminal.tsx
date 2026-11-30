@@ -532,10 +532,10 @@ export default function GlobalTerminal() {
                 >
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={addDraftQuickCommand}>
-                      <Plus size={14} style={{ marginRight: 4 }} /> {t.monitor.quickCommandAdd}
+                      <Plus size={14} /> {t.monitor.quickCommandAdd}
                     </button>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={resetDraftQuickCommands}>
-                      <RotateCcw size={14} style={{ marginRight: 4 }} /> {t.monitor.quickCommandReset}
+                      <RotateCcw size={14} /> {t.monitor.quickCommandReset}
                     </button>
                   </div>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -556,7 +556,7 @@ export default function GlobalTerminal() {
                       onClick={() => saveQuickCommands(draftQuickCommands, true)}
                       disabled={isSavingQuickCommands}
                     >
-                      <Save size={14} style={{ marginRight: 4 }} /> {isSavingQuickCommands ? t.common.saving : t.monitor.quickCommandDone}
+                      <Save size={14} /> {isSavingQuickCommands ? t.common.saving : t.monitor.quickCommandDone}
                     </button>
                   </div>
                 </div>
@@ -671,7 +671,7 @@ export default function GlobalTerminal() {
                 onClick={(e) => stopCommand(e)}
                 style={{ width: '100px' }}
               >
-                <Square size={16} fill="white" style={{ marginRight: '6px' }} /> {t.common.stop}
+                <Square size={16} fill="white" /> {t.common.stop}
               </button>
             ) : (
               <button 

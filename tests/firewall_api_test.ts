@@ -477,3 +477,50 @@ test('FLUX_PF_HELPER fails closed for empty/relative paths and default sudo mode
     fixture.restoreEnv();
   }
 });
+
+test('only authorized, validated log reads reach the helper and return their own response shape', async () => {
+  const fixture = setupFixture();
+  try {
+    const token = await signSessionToken('admin', '1h');
+    const page = {
+      active: true, startedAt: 100, hasMore: true, sources: [],
+      details: [{ at: 200, sourcePort: 54321, destination: '2001:db8::2', destinationPort: 80, protocol: 'tcp' }],
+      alerts: [{ id: 1, ip: '2001:db8::1', attempts: 10, at: 200 }],
+    };
+    const seen: unknown[] = [];
+    let stdout = JSON.stringify(page);
+    let exitCode = 0;
+    const { GET } = createFirewallHandlers({
+      execHelper: async (_cmd, _args, stdin) => {
+        seen.push(JSON.parse(stdin));
+        return { exitCode, stdout, stderr: '' };
+      },
+    });
+    function request(query: string, authenticated = true) {
+      return new Request('http://localhost/api/firewall?' + query, {
+        headers: authenticated ? { cookie: `token=${token}` } : {},
+      });
+    }
+    assert.equal((await GET(request('view=logs', false))).status, 401);
+    for (const query of ['view=logs&ip=bad', 'view=logs&ip=192.0.2.1%2F24', 'view=logs&offset=-5',
+      'view=logs&offset=99999999999', 'view=logs&ip=::1&ip=::2', 'view=logs&other=1']) {
+      assert.equal((await GET(request(query))).status, 400);
+    }
+    assert.equal(seen.length, 0);
+    const result = await GET(request('view=logs&ip=2001:db8::1&offset=50'));
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await result.json(), page);
+    assert.deepEqual(seen, [{ action: 'logs', ip: '2001:db8::1', offset: 50 }]);
+
+    stdout = JSON.stringify({ ...page, details: [{ ...page.details[0], at: 'broken' }] });
+    assert.equal((await GET(request('view=logs'))).status, 503);
+    stdout = JSON.stringify({ error: 'invalid', detail: 'request' });
+    exitCode = 1;
+    const legacy = await GET(request('view=logs'));
+    assert.equal(legacy.status, 503);
+    assert.deepEqual(await legacy.json(), { error: 'upgrade_required' });
+  } finally {
+    fixture.restoreEnv();
+  }
+});

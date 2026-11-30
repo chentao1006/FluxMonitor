@@ -327,7 +327,7 @@ const NodeEditor: React.FC<NodeEditorProps> = ({ node, onChange, isRoot, t }) =>
             onChange({ ...node, value: newList });
           }}
         >
-          <Plus size={14} style={{ marginRight: '4px' }} /> {t.launchagent.addKey || 'Add Key'}
+          <Plus size={14} /> {t.launchagent.addKey || 'Add Key'}
         </button>
       </div>
     );
@@ -410,7 +410,7 @@ const NodeEditor: React.FC<NodeEditorProps> = ({ node, onChange, isRoot, t }) =>
             onChange({ ...node, value: newList });
           }}
         >
-          <Plus size={14} style={{ marginRight: '4px' }} /> {t.launchagent.addItem || 'Add Item'}
+          <Plus size={14} /> {t.launchagent.addItem || 'Add Item'}
         </button>
       </div>
     );
@@ -505,7 +505,7 @@ export const PlistVisualEditor: React.FC<PlistVisualEditorProps> = ({ xml, onCha
              style={{ marginTop: '1rem' }}
              onClick={handleRepair}
            >
-             <Wrench size={14} style={{ marginRight: '4px' }} />
+             <Wrench size={14} />
              {t.launchagent.repairXml || 'Repair XML'}
            </button>
          )}

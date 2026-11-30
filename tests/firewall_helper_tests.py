@@ -506,7 +506,7 @@ class FirewallHelperTests(unittest.TestCase):
                 )
                 self.assertTrue(
                     any(
-                        line.startswith(f"block drop in quick on ! lo0 proto {proto} from {table} to {local}")
+                        line.startswith(f"block drop in log (to pflog13) quick on ! lo0 proto {proto} from {table} to {local}")
                         for line in expected_rules
                     )
                 )

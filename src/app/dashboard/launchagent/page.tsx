@@ -628,7 +628,7 @@ export default function LaunchAgentDashboard() {
                     <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{isAiAnalyzing ? t.common.analyzing : t.common.analyze}</span>
                   </button>
                   <button className="btn btn-primary btn-sm" onClick={() => saveFile()} style={{ height: '28px', padding: '0 0.75rem' }}>
-                    <Save size={14} style={{ marginRight: '4px' }} /> {t.common.save}
+                    <Save size={14} /> {t.common.save}
                   </button>
                 </div>
               </div>
