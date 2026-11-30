@@ -10,8 +10,23 @@ EXPECTED_LOCALES = ("de", "en", "es", "fr", "it", "ja", "ko", "zh", "zh-TW")
 
 def extract_firewall_entries(locale_text: str):
     sidebar_match = re.search(r"^\s+firewall:\s*(.+?),?\s*$", locale_text, re.M)
-    block_match = re.search(r"^\s+firewall:\s*\{\n([\s\S]*?)^\s+\},?\s*$", locale_text, re.M)
-    return sidebar_match, block_match
+    firewall_match = re.search(r"^\s+firewall:\s*\{\n([\s\S]*?)^\s+\},?\s*$", locale_text, re.M)
+    logs_match = re.search(r"^\s+firewallLogs:\s*\{\n([\s\S]*?)^\s+\},?\s*$", locale_text, re.M)
+    return sidebar_match, firewall_match, logs_match
+
+
+def parse_single_quoted_block(block: str, label: str, filename: str, test_case: unittest.TestCase) -> set[str]:
+    keys = []
+    for raw_line in block.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        entry = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*):\s*'((?:\\'|[^'])*)',?", line)
+        test_case.assertIsNotNone(entry, f"{label} entry must use single quotes in {filename}: {line}")
+        test_case.assertNotIn("’", entry.group(2), f"curly quote in {filename}: {line}")
+        keys.append(entry.group(1))
+    test_case.assertEqual(len(keys), len(set(keys)), f"duplicate {label} keys in {filename}")
+    return set(keys)
 
 
 class FirewallLocaleAndScriptTests(unittest.TestCase):
@@ -19,11 +34,12 @@ class FirewallLocaleAndScriptTests(unittest.TestCase):
         locale_files = sorted(p.stem for p in LOCALES_DIR.glob("*.ts"))
         self.assertEqual(tuple(locale_files), EXPECTED_LOCALES)
 
-        key_sets = {}
+        firewall_key_sets = {}
+        log_key_sets = {}
         for name in EXPECTED_LOCALES:
             path = LOCALES_DIR / f"{name}.ts"
             text = path.read_text(encoding="utf-8")
-            sidebar_match, block_match = extract_firewall_entries(text)
+            sidebar_match, firewall_match, logs_match = extract_firewall_entries(text)
             self.assertIsNotNone(sidebar_match, f"missing sidebar.firewall in {path.name}")
             sidebar_val = sidebar_match.group(1).strip()
             self.assertTrue(
@@ -31,24 +47,30 @@ class FirewallLocaleAndScriptTests(unittest.TestCase):
                 f"sidebar.firewall must use single quotes in {path.name}: {sidebar_val}",
             )
 
-            self.assertIsNotNone(block_match, f"missing firewall block in {path.name}")
-            keys = []
-            for raw_line in block_match.group(1).splitlines():
-                line = raw_line.strip()
-                if not line:
-                    continue
-                entry = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*):\s*'((?:\\'|[^'])*)',?", line)
-                self.assertIsNotNone(entry, f"firewall entry must use single quotes in {path.name}: {line}")
-                self.assertNotIn("’", entry.group(2), f"curly quote in {path.name}: {line}")
-                keys.append(entry.group(1))
-            self.assertEqual(len(keys), len(set(keys)), f"duplicate firewall keys in {path.name}")
-            key_sets[name] = set(keys)
+            self.assertIsNotNone(firewall_match, f"missing firewall block in {path.name}")
+            firewall_key_sets[name] = parse_single_quoted_block(
+                firewall_match.group(1), "firewall", path.name, self
+            )
 
-        reference = key_sets["en"]
+            self.assertIsNotNone(logs_match, f"missing firewallLogs block in {path.name}")
+            log_key_sets[name] = parse_single_quoted_block(
+                logs_match.group(1), "firewallLogs", path.name, self
+            )
+
+        reference = firewall_key_sets["en"]
         self.assertIn("permissionDenied", reference)
         self.assertIn("install", reference)
-        for name, keys in key_sets.items():
+        self.assertIn("enableNow", reference)
+        self.assertIn("disableNow", reference)
+        self.assertIn("disableConfirm", reference)
+        for name, keys in firewall_key_sets.items():
             self.assertEqual(keys, reference, f"firewall key mismatch in {name}.ts")
+
+        log_reference = log_key_sets["en"]
+        self.assertIn("upgrade", log_reference)
+        self.assertIn("alerts", log_reference)
+        for name, keys in log_key_sets.items():
+            self.assertEqual(keys, log_reference, f"firewallLogs key mismatch in {name}.ts")
 
     def test_packaging_scripts_pass_bash_syntax_check(self):
         for rel in ("scripts/pf/setup.sh", "launcher/bundle.sh", "deploy.sh"):
