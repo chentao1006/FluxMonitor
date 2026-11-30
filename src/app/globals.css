@@ -118,6 +118,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   padding: 0.5rem 1.2rem;
   font-weight: 500;
   font-size: 0.95rem;
@@ -128,6 +129,10 @@ p {
   outline: none;
   font-family: inherit;
   white-space: nowrap;
+}
+
+.btn svg {
+  flex-shrink: 0;
 }
 
 .btn:active {
@@ -198,6 +203,7 @@ p {
 .btn-sm {
   padding: 0.25rem 0.6rem;
   font-size: 0.8rem;
+  gap: 0.4rem;
 }
 
 .btn-outline {
@@ -408,8 +414,33 @@ p {
   animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.icon-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 /* Status Badges */
 .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   font-size: 0.75rem;

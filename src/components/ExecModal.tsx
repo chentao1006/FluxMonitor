@@ -285,11 +285,11 @@ export default function ExecModal({ isOpen, onClose, command }: ExecModalProps) 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', padding: '0.75rem 1.25rem', borderTop: '1px solid var(--color-surface-border)' }}>
           {isExecuting ? (
             <button className="btn btn-danger" onClick={stopExec}>
-              <Square size={16} style={{ marginRight: 6 }} /> {t.common.stop}
+              <Square size={16} /> {t.common.stop}
             </button>
           ) : (
             <button className="btn btn-primary" onClick={handleExec}>
-              <Play size={16} style={{ marginRight: 6 }} /> {t.common.run}
+              <Play size={16} /> {t.common.run}
             </button>
           )}
           <button className="btn btn-ghost" onClick={onClose}>{t.common.close}</button>

@@ -306,7 +306,7 @@ export default function LogsPage() {
           <h1 className="card-title" style={{ fontSize: '1.5rem', margin: 0 }}>{t.sidebar.logs}</h1>
         </div>
         <button className="btn btn-ghost" style={{ padding: '0.6rem 1rem', border: '1px solid var(--color-surface-border)' }} onClick={fetchFiles}>
-          <RefreshCw size={16} style={{ marginRight: '8px' }} />
+          <RefreshCw size={16} />
           {t.common.refresh}
         </button>
       </div>

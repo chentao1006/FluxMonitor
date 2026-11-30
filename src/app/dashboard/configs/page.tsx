@@ -311,7 +311,7 @@ export default function ConfigsDashboard() {
           <h1 className="card-title" style={{ fontSize: '1.5rem', margin: 0 }}>{t.sidebar.configs}</h1>
         </div>
         <button className="btn btn-ghost" style={{ padding: '0.6rem 1rem', border: '1px solid var(--color-surface-border)' }} onClick={fetchConfigs}>
-          <RefreshCw size={16} style={{ marginRight: '8px' }} />
+          <RefreshCw size={16} />
           {t.common.refresh}
         </button>
       </div>
@@ -459,7 +459,7 @@ export default function ConfigsDashboard() {
                     <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{isAiAnalyzing ? t.common.analyzing : t.common.analyze}</span>
                   </button>
                   <button className="btn btn-primary btn-sm" style={{ height: '32px' }} onClick={() => handleSave()}>
-                    <Save size={14} style={{ marginRight: '6px' }} /> {t.common.save}
+                    <Save size={14} /> {t.common.save}
                   </button>
                 </div>
               </div>
