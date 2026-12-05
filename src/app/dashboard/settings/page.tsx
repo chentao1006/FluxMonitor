@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSettings } from '@/lib/SettingsContext';
 import { useAnalytics } from '@/components/AnalyticsProvider';
-import { Sliders, Save, User, Cpu, Power, Info, AlertTriangle } from 'lucide-react';
+import { Sliders, Save, User, Cpu, Power, Info, AlertTriangle, Server, RotateCw } from 'lucide-react';
 import { AppConfig, UserConfig } from '@/lib/types';
 
 export default function SettingsPage() {
@@ -12,6 +12,8 @@ export default function SettingsPage() {
   const { config: globalConfig, loading: settingsLoading, updateConfig } = useSettings();
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [saveStatus, setSaveStatus] = useState('');
+  const [restarting, setRestarting] = useState(false);
+  const [restartStatus, setRestartStatus] = useState('');
   const { enabled: analyticsEnabled, setEnabled: setAnalyticsEnabled } = useAnalytics();
 
   // Initialize local config once external settings are loaded
@@ -51,6 +53,51 @@ export default function SettingsPage() {
 
   const handleSave = () => {
     if (config) saveConfig(config);
+  };
+
+  const handleRestart = async () => {
+    if (restarting || !window.confirm(t.settings.restartConfirm)) return;
+    setRestarting(true);
+    setRestartStatus(t.settings.restarting);
+    try {
+      const response = await fetch('/api/system/service', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Flux-Action': 'restart' },
+        body: '{}',
+        signal: AbortSignal.timeout(10000),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success || !result.instance) {
+        const message = response.status === 401 ? t.settings.restartUnauthorized
+          : response.status === 403 ? t.settings.restartRejected
+          : response.status === 404 ? t.settings.restartUnavailable
+          : result?.error === 'RESTART_UNSUPPORTED' ? t.settings.restartUnsupported
+          : t.settings.restartRequestFailed;
+        setRestartStatus(`${message} (HTTP ${response.status})`);
+        return;
+      }
+      const deadline = Date.now() + 60000;
+      while (Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        try {
+          const health = await fetch('/api/system/service', {
+            cache: 'no-store', signal: AbortSignal.timeout(3000),
+          });
+          if (health.ok) {
+            const current = await health.json();
+            if (current.instance && current.instance !== result.instance) {
+              setRestartStatus(t.settings.restartSuccess);
+              return;
+            }
+          }
+        } catch { /* Service is temporarily unavailable during restart. */ }
+      }
+      setRestartStatus(t.settings.restartFailed);
+    } catch {
+      setRestartStatus(t.settings.restartRequestFailed);
+    } finally {
+      setRestarting(false);
+    }
   };
 
   const updateAI = (field: string, value: string) => {
@@ -236,12 +283,20 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        {/* About / Analytics */}
+        {/* Service / Analytics */}
         <section className="card glass-panel span-2" style={{ padding: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-            <Info size={20} color="var(--color-primary)" />
-            <h2 style={{ fontSize: '1.1rem', margin: 0 }}>{t.settings.about || '关于'}</h2>
+            <Server size={20} color="var(--color-primary)" />
+            <h2 style={{ fontSize: '1.1rem', margin: 0 }}>{t.settings.service}</h2>
           </div>
+          <div className="flex-between flex-column-mobile" style={{ gap: '1rem', marginBottom: '1.25rem' }}>
+            <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>{t.settings.restartDesc}</p>
+            <button type="button" className="btn btn-primary mobile-full-width" onClick={handleRestart} disabled={restarting} style={{ gap: '0.5rem', flexShrink: 0 }}>
+              <RotateCw size={18} />
+              {restarting ? t.settings.restarting : t.settings.restartService}
+            </button>
+          </div>
+          {restartStatus && <p role="status" aria-live="polite" style={{ fontSize: '0.85rem', marginBottom: '1rem' }}>{restartStatus}</p>}
           <div className="responsive-grid responsive-grid-auto" style={{ gap: '1rem' }}>
             <label
               className="flex-between glass-panel"

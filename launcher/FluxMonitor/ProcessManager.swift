@@ -115,6 +115,7 @@ class ProcessManager: ObservableObject {
         let port = UserDefaults.standard.integer(forKey: "port") != 0 ? UserDefaults.standard.integer(forKey: "port") : 4210
         env["PORT"] = "\(port)"
         env["NODE_ENV"] = "production"
+        env["FLUX_RESTART_SUPPORTED"] = "1"
         
         let bundleID = Bundle.main.bundleIdentifier!
         let appSupportDir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
@@ -177,12 +178,18 @@ class ProcessManager: ObservableObject {
             errPipe.fileHandleForReading.readabilityHandler = nil
             
             DispatchQueue.main.async {
+                guard let self = self, self.process === p else { return }
                 let status = p.terminationStatus
-                self?.appendLog("Process terminated with exit code: \(status)\n")
-                self?.isRunning = false
-                self?.process = nil
-                self?.appendLog("Service stopped (Exit Code: \(status))\n")
+                self.appendLog("Process terminated with exit code: \(status)\n")
+                self.isRunning = false
+                self.process = nil
+                self.appendLog("Service stopped (Exit Code: \(status))\n")
                 (NSApp.delegate as? AppDelegate)?.updateMenu()
+                // Exit code 75 is reserved for a dashboard restart request.
+                if p.terminationReason == .exit && status == 75 {
+                    self.appendLog("Restart requested from dashboard...\n")
+                    self.start()
+                }
             }
         }
         
