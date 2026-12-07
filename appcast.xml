@@ -3,6 +3,14 @@
     <channel>
         <title>Flux Monitor</title>
         <item>
+            <title>1.5.3</title>
+            <pubDate>Mon, 07 Dec 2026 12:52:00 +0800</pubDate>
+            <sparkle:version>10503</sparkle:version>
+            <sparkle:shortVersionString>1.5.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.4</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/chentao1006/FluxMonitor/releases/download/v1.5.3/FluxMonitor.dmg" length="29916330" type="application/octet-stream" sparkle:edSignature="fdPtAfj2xwBqFOtz2QBNzgA6EUAokTdmOK+dzvWAFdASaqWkMTAtBhnLswnAN7vm+ozKGqg7jwIh/Bvpw1rXDg=="/>
+        </item>
+        <item>
             <title>1.5.2</title>
             <pubDate>Sat, 05 Dec 2026 11:06:47 +0800</pubDate>
             <sparkle:version>10502</sparkle:version>
@@ -17,14 +25,6 @@
             <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.4</sparkle:minimumSystemVersion>
             <enclosure url="https://github.com/chentao1006/FluxMonitor/releases/download/v1.5.1/FluxMonitor.dmg" length="29388951" type="application/octet-stream" sparkle:edSignature="7qsaHxsWXCmuIEG0DhLj5JkPqmD92eC1e3oBW0mDdEud31UU2dV/G3jYc1wqParpBJwO9EojFNYiV3Zg+GO6CA=="/>
-        </item>
-        <item>
-            <title>1.5.0</title>
-            <pubDate>Fri, 27 Nov 2026 15:45:31 +0800</pubDate>
-            <sparkle:version>10500</sparkle:version>
-            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.4</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/chentao1006/FluxMonitor/releases/download/v1.5.0/FluxMonitor.dmg" length="28942172" type="application/octet-stream" sparkle:edSignature="zdUxP1QQHba0BDzR4nVYR/P7mopLeHl0uubTXyE3JoVHZwh6l1NaCTyb4Ku61GhjQ6FJwsgEmbqL1CLkIrW5AA=="/>
         </item>
     </channel>
 </rss>
