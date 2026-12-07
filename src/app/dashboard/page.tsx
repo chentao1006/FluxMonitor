@@ -531,136 +531,124 @@ export default function DashboardOverview() {
       <h2 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-text)', marginTop: '0.5rem', marginBottom: '-0.5rem' }}>{t.monitor.unitOverview}</h2>
       <div className="overview-cards">
         {features?.processes !== false && (
-          <Link href="/dashboard/processes" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <Layers size={20} />
-                </div>
-                <div className="stat-card-label">{t.sidebar.processes}</div>
+          <Link href="/dashboard/processes" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <Layers size={20} />
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value" style={{ fontSize: procSummary.topName ? '1.4rem' : '1.85rem' }}>
-                  {procSummary.topName || procSummary.total}
-                </div>
-                <div className="stat-card-unit" style={{ color: 'var(--color-primary)' }}>
-                  {procSummary.topCpu}
-                </div>
+              <div className="stat-card-label">{t.sidebar.processes}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value" style={{ fontSize: procSummary.topName ? '1.4rem' : '1.85rem' }}>
+                {procSummary.topName || procSummary.total}
               </div>
-              <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
-                {procSummary.total} {t.monitor.processes}
+              <div className="stat-card-unit" style={{ color: 'var(--color-primary)' }}>
+                {procSummary.topCpu}
               </div>
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
+              {procSummary.total} {t.monitor.processes}
             </div>
           </Link>
         )}
 
         {features?.logs !== false && (
-          <Link href="/dashboard/logs" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </div>
-                <div className="stat-card-label">{t.sidebar.logs}</div>
+          <Link href="/dashboard/logs" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value" style={{ fontSize: '1.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {logSummary.lastFile || t.common.none}
-                </div>
+              <div className="stat-card-label">{t.sidebar.logs}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value" style={{ fontSize: '1.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {logSummary.lastFile || t.common.none}
               </div>
-              <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
-                {logSummary.total} {t.sidebar.logs}
-              </div>
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
+              {logSummary.total} {t.sidebar.logs}
             </div>
           </Link>
         )}
 
         {features?.configs !== false && (
-          <Link href="/dashboard/configs" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                  </svg>
-                </div>
-                <div className="stat-card-label">{t.sidebar.configs}</div>
+          <Link href="/dashboard/configs" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value" style={{ fontSize: '1.6rem' }}>
-                  {configSummary.sysCount} <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>Sys</span>
-                  <span style={{ margin: '0 8px', color: 'var(--color-surface-border)' }}>|</span>
-                  {configSummary.userCount} <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>User</span>
-                </div>
+              <div className="stat-card-label">{t.sidebar.configs}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value" style={{ fontSize: '1.6rem' }}>
+                {configSummary.sysCount} <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>Sys</span>
+                <span style={{ margin: '0 8px', color: 'var(--color-surface-border)' }}>|</span>
+                {configSummary.userCount} <span style={{ fontSize: '1rem', color: 'var(--color-text-muted)', fontWeight: 400 }}>User</span>
               </div>
-              <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
-                {configSummary.total} {t.sidebar.configs}
-              </div>
+            </div>
+            <div style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '-8px' }}>
+              {configSummary.total} {t.sidebar.configs}
             </div>
           </Link>
         )}
 
         {features?.launchagent !== false && (
-          <Link href="/dashboard/launchagent" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-5a2 2 0 0 1 3-1" /><path d="M12 15v5s3.03-.55 5-2a2 2 0 0 0 1-3" />
-                  </svg>
-                </div>
-                <div className="stat-card-label">{t.sidebar.launchagent}</div>
+          <Link href="/dashboard/launchagent" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-5a2 2 0 0 1 3-1" /><path d="M12 15v5s3.03-.55 5-2a2 2 0 0 0 1-3" />
+                </svg>
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value">
-                  {agentSummary.loaded} <span className="stat-card-value-total">/ {agentSummary.total}</span>
-                </div>
-                <div className="stat-card-unit">{t.launchagent.totalAgents}</div>
+              <div className="stat-card-label">{t.sidebar.launchagent}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value">
+                {agentSummary.loaded} <span className="stat-card-value-total">/ {agentSummary.total}</span>
               </div>
+              <div className="stat-card-unit">{t.launchagent.totalAgents}</div>
             </div>
           </Link>
         )}
 
         {features?.docker !== false && (
-          <Link href="/dashboard/docker" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  </svg>
-                </div>
-                <div className="stat-card-label">{t.sidebar.docker}</div>
+          <Link href="/dashboard/docker" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value">
-                  {dockerSummary.running} <span className="stat-card-value-total">/ {dockerSummary.total}</span>
-                </div>
-                <div className="stat-card-unit">{t.docker.running}</div>
+              <div className="stat-card-label">{t.sidebar.docker}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value">
+                {dockerSummary.running} <span className="stat-card-value-total">/ {dockerSummary.total}</span>
               </div>
+              <div className="stat-card-unit">{t.docker.running}</div>
             </div>
           </Link>
         )}
 
         {features?.nginx !== false && (
-          <Link href="/dashboard/nginx" className="overview-card-link">
-            <div className="stat-card glass-panel">
-              <div className="stat-card-header">
-                <div className="stat-card-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>
-                  </svg>
-                </div>
-                <div className="stat-card-label">{t.sidebar.nginx}</div>
+          <Link href="/dashboard/nginx" className="overview-card-link stat-card glass-panel">
+            <div className="stat-card-header">
+              <div className="stat-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
               </div>
-              <div className="stat-card-value-container">
-                <div className="stat-card-value">
-                  {nginxSummary.active} <span className="stat-card-value-total">/ {nginxSummary.total}</span>
-                </div>
-                <div className="stat-card-unit">{t.nginx.activeSites}</div>
+              <div className="stat-card-label">{t.sidebar.nginx}</div>
+            </div>
+            <div className="stat-card-value-container">
+              <div className="stat-card-value">
+                {nginxSummary.active} <span className="stat-card-value-total">/ {nginxSummary.total}</span>
               </div>
+              <div className="stat-card-unit">{t.nginx.activeSites}</div>
             </div>
           </Link>
         )}
