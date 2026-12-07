@@ -870,6 +870,37 @@ input:checked+.slider:before {
   transform: translateX(20px);
 }
 
+/* Keep overview links in a continuous row flow, including older WebKit. */
+.overview-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.overview-card-link {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.overview-card-link > .stat-card {
+  flex: 1;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .overview-cards {
+    gap: 0.75rem;
+  }
+
+  .overview-card-link {
+    flex-basis: calc((100% - 1.5rem) / 3);
+  }
+}
+
 /* Stats Cards Dashboard */
 .stat-card {
   padding: 1.25rem;
