@@ -247,6 +247,13 @@ test('auth helper signs and verifies HS256 session tokens', async () => {
 
     process.env.JWT_SECRET = 'different-secret';
     assert.equal(await verifySessionToken(token), null);
+
+    process.env.JWT_SECRET = 'CHANGE_ME_TO_A_LONG_RANDOM_STRING';
+    await assert.rejects(signSessionToken('alice', '1h'));
+    assert.equal(await verifySessionToken(token), null);
+
+    delete process.env.JWT_SECRET;
+    await assert.rejects(signSessionToken('alice', '1h'));
   } finally {
     if (prevSecret === undefined) {
       delete process.env.JWT_SECRET;

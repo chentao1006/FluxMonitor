@@ -130,14 +130,13 @@ class ProcessManager: ObservableObject {
         
         env["CONFIG_PATH"] = configFileUrl.path
         
-        // Load additional secrets from config for the middleware (Edge Runtime doesn't have FS)
-        if let configData = try? Data(contentsOf: configFileUrl),
-           let json = try? JSONSerialization.jsonObject(with: configData) as? [String: Any],
-           let secret = json["jwtSecret"] as? String {
-            env["JWT_SECRET"] = secret
-        } else {
-            env["JWT_SECRET"] = "CHANGE_ME_TO_A_LONG_RANDOM_STRING" // Fallback
+        // Pass the session secret to the middleware (Edge Runtime doesn't have FS).
+        // A random one is created on first start, never a shared default.
+        guard let secret = ConfigManager.shared.ensureJWTSecret() else {
+            appendLog("[ERROR] Cannot start service: could not create a session secret.\n")
+            return
         }
+        env["JWT_SECRET"] = secret
         
         // Final sanity check for credentials
         let (u, p, _) = ConfigManager.shared.loadConfig()

@@ -192,12 +192,13 @@ test('API enforces session auth, known user, and feature flag', async () => {
       fixture.configPath,
       JSON.stringify({ users: [{ username: 'admin', password: 'secret' }], ai: {}, features: { firewall: true } })
     );
+    // Without a real secret, no session can be signed or verified.
     delete process.env.JWT_SECRET;
-    const defaultSecretToken = await signSessionToken('admin', '1h');
-    const defaultSecretGet = await GET(
-      new Request('http://localhost:4210/api/firewall', { headers: { cookie: `token=${defaultSecretToken}` } })
+    await assert.rejects(signSessionToken('admin', '1h'));
+    const noSecretGet = await GET(
+      new Request('http://localhost:4210/api/firewall', { headers: { cookie: `token=${adminToken}` } })
     );
-    assert.equal(defaultSecretGet.status, 200);
+    assert.equal(noSecretGet.status, 401);
   } finally {
     fixture.restoreEnv();
   }
