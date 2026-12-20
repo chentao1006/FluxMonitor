@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac の状態を Flux Monitor で確認する | Flux Monitor</title><meta name="description" content="ターミナルを何枚も開かずに、負荷が高いのか、ポートの競合なのか、コンテナが停止したのかを切り分けます。"><link rel="canonical" href="https://flux.ct106.com/guides/ja/">
+<meta property="og:title" content="Mac の状態を Flux Monitor で確認する"><meta property="og:description" content="ターミナルを何枚も開かずに、負荷が高いのか、ポートの競合なのか、コンテナが停止したのかを切り分けます。"><meta property="og:url" content="https://flux.ct106.com/guides/ja/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/">
+<link rel="alternate" hreflang="ja" href="https://flux.ct106.com/guides/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/guides/zh-hant/">
+<link rel="icon" href="/public/logo.png">
+<link rel="stylesheet" href="/guides/brand.css">
+<link rel="stylesheet" href="/guides/guide.css"></head>
+<body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/#features">機能</a><a href="/#download">ダウンロード</a><a class="guide-current" href="/guides/ja/">ガイド</a><a class="guide-switch" href="/guides/en/" hreflang="en" lang="en">English</a><a class="guide-switch" href="/guides/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a class="guide-switch" href="/guides/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav></div></header>
+<main class="guide-shell">
+<section class="guide-hero"><div class="guide-intro"><p class="guide-tag"><a href="/guides/ja/">ガイド</a> / 概要</p><h1>Mac の状態を Flux Monitor で確認する</h1><p class="guide-lead">Flux Monitor は、開発やセルフホスティングに使う Mac の状態をブラウザで確認するためのダッシュボードです。</p><p class="guide-lead">ターミナルを何枚も開かずに、負荷が高いのか、ポートの競合なのか、コンテナが停止したのかを切り分けます。</p><a class="guide-cta" href="/#download">Flux Monitor を入手</a></div><figure class="guide-figure"><img class="guide-shot" src="/screenshots/en/000001.jpg" alt="Monitor and troubleshoot your Mac with Flux Monitor"><figcaption>CPU とメモリの使用状況を確認できるダッシュボード（英語表示）。</figcaption></figure></section>
+<div class="guide-grid"><article class="guide-article"><section class="guide-context"><h2>始める前に</h2><p>確認したい Mac にランチャーをインストールします。最初はその Mac 自身で操作し、LAN アクセスを許可する必要はありません。</p></section><section><span class="guide-number">01</span><h2>手順</h2><ol><li>ランチャーで監視サービスを開始し、メニューバーからローカルのダッシュボードを開きます。</li><li>概要画面で CPU とメモリを確認します。できれば問題がないときの値と、症状が出ているときの値を比べてください。</li><li>CPU の負荷ならプロセス、アドレスの競合ならポート、起動しないコンテナなら Docker の画面に進みます。</li></ol></section><section><span class="guide-number">02</span><h2>動作の確認</h2><p>設定を変更せず、調査対象のプロセスやポート、コンテナを一つに絞れれば準備完了です。</p><div class="guide-copy-check"><h2>うまくいかないとき</h2><p>ページが開かない場合はランチャーに戻り、監視サービスが実行中か確認します。既定のローカルアドレスは別の機器からは使えません。</p></div></section><section><span class="guide-number">03</span><h2>次に読むガイド</h2><p>原因の候補に応じて、関連ガイドに進みます。用途と接続先が明確になるまでは、LAN アクセスを有効にする必要はありません。</p></section></article>
+<aside class="guide-related"><h2>関連ガイド</h2><ul><li><a href="/guides/ja/docker-on-mac/"><span>機能ガイド</span><strong>Mac の Docker コンテナの状態を確認する</strong><b aria-hidden="true">→</b></a></li><li><a href="/guides/ja/find-process-using-port/"><span>機能ガイド</span><strong>Mac でポートを使用しているプロセスを調べる</strong><b aria-hidden="true">→</b></a></li></ul></aside></div></main>
+<footer class="guide-footer"><div class="guide-footer-inner"><a href="/"><img src="/public/logo.png" width="28" height="28" alt="">Flux Monitor</a><a href="/">製品サイト</a><a href="/guides/ja/">ガイド</a></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
+</body></html>

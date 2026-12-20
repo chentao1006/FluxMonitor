@@ -2,13 +2,19 @@
 <html lang="zh-Hans">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用浮光面板监控 Mac：从概览到排错 | Flux Monitor</title><meta name="description" content="浮光面板把系统状态、进程、端口和 Docker 汇总到同一个网页。"><link rel="canonical" href="https://flux.ct106.com/guides/zh-hans/">
+<meta property="og:title" content="用浮光面板监控 Mac：从概览到排错"><meta property="og:description" content="浮光面板把系统状态、进程、端口和 Docker 汇总到同一个网页。"><meta property="og:url" content="https://flux.ct106.com/guides/zh-hans/">
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/">
-<meta property="og:title" content="用浮光面板监控 Mac：从概览到排错"><meta property="og:description" content="浮光面板把系统状态、进程、端口和 Docker 汇总到同一个网页。"><meta property="og:url" content="https://flux.ct106.com/guides/zh-hans/">
-<style>html{color-scheme:light dark}body{font:1.06rem/1.7 system-ui,sans-serif;max-width:46rem;margin:auto;padding:1.6rem}nav{padding-bottom:1rem;border-bottom:1px solid #8886}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,7vw,3.3rem)}.lead{font-size:1.25rem}a{text-underline-offset:.19em}footer{border-top:1px solid #8886;margin-top:2.5rem;padding-top:1rem}main{overflow-wrap:anywhere}</style></head>
-<body><nav><a href="/">Flux Monitor</a> · <a href="/guides/en/" lang="en">English</a> · <a href="/guides/zh-hans/" lang="zh-Hans">简体中文</a></nav>
-<main><article><h1>用浮光面板监控 Mac：从概览到排错</h1><p class="lead">浮光面板把系统状态、进程、端口和 Docker 汇总到同一个网页。</p><h2>先看本机控制面板</h2><p>在 Mac 上打开浮光启动器，再进入本地面板。先看 CPU 和内存变化，再按问题定位进程、端口或容器，不必一出问题就重启服务。</p><h2>默认保持本机访问</h2><p>默认只监听本机地址。若只在这台 Mac 上使用，不需要开启局域网访问，也不要把面板直接暴露到公网。</p><p><a href="https://flux.ct106.com/#download">获取 Mac 版浮光</a></p></article>
-<section><h2>更多指南</h2><ul><li><a href="/guides/zh-hans/docker-on-mac/">在 Mac 上检查 Docker 容器状态</a></li><li><a href="/guides/zh-hans/find-process-using-port/">查看 Mac 上哪个进程占用了端口</a></li></ul></section></main>
-<footer><a href="/">Flux Monitor</a></footer>
+<link rel="alternate" hreflang="ja" href="https://flux.ct106.com/guides/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/guides/zh-hant/">
+<link rel="icon" href="/public/logo.png">
+<link rel="stylesheet" href="/guides/brand.css">
+<link rel="stylesheet" href="/guides/guide.css"></head>
+<body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>浮光面板</span></a><nav class="guide-links"><a href="/#features">功能</a><a href="/#download">下载</a><a class="guide-current" href="/guides/zh-hans/">使用指南</a><a class="guide-switch" href="/guides/en/" hreflang="en" lang="en">English</a><a class="guide-switch" href="/guides/ja/" hreflang="ja" lang="ja">日本語</a><a class="guide-switch" href="/guides/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav></div></header>
+<main class="guide-shell">
+<section class="guide-hero"><div class="guide-intro"><p class="guide-tag"><a href="/guides/zh-hans/">使用指南</a> / 功能总览</p><h1>用浮光面板监控 Mac：从概览到排错</h1><p class="guide-lead">浮光面板是一款 macOS 控制面板，适合用 Mac mini 或闲置 Mac 跑开发服务和日常自托管任务的人。</p><p class="guide-lead">浮光面板把系统状态、进程、端口和 Docker 汇总到同一个网页。</p><a class="guide-cta" href="/#download">下载浮光面板</a></div><figure class="guide-figure"><img class="guide-shot" src="/screenshots/zh/000001.jpg" alt="浮光面板的系统概览显示资源指标与本机服务状态。"><figcaption>浮光面板的系统概览显示资源指标与本机服务状态。</figcaption></figure></section>
+<div class="guide-grid"><article class="guide-article"><section class="guide-context"><h2>开始之前</h2><p>在需要检查的 Mac 上安装浮光启动器。先从本机开始，不用开放局域网访问。Docker 等单独安装的服务则需要先准备好。</p></section><section><span class="guide-number">01</span><h2>实操步骤</h2><ol><li>打开浮光启动器并启动监控服务，从菜单栏入口打开本地控制面板。</li><li>进入系统概览，先在空闲时记录大致的 CPU 和内存水平，再在问题复现时回来看。</li><li>按症状选页面：CPU 占用高看进程；启动提示端口冲突看端口；容器起不来看 Docker。</li></ol></section><section><span class="guide-number">02</span><h2>怎样算成功</h2><p>无需更改任何设置，就能看到实时指标，并定位到一个明确的进程、端口或容器。</p><div class="guide-copy-check"><h2>遇到问题</h2><p>网页打不开时，回到启动器确认服务已运行。默认只监听本机，不要拿这台 Mac 的本地地址在别的设备上测试。</p></div></section><section><span class="guide-number">03</span><h2>下一步</h2><p>从下面的指南选择与你遇到的问题对应的一篇。除非确实需要且网络可信，否则保持局域网访问关闭。</p></section></article>
+<aside class="guide-related"><h2>更多指南</h2><ul><li><a href="/guides/zh-hans/docker-on-mac/"><span>功能指南</span><strong>在 Mac 上检查 Docker 容器状态</strong><b aria-hidden="true">→</b></a></li><li><a href="/guides/zh-hans/find-process-using-port/"><span>功能指南</span><strong>查看 Mac 上哪个进程占用了端口</strong><b aria-hidden="true">→</b></a></li></ul></aside></div></main>
+<footer class="guide-footer"><div class="guide-footer-inner"><a href="/"><img src="/public/logo.png" width="28" height="28" alt="">浮光面板</a><a href="/">返回官网</a><a href="/guides/zh-hans/">使用指南</a></div></footer>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
 </body></html>
