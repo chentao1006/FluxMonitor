@@ -23,6 +23,7 @@ export interface FeaturesConfig {
 }
 
 export interface DeployConfig {
+  allowLAN?: boolean;
   path: string;
   port: number;
 }

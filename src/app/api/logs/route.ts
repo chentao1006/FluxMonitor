@@ -1,3 +1,4 @@
+import { runCommandWithSudo } from '@/lib/exec';
 import { NextResponse } from 'next/server';
 import { exec, spawn } from 'child_process';
 import { promisify } from 'util';
@@ -129,12 +130,12 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'No file specified' }, { status: 400 });
     }
 
-    const executeWithSudo = async (cmd: string) => {
+    const executeWithSudo = async (cmd: string[]) => {
       if (!password) {
         throw new Error('REQUIRES_SUDO_PASSWORD');
       }
       try {
-        await execAsync(`echo "${password}" | sudo -S ${cmd}`);
+        await runCommandWithSudo(cmd, password);
       } catch (err: unknown) {
         if (err instanceof Error && (err.message.includes('incorrect password') || err.message.includes('Sorry, try again'))) {
           throw new Error('SUDO_AUTH_FAILED');
@@ -149,7 +150,7 @@ export async function POST(request: Request) {
           await fs.writeFile(file, '');
         } catch (e: unknown) {
           if (typeof e === 'object' && e !== null && 'code' in e && (e as { code?: string }).code && ((e as { code: string }).code === 'EACCES' || (e as { code: string }).code === 'EPERM')) {
-            await executeWithSudo(`truncate -s 0 "${file}"`);
+            await executeWithSudo(['/usr/bin/truncate', '-s', '0', file]);
           } else throw e;
         }
         return NextResponse.json({ success: true });
@@ -160,7 +161,7 @@ export async function POST(request: Request) {
           await fs.unlink(file);
         } catch (e: unknown) {
           if (typeof e === 'object' && e !== null && 'code' in e && (e as { code?: string }).code && ((e as { code: string }).code === 'EACCES' || (e as { code: string }).code === 'EPERM')) {
-            await executeWithSudo(`rm "${file}"`);
+            await executeWithSudo(['/bin/rm', file]);
           } else throw e;
         }
         return NextResponse.json({ success: true });

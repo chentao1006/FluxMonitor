@@ -1,4 +1,4 @@
-import { exec } from 'child_process';
+import { exec, execFile } from 'child_process';
 import { promisify } from 'util';
 import fs from 'fs';
 import path from 'path';
@@ -46,17 +46,29 @@ export async function execAsync(command: string, options: Record<string, unknown
   }) as unknown as Promise<{ stdout: string; stderr: string }>;
 }
 
-export async function runCommandWithSudo(command: string, password?: string) {
+export async function runCommandWithSudo(command: string[], password?: string) {
   if (!password) {
     const error = new Error('SUDO_REQUIRED') as Error & { code?: string };
     error.code = 'SUDO_REQUIRED';
     throw error;
   }
 
-  // Use sudo -S to read password from stdin
-  const escapedPassword = password.replace(/"/g, '\\"').replace(/\$/g, '\\$');
-  const sudoCommand = `echo "${escapedPassword}" | sudo -S -p '' ${command}`;
-  return execAsync(sudoCommand);
+  if (typeof password !== 'string' || /[\r\n\0]/.test(password)) {
+    throw new Error('SUDO_AUTH_FAILED');
+  }
+
+  return new Promise<{ stdout: string; stderr: string }>((resolve, reject) => {
+    const child = execFile('/usr/bin/sudo', ['-S', '-p', '', '--', ...command], {
+      env: EXEC_ENV, encoding: 'utf8', shell: false,
+    }, (error, stdout, stderr) => {
+      if (error) reject(Object.assign(error, { stdout, stderr }));
+      else resolve({ stdout, stderr });
+    });
+    // sudo may close the pipe early when authentication is cached or denied.
+    child.stdin?.on('error', (error: NodeJS.ErrnoException) => {
+      if (error.code !== 'EPIPE') reject(error);
+    }).end(password + '\n');
+  });
 }
 
 export async function writeFileWithSudo(filePath: string, content: string, password?: string) {
@@ -64,7 +76,7 @@ export async function writeFileWithSudo(filePath: string, content: string, passw
   await fs.promises.writeFile(tempPath, content, 'utf-8');
 
   try {
-    await runCommandWithSudo(`mv "${tempPath}" "${filePath}"`, password);
+    await runCommandWithSudo(['/bin/mv', tempPath, filePath], password);
   } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
     if (fs.existsSync(tempPath)) {
       try { await fs.promises.unlink(tempPath); } catch { }

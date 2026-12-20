@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
-import { execAsync } from '@/lib/exec';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { EXEC_ENV, execAsync, runCommandWithSudo } from '@/lib/exec';
 
 export async function POST(request: Request) {
   try {
@@ -16,12 +18,12 @@ export async function POST(request: Request) {
       // If `which nginx` fails, default to 'nginx' in PATH
     }
 
-    const executeNginxCmd = async (cmd: string) => {
+    const executeNginxCmd = async (...args: string[]) => {
       try {
         if (password) {
-          return await execAsync(`echo "${password}" | sudo -S ${cmd}`);
+          return await runCommandWithSudo([NGINX_BIN, ...args], password);
         }
-        return await execAsync(cmd);
+        return await promisify(execFile)(NGINX_BIN, args, { env: EXEC_ENV });
       } catch (err: unknown) {
         const error = err as Error;
         const msg = error.message || '';
@@ -58,33 +60,33 @@ export async function POST(request: Request) {
     }
 
     if (action === 'start') {
-      await executeNginxCmd(NGINX_BIN);
+      await executeNginxCmd();
       return NextResponse.json({ success: true });
     }
 
     if (action === 'stop') {
-      await executeNginxCmd(`${NGINX_BIN} -s stop`);
+      await executeNginxCmd('-s', 'stop');
       return NextResponse.json({ success: true });
     }
 
     if (action === 'reload') {
-      await executeNginxCmd(`${NGINX_BIN} -s reload`);
+      await executeNginxCmd('-s', 'reload');
       return NextResponse.json({ success: true });
     }
 
     if (action === 'restart') {
       try {
-        await executeNginxCmd(`${NGINX_BIN} -s stop`);
+        await executeNginxCmd('-s', 'stop');
       } catch {
         // Ignore error if it was already stopped
       }
-      await executeNginxCmd(NGINX_BIN);
+      await executeNginxCmd();
       return NextResponse.json({ success: true });
     }
 
     if (action === 'test') {
       try {
-        const { stdout, stderr } = await executeNginxCmd(`${NGINX_BIN} -t`);
+        const { stdout, stderr } = await executeNginxCmd('-t');
         return NextResponse.json({ success: true, details: stdout || stderr });
       } catch (e: unknown) { const err = e as { code?: string; stderr?: string; message?: string };
         const errorMsg = err instanceof Error ? err.message : String(err);

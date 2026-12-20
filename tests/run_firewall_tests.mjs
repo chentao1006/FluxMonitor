@@ -33,6 +33,7 @@ try {
       path.join(repoRoot, 'src', 'lib', 'firewall-server.ts'),
       path.join(repoRoot, 'tests', 'firewall_domain_test.ts'),
       path.join(repoRoot, 'tests', 'firewall_api_test.ts'),
+      path.join(repoRoot, "tests", "security_test.ts"),
     ],
     { stdio: 'inherit', cwd: repoRoot }
   );
@@ -43,6 +44,7 @@ try {
       '--test',
       path.join(tmpDir, 'tests', 'firewall_domain_test.js'),
       path.join(tmpDir, 'tests', 'firewall_api_test.js'),
+      path.join(tmpDir, "tests", "security_test.js"),
     ],
     {
       stdio: 'inherit',

@@ -106,6 +106,12 @@ Remotely connect to, monitor, and control your Mac from anywhere using your smar
 3. **AI Configuration (Optional)**:
    To use the optional AI-assisted features, configure your OpenAI API Key and endpoint in `config.json` or through the dashboard Settings page.
 
+## Dashboard access
+
+The launcher and manual deployment listen on `127.0.0.1` by default. To share the dashboard, stop the service, enable **Allow LAN access** in the launcher’s service settings, then start it again. For manual deployment, set `deploy.allowLAN` to `true` in the **deployed** `config.json` and restart the service.
+
+This binds all IPv4 interfaces. Use a trusted network and change the example credentials first. Tunnels are controlled separately. The launcher and deploy script generate a per-install session secret. If you use `npm start` directly, set a private random `JWT_SECRET` first.
+
 ## Deployment
 
 This project provides a deploy script `deploy.sh`. It builds the Next.js application as a standalone app and installs it to the specified directory (default: `~/Applications/flux-monitor`).

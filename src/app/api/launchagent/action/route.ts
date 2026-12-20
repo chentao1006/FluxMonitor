@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { exec } from 'child_process';
+import { execFile } from 'child_process';
 import { promisify } from 'util';
 import fs from 'fs/promises';
 import { runCommandWithSudo, writeFileWithSudo } from '@/lib/exec';
 
-const execAsync = promisify(exec);
+const execAsync = promisify(execFile);
 
 export async function POST(request: Request) {
   try {
@@ -32,10 +32,10 @@ export async function POST(request: Request) {
 
     if (action === 'load') {
       try {
-        await execAsync(`launchctl load -w "${filePath}"`);
+        await execAsync('/bin/launchctl', ['load', '-w', filePath]);
       } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
         if (error.stderr?.includes('Permission denied') || error.stderr?.includes('privileged')) {
-          await runCommandWithSudo(`launchctl load -w "${filePath}"`, sudoPassword);
+          await runCommandWithSudo(['/bin/launchctl', 'load', '-w', filePath], sudoPassword);
         } else throw error;
       }
       return NextResponse.json({ success: true });
@@ -43,34 +43,34 @@ export async function POST(request: Request) {
 
     if (action === 'unload') {
       try {
-        await execAsync(`launchctl unload -w "${filePath}"`);
+        await execAsync('/bin/launchctl', ['unload', '-w', filePath]);
       } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
         if (error.stderr?.includes('Permission denied') || error.stderr?.includes('privileged')) {
-          await runCommandWithSudo(`launchctl unload -w "${filePath}"`, sudoPassword);
+          await runCommandWithSudo(['/bin/launchctl', 'unload', '-w', filePath], sudoPassword);
         } else throw error;
       }
       return NextResponse.json({ success: true });
     }
 
     if (action === 'reload') {
-      try { await execAsync(`launchctl unload -w "${filePath}"`); } catch (e) { } // ignore unload error if not loaded
+      try { await execAsync('/bin/launchctl', ['unload', '-w', filePath]); } catch (e) { } // ignore unload error if not loaded
       try {
-        await execAsync(`launchctl load -w "${filePath}"`);
+        await execAsync('/bin/launchctl', ['load', '-w', filePath]);
       } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
         if (error.stderr?.includes('Permission denied') || error.stderr?.includes('privileged')) {
-          await runCommandWithSudo(`launchctl load -w "${filePath}"`, sudoPassword);
+          await runCommandWithSudo(['/bin/launchctl', 'load', '-w', filePath], sudoPassword);
         } else throw error;
       }
       return NextResponse.json({ success: true });
     }
 
     if (action === 'delete') {
-      try { await execAsync(`launchctl unload -w "${filePath}"`); } catch (e) { } // ignore unload error
+      try { await execAsync('/bin/launchctl', ['unload', '-w', filePath]); } catch (e) { } // ignore unload error
       try {
         await fs.unlink(filePath);
       } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
         if (error.code === 'EACCES' || error.code === 'EPERM') {
-          await runCommandWithSudo(`rm -f "${filePath}"`, sudoPassword);
+          await runCommandWithSudo(['/bin/rm', '-f', filePath], sudoPassword);
         } else throw error;
       }
       return NextResponse.json({ success: true });
@@ -78,12 +78,12 @@ export async function POST(request: Request) {
 
     if (action === 'rename') {
       if (!newFilePath) return NextResponse.json({ error: 'MISSING_NEW_PATH' }, { status: 400 });
-      try { await execAsync(`launchctl unload -w "${filePath}"`); } catch (e) { }
+      try { await execAsync('/bin/launchctl', ['unload', '-w', filePath]); } catch (e) { }
       try {
         await fs.rename(filePath, newFilePath);
       } catch (e: unknown) { const error = e as { code?: string; stderr?: string; message?: string };
         if (error.code === 'EACCES' || error.code === 'EXDEV' || error.code === 'EPERM') {
-          await runCommandWithSudo(`mv "${filePath}" "${newFilePath}"`, sudoPassword);
+          await runCommandWithSudo(['/bin/mv', filePath, newFilePath], sudoPassword);
         } else throw error;
       }
       return NextResponse.json({ success: true });

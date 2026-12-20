@@ -100,16 +100,22 @@ if (!c.jwtSecret || c.jwtSecret.startsWith("CHANGE_ME")) {
 cat << EOF > "$APP_DIR/start.sh"
 #!/bin/bash
 DIR="\$( cd "\$( dirname "\${BASH_SOURCE[0]}" )" && pwd )"
-cd "\$DIR"
+cd "\$DIR" || exit 1
 
 # Set path just in case LaunchAgent doesn't have it
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:\$PATH"
 
-# Pass the session secret from config.json to the server
-export JWT_SECRET="\$($NODE_PATH -e 'process.stdout.write(require("./config.json").jwtSecret || "")')"
-
-# Run the server on the configured port
-PORT=$APP_PORT $NODE_PATH server.js
+# Validate the deployed config before starting the standalone server.
+PORT=$APP_PORT exec "$NODE_PATH" -e '
+const config = require("./config.json");
+const secret = config.jwtSecret;
+if (typeof secret !== "string" || !secret || secret.startsWith("CHANGE_ME")) {
+  throw new Error("Missing session secret. Run deploy.sh again.");
+}
+process.env.JWT_SECRET = secret;
+process.env.HOSTNAME = config.deploy?.allowLAN === true ? "0.0.0.0" : "127.0.0.1";
+require("./server.js");
+'
 EOF
 chmod +x "$APP_DIR/start.sh"
 

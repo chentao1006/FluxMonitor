@@ -114,6 +114,7 @@ class ProcessManager: ObservableObject {
         var env = ProcessInfo.processInfo.environment
         let port = UserDefaults.standard.integer(forKey: "port") != 0 ? UserDefaults.standard.integer(forKey: "port") : 4210
         env["PORT"] = "\(port)"
+        env["HOSTNAME"] = UserDefaults.standard.bool(forKey: "allowLAN") ? "0.0.0.0" : "127.0.0.1"
         env["NODE_ENV"] = "production"
         env["FLUX_RESTART_SUPPORTED"] = "1"
         
@@ -133,7 +134,7 @@ class ProcessManager: ObservableObject {
         // Pass the session secret to the middleware (Edge Runtime doesn't have FS).
         // A random one is created on first start, never a shared default.
         guard let secret = ConfigManager.shared.ensureJWTSecret() else {
-            appendLog("[ERROR] Cannot start service: could not create a session secret.\n")
+            appendLog("[ERROR] Cannot start service: could not read or persist the session secret in config.json.\n")
             return
         }
         env["JWT_SECRET"] = secret

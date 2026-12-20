@@ -185,7 +185,7 @@ export async function POST(request: Request) {
           await fs.unlink(p);
         } catch (errorRaw: unknown) { const error = errorRaw as { code?: string; message?: string };
           if (error.code === 'EACCES' || error.code === 'EPERM') {
-            await runCommandWithSudo(`rm "${p}"`, sudoPassword);
+            await runCommandWithSudo(['/bin/rm', p], sudoPassword);
           } else {
             throw error;
           }
@@ -223,7 +223,7 @@ export async function POST(request: Request) {
               await fs.symlink(filePath, enabledFile);
             } catch (errorRaw: unknown) { const error = errorRaw as { code?: string; message?: string };
               if (error.code === 'EACCES' || error.code === 'EPERM') {
-                await runCommandWithSudo(`ln -s "${filePath}" "${enabledFile}"`, sudoPassword);
+                await runCommandWithSudo(['/bin/ln', '-s', filePath, enabledFile], sudoPassword);
               } else throw error;
             }
           }
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
             await fs.rename(filePath, newPath);
           } catch (errorRaw: unknown) { const error = errorRaw as { code?: string; message?: string };
             if (error.code === 'EACCES' || error.code === 'EPERM') {
-              await runCommandWithSudo(`mv "${filePath}" "${newPath}"`, sudoPassword);
+              await runCommandWithSudo(['/bin/mv', filePath, newPath], sudoPassword);
             } else throw error;
           }
         }
@@ -255,7 +255,7 @@ export async function POST(request: Request) {
               await fs.unlink(enabledFile);
             } catch (errorRaw: unknown) { const error = errorRaw as { code?: string; message?: string };
               if (error.code === 'EACCES' || error.code === 'EPERM') {
-                await runCommandWithSudo(`rm "${enabledFile}"`, sudoPassword);
+                await runCommandWithSudo(['/bin/rm', enabledFile], sudoPassword);
               } else throw error;
             }
           }
@@ -265,7 +265,7 @@ export async function POST(request: Request) {
             await fs.rename(filePath, newPath);
           } catch (errorRaw: unknown) { const error = errorRaw as { code?: string; message?: string };
             if (error.code === 'EACCES' || error.code === 'EPERM') {
-              await runCommandWithSudo(`mv "${filePath}" "${newPath}"`, sudoPassword);
+              await runCommandWithSudo(['/bin/mv', filePath, newPath], sudoPassword);
             } else throw error;
           }
         }

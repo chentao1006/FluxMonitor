@@ -4,6 +4,7 @@ import CoreImage.CIFilterBuiltins
 struct ServiceView: View {
     @StateObject var pm = ProcessManager.shared
     @StateObject var i18n = I18N.shared
+    @AppStorage("allowLAN") private var allowLAN = false
     @AppStorage("port") var port = 4210
     @AppStorage("username") var username = ""
     @AppStorage("password") var password = ""
@@ -30,14 +31,14 @@ struct ServiceView: View {
                             .font(.system(size: 20, weight: .bold))
                     }
                     
-                    if pm.isRunning && !localIPs.isEmpty {
+                    if pm.isRunning {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(i18n.t("address"))
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 12) {
-                                    ForEach(localIPs, id: \.self) { ip in
+                                    ForEach(["127.0.0.1"] + (allowLAN ? localIPs : []), id: \.self) { ip in
                                         AddressLinkView(ip: ip, port: port)
                                     }
                                 }
@@ -92,6 +93,7 @@ struct ServiceView: View {
                         .textFieldStyle(.roundedBorder)
                         .frame(width: 80)
                     Spacer()
+                    Toggle(i18n.t("allow_lan"), isOn: $allowLAN)
                 }
             }
             .padding()
