@@ -14,6 +14,22 @@ for arg in "$@"; do
     fi
 done
 
+# Keep release archives off shared Xcode build databases, including external drives.
+LOCK_FILE="$PWD/launcher/.bundle.lock"
+if ! /usr/bin/shlock -p "$$" -f "$LOCK_FILE"; then
+    echo "Cannot lock launcher build output. Check for another running bundle." >&2
+    exit 1
+fi
+DERIVED_DIR=""
+cleanup_bundle() {
+    if [ -n "$DERIVED_DIR" ]; then
+        rm -rf "$DERIVED_DIR"
+    fi
+    rm -f "$LOCK_FILE"
+}
+trap cleanup_bundle EXIT
+DERIVED_DIR=$(mktemp -d "/private/tmp/FluxMonitor-archive.XXXXXXXX") || exit 1
+
 # --- Ensure Sparkle tools exist locally ---
 if [ ! -x "${SPARKLE_BIN_PATH}/generate_appcast" ]; then
     echo "⬇️ Sparkle tools not found at ${SPARKLE_BIN_PATH}. Downloading..."
@@ -85,7 +101,7 @@ echo "Using Scheme: $SCHEME_NAME"
 
 # Fetch Build Settings from Xcode
 echo "Fetching build settings for $SCHEME_NAME..."
-BUILD_SETTINGS=$(xcodebuild -showBuildSettings -project "$PROJECT" -scheme "$SCHEME_NAME" -configuration Release)
+BUILD_SETTINGS=$(xcodebuild -showBuildSettings -project "$PROJECT" -scheme "$SCHEME_NAME" -derivedDataPath "$DERIVED_DIR" -configuration Release)
 APP_NAME=$(echo "$BUILD_SETTINGS" | grep -m1 " PRODUCT_NAME =" | awk -F' = ' '{print $2}')
 BUNDLE_ID=$(echo "$BUILD_SETTINGS" | grep -m1 " PRODUCT_BUNDLE_IDENTIFIER =" | awk -F' = ' '{print $2}')
 TEAM_ID=$(echo "$BUILD_SETTINGS" | grep -m1 " DEVELOPMENT_TEAM =" | awk -F' = ' '{print $2}')
@@ -151,6 +167,7 @@ ARCHIVE_LOG="$BUILD_DIR/archive.log"
 if ! xcodebuild archive \
     -project "$PROJECT" \
     -scheme "$SCHEME_NAME" \
+    -derivedDataPath "$DERIVED_DIR" \
     -configuration Release \
     -archivePath "$BUILD_DIR/$APP_NAME.xcarchive" \
     ARCHS="arm64 x86_64" \
@@ -170,6 +187,7 @@ if ! xcodebuild archive \
         xcodebuild archive \
             -project "$PROJECT" \
             -scheme "$SCHEME_NAME" \
+            -derivedDataPath "$DERIVED_DIR" \
             -configuration Release \
             -archivePath "$BUILD_DIR/$APP_NAME.xcarchive" \
             ARCHS="arm64 x86_64" \
