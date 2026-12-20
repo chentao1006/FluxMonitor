@@ -1,13 +1,16 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-const DEFAULT_JWT_SECRET = 'CHANGE_ME_TO_A_LONG_RANDOM_STRING';
-
 export interface SessionPayload {
   username: string;
 }
 
 function getJwtSecretBytes(): Uint8Array {
-  return new TextEncoder().encode(process.env.JWT_SECRET || DEFAULT_JWT_SECRET);
+  const secret = process.env.JWT_SECRET;
+  // A shared default would let anyone forge a session, so refuse to run without a real secret.
+  if (!secret || secret.startsWith('CHANGE_ME')) {
+    throw new Error('JWT_SECRET is not set or is still a CHANGE_ME placeholder');
+  }
+  return new TextEncoder().encode(secret);
 }
 
 export async function signSessionToken(username: string, expirationTime: string): Promise<string> {

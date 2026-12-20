@@ -1,4 +1,5 @@
 import Cocoa
+import Security
 import SwiftUI
 import Sparkle
 import Combine
@@ -441,6 +442,24 @@ class ConfigManager {
             deploy["port"] = port
             json["deploy"] = deploy
         }
+    }
+
+    /// Returns the session signing secret from config.json. When it is missing or
+    /// still a CHANGE_ME placeholder, a random one is generated and saved first.
+    func ensureJWTSecret() -> String? {
+        if let data = try? Data(contentsOf: configFileUrl),
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let secret = json["jwtSecret"] as? String,
+           !secret.isEmpty, !secret.hasPrefix("CHANGE_ME") {
+            return secret
+        }
+        var bytes = [UInt8](repeating: 0, count: 32)
+        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { return nil }
+        let secret = bytes.map { String(format: "%02x", $0) }.joined()
+        updateConfig { json in
+            json["jwtSecret"] = secret
+        }
+        return secret
     }
 
     /// Same rule as the dashboard: a module is on unless config.json sets it to false.

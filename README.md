@@ -101,6 +101,8 @@ Remotely connect to, monitor, and control your Mac from anywhere using your smar
    npm run dev
    ```
 
+   Development uses `JWT_SECRET` first, then `jwtSecret` from `config.json`. If neither is set or the file contains a `CHANGE_ME` placeholder, the dev server generates a temporary secret. Restarting it invalidates those sessions.
+
 3. **AI Configuration (Optional)**:
    To use the optional AI-assisted features, configure your OpenAI API Key and endpoint in `config.json` or through the dashboard Settings page.
 

@@ -99,6 +99,8 @@ brew install --cask flux-monitor
    npm run dev
    ```
 
+   开发服务器优先使用环境变量 `JWT_SECRET`，其次读取 `config.json` 中的 `jwtSecret`。未设置环境变量且配置文件中的密钥为空或以 `CHANGE_ME` 开头时，开发服务器会生成临时密钥，重启后需要重新登录。
+
 3. **配置 AI 引擎 (可选)**:
    若要使用选配的 AI 辅助功能，请在设置页面内或编辑 `config.json` 文件添加 OpenAI API 密钥和接口。
 

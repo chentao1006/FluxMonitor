@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants';
+import nextConfig from '../next.config';
 import { signSessionToken } from '../src/lib/auth';
 import { createFirewallHandlers } from '../src/lib/firewall-server';
 import type { FirewallPolicy, FirewallStatus } from '../src/lib/firewall';
@@ -192,12 +194,13 @@ test('API enforces session auth, known user, and feature flag', async () => {
       fixture.configPath,
       JSON.stringify({ users: [{ username: 'admin', password: 'secret' }], ai: {}, features: { firewall: true } })
     );
+    // Without a real secret, no session can be signed or verified.
     delete process.env.JWT_SECRET;
-    const defaultSecretToken = await signSessionToken('admin', '1h');
-    const defaultSecretGet = await GET(
-      new Request('http://localhost:4210/api/firewall', { headers: { cookie: `token=${defaultSecretToken}` } })
+    await assert.rejects(signSessionToken('admin', '1h'));
+    const noSecretGet = await GET(
+      new Request('http://localhost:4210/api/firewall', { headers: { cookie: `token=${adminToken}` } })
     );
-    assert.equal(defaultSecretGet.status, 200);
+    assert.equal(noSecretGet.status, 401);
   } finally {
     fixture.restoreEnv();
   }
@@ -520,6 +523,30 @@ test('only authorized, validated log reads reach the helper and return their own
     const legacy = await GET(request('view=logs'));
     assert.equal(legacy.status, 503);
     assert.deepEqual(await legacy.json(), { error: 'upgrade_required' });
+  } finally {
+    fixture.restoreEnv();
+  }
+});
+
+test('next dev shares a configured or temporary session secret without affecting builds', async () => {
+  const fixture = setupFixture({ jwtSecret: 'config-secret' });
+  try {
+    nextConfig(PHASE_DEVELOPMENT_SERVER);
+    assert.equal(process.env.JWT_SECRET, 'api-test-jwt-secret');
+    delete process.env.JWT_SECRET;
+    nextConfig(PHASE_PRODUCTION_BUILD);
+    assert.equal(process.env.JWT_SECRET, undefined);
+    nextConfig(PHASE_DEVELOPMENT_SERVER);
+    assert.equal(process.env.JWT_SECRET, 'config-secret');
+
+    delete process.env.JWT_SECRET;
+    fs.writeFileSync(fixture.configPath, JSON.stringify({ jwtSecret: 'CHANGE_ME' }));
+    nextConfig(PHASE_DEVELOPMENT_SERVER);
+    const secret = process.env.JWT_SECRET;
+    assert.match(secret ?? '', /^[a-f0-9]{64}$/);
+    await signSessionToken('admin', '1h');
+    nextConfig(PHASE_DEVELOPMENT_SERVER);
+    assert.equal(process.env.JWT_SECRET, secret);
   } finally {
     fixture.restoreEnv();
   }

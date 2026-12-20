@@ -87,6 +87,16 @@ fi
 
 echo "7. Generating start.sh for LaunchAgent..."
 NODE_PATH=$(which node || echo "node")
+
+# Every install needs its own session secret; a shared default lets anyone forge a login.
+(cd "$APP_DIR" && "$NODE_PATH" -e '
+const fs = require("fs");
+const c = JSON.parse(fs.readFileSync("config.json", "utf8"));
+if (!c.jwtSecret || c.jwtSecret.startsWith("CHANGE_ME")) {
+  c.jwtSecret = require("crypto").randomBytes(32).toString("hex");
+  fs.writeFileSync("config.json", JSON.stringify(c, null, 2) + "\n");
+  console.log("Generated a random jwtSecret in config.json.");
+}')
 cat << EOF > "$APP_DIR/start.sh"
 #!/bin/bash
 DIR="\$( cd "\$( dirname "\${BASH_SOURCE[0]}" )" && pwd )"
@@ -94,6 +104,9 @@ cd "\$DIR"
 
 # Set path just in case LaunchAgent doesn't have it
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:\$PATH"
+
+# Pass the session secret from config.json to the server
+export JWT_SECRET="\$($NODE_PATH -e 'process.stdout.write(require("./config.json").jwtSecret || "")')"
 
 # Run the server on the configured port
 PORT=$APP_PORT $NODE_PATH server.js
