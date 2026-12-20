@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查看 Mac 上哪个进程占用了端口 | Flux Monitor</title><meta name="description" content="本地开发服务提示端口被占用时，先看是谁在监听，再决定要不要停止。"><link rel="canonical" href="https://flux.ct106.com/guides/zh-hans/find-process-using-port/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/find-process-using-port/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/find-process-using-port/">
+<meta property="og:title" content="查看 Mac 上哪个进程占用了端口"><meta property="og:description" content="本地开发服务提示端口被占用时，先看是谁在监听，再决定要不要停止。"><meta property="og:url" content="https://flux.ct106.com/guides/zh-hans/find-process-using-port/">
+<style>html{color-scheme:light dark}body{font:1.06rem/1.7 system-ui,sans-serif;max-width:46rem;margin:auto;padding:1.6rem}nav{padding-bottom:1rem;border-bottom:1px solid #8886}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,7vw,3.3rem)}.lead{font-size:1.25rem}a{text-underline-offset:.19em}footer{border-top:1px solid #8886;margin-top:2.5rem;padding-top:1rem}main{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">Flux Monitor</a> · <a href="/guides/en/find-process-using-port/" lang="en">English</a> · <a href="/guides/zh-hans/find-process-using-port/" lang="zh-Hans">简体中文</a></nav>
+<main><article><h1>查看 Mac 上哪个进程占用了端口</h1><p class="lead">本地开发服务提示端口被占用时，先看是谁在监听，再决定要不要停止。</p><h2>定位监听进程</h2><p>在浮光面板打开端口管理，查找报错中的具体端口，例如 3000。用显示的进程名和 PID 判断它是之前启动的开发服务，还是正在使用的其他程序。</p><h2>安全消除冲突</h2><p>进程仍有用途就给新服务换一个端口；若确认是旧服务，先从原来的终端或应用正常停止，再回到面板验证端口已释放。</p><p><a href="https://flux.ct106.com/#download">获取 Mac 版浮光</a></p></article>
+<section><h2>更多指南</h2><ul><li><a href="/guides/zh-hans/">用浮光面板监控 Mac：从概览到排错</a></li><li><a href="/guides/zh-hans/docker-on-mac/">在 Mac 上检查 Docker 容器状态</a></li></ul></section></main>
+<footer><a href="/">Flux Monitor</a></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
+</body></html>

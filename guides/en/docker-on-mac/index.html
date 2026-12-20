@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Docker containers on a Mac | Flux Monitor</title><meta name="description" content="A web service is down. Before restarting anything, find out whether its container is stopped or still running."><link rel="canonical" href="https://flux.ct106.com/guides/en/docker-on-mac/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/docker-on-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/docker-on-mac/">
+<meta property="og:title" content="Check Docker containers on a Mac"><meta property="og:description" content="A web service is down. Before restarting anything, find out whether its container is stopped or still running."><meta property="og:url" content="https://flux.ct106.com/guides/en/docker-on-mac/">
+<style>html{color-scheme:light dark}body{font:1.06rem/1.7 system-ui,sans-serif;max-width:46rem;margin:auto;padding:1.6rem}nav{padding-bottom:1rem;border-bottom:1px solid #8886}h1,h2{line-height:1.2}h1{font-size:clamp(2rem,7vw,3.3rem)}.lead{font-size:1.25rem}a{text-underline-offset:.19em}footer{border-top:1px solid #8886;margin-top:2.5rem;padding-top:1rem}main{overflow-wrap:anywhere}</style></head>
+<body><nav><a href="/">Flux Monitor</a> · <a href="/guides/en/docker-on-mac/" lang="en">English</a> · <a href="/guides/zh-hans/docker-on-mac/" lang="zh-Hans">简体中文</a></nav>
+<main><article><h1>Check Docker containers on a Mac</h1><p class="lead">A web service is down. Before restarting anything, find out whether its container is stopped or still running.</p><h2>Find the right container</h2><p>Start the Flux Monitor launcher on the Mac running Docker, open its dashboard, and go to Docker. Match the container name to the service, then check its status. If Docker itself is not running, start Docker first and reopen the view.</p><h2>Check the next layer</h2><p>If the container is running but the app is unreachable, compare its published port with the address you are testing. If the name or port differs from what you expected, resolve that before restarting. After making a change, test the actual app endpoint again.</p><p><a href="https://flux.ct106.com/#download">Get Flux Monitor for Mac</a></p></article>
+<section><h2>More guides</h2><ul><li><a href="/guides/en/">Monitor and troubleshoot your Mac with Flux Monitor</a></li><li><a href="/guides/en/find-process-using-port/">Find what is using a port on your Mac</a></li></ul></section></main>
+<footer><a href="/">Flux Monitor</a></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
+</body></html>
