@@ -51,3 +51,8 @@
 .guide-language a[aria-current="page"] { color:var(--g-accent); }
 .noti-guide .guide-cta { background:var(--primary); }
 @media(max-width:500px){.guide-language ul { left:0;right:auto; }}
+
+.guide-control-path{display:flex;align-items:center;flex-wrap:wrap;gap:.36rem;margin:.25rem 0 .48rem;line-height:1.45}
+.guide-control-path kbd{font:inherit;font-size:.82rem;font-weight:650;border:1px solid var(--g-line);background:var(--g-bg);color:var(--g-fg);border-radius:5px;padding:.12rem .36rem;white-space:normal}
+.guide-checked{margin:1rem 0 0;padding:.72rem .86rem;border:1px solid var(--g-line);border-radius:10px;background:var(--g-bg);overflow-wrap:anywhere}
+.guide-screen-note{display:block;margin:.24rem 0 0;font-size:.78rem}
