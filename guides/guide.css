@@ -43,3 +43,11 @@
 .guide-figure{min-width:0;margin:0}.guide-figure figcaption{font-size:.86rem;color:var(--g-muted);margin:.6rem 0 0;text-align:center}
 .noti-guide .guide-shot{max-height:400px;width:100%;object-fit:contain;object-position:top;background:#fff}
 @media(max-width:730px){.guide-hero,.guide-grid{grid-template-columns:minmax(0,1fr)}.guide-hero h1{overflow-wrap:anywhere}.guide-related,.guide-article{min-width:0}}
+
+.guide-language { position: relative; color: var(--g-fg); white-space: nowrap; }
+.guide-language summary { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; cursor: pointer; }
+.guide-language ul { position: absolute; top: 100%; right: 0; min-width: 10rem; max-height: 52vh; overflow-y: auto; padding: .45rem; margin: .4rem 0 0; list-style: none; border: 1px solid var(--g-line); border-radius: 12px; background: var(--g-panel); box-shadow: var(--g-shadow); z-index: 1; }
+.guide-language li a { display:block; padding:.3rem .5rem; border-radius:6px }
+.guide-language a[aria-current="page"] { color:var(--g-accent); }
+.noti-guide .guide-cta { background:var(--primary); }
+@media(max-width:500px){.guide-language ul { left:0;right:auto; }}
