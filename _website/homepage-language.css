@@ -1,0 +1,9 @@
+.site-language { position:relative; display:inline-block; flex:none; }
+.site-language summary { display:inline-flex !important; align-items:center; gap:.35em; cursor:pointer; white-space:nowrap; list-style:none; }
+.site-language summary::-webkit-details-marker { display:none; }
+.site-language[open] ul { position:absolute; top:calc(100% + .4rem); right:0; z-index:30; width:max-content; min-width:10rem; max-width:calc(100vw - 2rem); max-height:min(70vh,32rem); overflow:auto; margin:0; padding:.4rem; list-style:none; background:#161c26; color:#fff; border:1px solid #586175; box-shadow:0 .5rem 2rem #0005; border-radius:.65rem; }
+.site-language li > a { display:block !important; margin:0; padding:.35rem .65rem; color:#fff !important; border-radius:.35rem; text-decoration:none; }
+.site-language li > a:hover,.site-language li > a:focus-visible,.site-language a[aria-current="true"] { background:#334661; }
+@media (max-width: 780px) {
+  .site-language[open] ul { right: max(.5rem, calc(100% - 6.5rem)); }
+}

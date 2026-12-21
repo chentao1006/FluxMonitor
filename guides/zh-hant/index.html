@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用浮光面板監控 Mac：從概覽到排錯 | Flux Monitor</title><meta name="description" content="浮光面板把系統狀態、程序、連接埠和 Docker 匯總到同一個網頁。"><link rel="canonical" href="https://flux.ct106.com/guides/zh-hant/">
+<meta property="og:title" content="用浮光面板監控 Mac：從概覽到排錯"><meta property="og:description" content="浮光面板把系統狀態、程序、連接埠和 Docker 匯總到同一個網頁。"><meta property="og:url" content="https://flux.ct106.com/guides/zh-hant/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/guides/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://flux.ct106.com/guides/ja/">
+<link rel="alternate" hreflang="de" href="https://flux.ct106.com/guides/de/">
+<link rel="alternate" hreflang="es" href="https://flux.ct106.com/guides/es/">
+<link rel="alternate" hreflang="fr" href="https://flux.ct106.com/guides/fr/">
+<link rel="alternate" hreflang="it" href="https://flux.ct106.com/guides/it/">
+<link rel="alternate" hreflang="ko" href="https://flux.ct106.com/guides/ko/">
+<link rel="icon" href="/public/logo.png">
+<link rel="stylesheet" href="/guides/brand.css">
+<link rel="stylesheet" href="/guides/guide.css"></head>
+<body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>浮光面板</span></a><nav class="guide-links"><a href="/#features">功能</a><a href="/#download">下載</a><a class="guide-current" href="/guides/zh-hant/">使用指南</a><details class="guide-language"><summary>語言 · 繁體中文</summary><ul><li><a href="/guides/en/" lang="en" hreflang="en">English</a></li><li><a href="/guides/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/guides/zh-hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li><li><a href="/guides/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/guides/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/guides/es/" lang="es" hreflang="es">Español</a></li><li><a href="/guides/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/guides/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/guides/ko/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
+<main class="guide-shell">
+<section class="guide-hero"><div class="guide-intro"><p class="guide-tag"><a href="/guides/zh-hant/">使用指南</a> / 功能總覽</p><h1>用浮光面板監控 Mac：從概覽到排錯</h1><p class="guide-lead">浮光面板是一款 macOS 控制面板，適合用 Mac mini 或閒置 Mac 跑開發服務和日常自托管任務的人。</p><p class="guide-lead">浮光面板把系統狀態、程序、連接埠和 Docker 匯總到同一個網頁。</p><a class="guide-cta" href="/#download">下載浮光面板</a></div><figure class="guide-figure"><img class="guide-shot" src="/screenshots/zh/000001.jpg" alt="浮光面板的系統概覽顯示資源指標與本機服務狀態。"><figcaption>浮光面板的系統概覽顯示資源指標與本機服務狀態。 <span class="guide-screen-note">畫面來自較早的版本，請依下方按鈕名稱操作。</span></figcaption></figure></section>
+<div class="guide-grid"><article class="guide-article" data-source-checked="true"><section class="guide-context"><h2>開始之前</h2><p>在需要檢查的 Mac 上安裝浮光啓動器。先從本機開始，不用開放局域網存取。Docker 等單獨安裝的服務則需要先準備好。</p></section><section><span class="guide-number">01</span><h2>實操步驟</h2><ol><li><span class="guide-control-path"><kbd>啟動</kbd> <span aria-hidden="true">→</span> <kbd>開啟浮光面板 (網頁版)</kbd></span>監控服務若未執行，從選單列的浮光圖示啟動，再開啟浮光面板網頁版。未啟動時，開啟面板的選項無法使用。預設網址是 http://localhost:4210；若自行改過連接埠，以啟動器的設定為準。</li><li><span class="guide-control-path"><kbd>系統概覽</kbd> <span aria-hidden="true">→</span> <kbd>系統概覽</kbd></span>進入系統概覽，先在空閒時記錄大致的 CPU 和內存水平，再在問題復現時回來看。</li><li><span class="guide-control-path"><kbd>處理程序管理</kbd> <span aria-hidden="true">→</span> <kbd>通訊埠管理</kbd> <span aria-hidden="true">→</span> <kbd>Docker</kbd></span>按症狀選頁面：CPU 佔用高看程序；啓動提示連接埠衝突看連接埠；容器起不來看 Docker。</li></ol><p class="guide-checked guide-caution"><strong>範例:</strong> 啟動器需要 macOS 12.4 或後續版本。若面板停用某項功能，側邊欄就不會列出該功能。</p></section><section><span class="guide-number">02</span><h2>怎樣算成功</h2><p>無需更改任何設定，就能看到實時指標，並定位到一個明確的程序、連接埠或容器。</p><div class="guide-copy-check"><h2>遇到問題</h2><p>網頁打不開時，回到啓動器確認服務已執行。預設只監聽本機，不要拿這台 Mac 的本機地址在別的設備上測試。</p></div></section><section><span class="guide-number">03</span><h2>下一步</h2><p>從下面的指南選擇與你遇到的問題對應的一篇。除非確實需要且網絡可信，否則保持局域網存取關閉。</p></section></article>
+<aside class="guide-related"><h2>更多指南</h2><ul><li><a href="/guides/zh-hant/docker-on-mac/"><span>功能指南</span><strong>在 Mac 上檢查 Docker 容器狀態</strong><b aria-hidden="true">→</b></a></li><li><a href="/guides/zh-hant/find-process-using-port/"><span>功能指南</span><strong>查看 Mac 上哪個程序佔用了連接埠</strong><b aria-hidden="true">→</b></a></li></ul></aside></div></main>
+<footer class="guide-footer"><div class="guide-footer-inner"><a href="/"><img src="/public/logo.png" width="28" height="28" alt="">浮光面板</a><a href="/">返回官網</a><a href="/guides/zh-hant/">使用指南</a></div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
+</body></html>

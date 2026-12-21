@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flux.ct106.com/sitemap.xml
