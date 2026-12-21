@@ -1149,7 +1149,7 @@ class TunnelManager: ObservableObject {
                 return
             }
             let now = Date()
-            if lastPublicHealthCheckAt.map({ now.timeIntervalSince($0) >= publicHealthCheckInterval }) ?? true {
+            if consecutiveHealthCheckFailures > 0 || lastPublicHealthCheckAt.map({ now.timeIntervalSince($0) >= publicHealthCheckInterval }) ?? true {
                 lastPublicHealthCheckAt = now
                 checkPublicURL(url)
             }
@@ -1165,10 +1165,23 @@ class TunnelManager: ObservableObject {
         guard let url = URL(string: urlString), let checkedProcess = process else { return }
 
         var request = URLRequest(url: url)
-        request.httpMethod = "HEAD"
+        // GET exposes provider errors even when the gateway returns HTTP 200.
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.httpShouldHandleCookies = false
         request.timeoutInterval = 10
 
-        URLSession.shared.dataTask(with: request) { [weak self] _, response, error in
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            let code = (response as? HTTPURLResponse)?.statusCode
+            let responseError = data.flatMap { data -> String? in
+                guard let body = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                      let value = body["error"], !(value is NSNull) else { return nil }
+                if let message = value as? String {
+                    let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return trimmed.isEmpty ? nil : String(trimmed.prefix(200))
+                }
+                if let flag = value as? NSNumber, !flag.boolValue { return nil }
+                return "Public URL returned a JSON error"
+            }
             DispatchQueue.main.async {
                 guard let self = self,
                       self.process === checkedProcess,
@@ -1176,16 +1189,17 @@ class TunnelManager: ObservableObject {
                       case .running(let currentURL) = self.status,
                       currentURL == urlString else { return }
 
-                if response != nil {
+                if error == nil, let code, (200..<400).contains(code), responseError == nil {
                     self.consecutiveHealthCheckFailures = 0
                     return
                 }
 
                 self.consecutiveHealthCheckFailures += 1
+                let detail = responseError ?? error?.localizedDescription ?? code.map { "HTTP \($0)" } ?? "no response"
+                self.appendLog("Public URL check failed (\(self.consecutiveHealthCheckFailures)/\(self.healthCheckFailureThreshold)): \(detail)\n")
                 guard self.consecutiveHealthCheckFailures >= self.healthCheckFailureThreshold else { return }
 
                 self.consecutiveHealthCheckFailures = 0
-                let detail = error?.localizedDescription ?? "no response"
                 self.appendLog("Public URL health check failed repeatedly (\(detail)). Restarting tunnel...\n")
                 self.restart()
             }

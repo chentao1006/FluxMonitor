@@ -79,6 +79,24 @@ expect(manager.currentFailureAllowsExtendedRetry, "WebSocket handshake failures 
 expect(manager.currentFailureNeedsAccountCleanup, "WebSocket handshake failures must inspect stale account registrations")
 manager.process = nil
 
+reset()
+regressionDefaults.set(true, forKey: "autoStartTunnel")
+let publicURL = "https://local-saved.instatunnel.my"
+manager.process = handshakeProcess
+manager.status = .running(url: publicURL)
+for (code, body, failures) in [(404, "", 1), (502, "", 2), (200, "<html>Login</html>", 0),
+                               (200, #"{"error":"Tunnel offline","code":42}"#, 1),
+                               (200, #"{"error":{"message":"Unavailable"}}"#, 2),
+                               (200, #"{"error":null}"#, 0), (200, #"{"error":false}"#, 0),
+                               (200, #"{"error":" "}"#, 0),
+                               (200, #"{"error":"Tunnel not found"}"#, 1), (404, "", 2), (404, "", 0)] {
+    FakeHTTP.reply = { _ in (code, Data(body.utf8)) }
+    manager.checkPublicURL(publicURL)
+    drain()
+    expect(manager.consecutiveHealthCheckFailures == failures, "Unexpected health count for HTTP \(code)")
+}
+expect(manager.restartWorkItem != nil, "Repeated public errors must restart the tunnel")
+
 // Exercise actual Process stderr/EOF/exit coordination, including the reported bug.
 for (error, shouldForget) in [
     ("failed to check tunnel existence: Get endpoint: EOF", false),
