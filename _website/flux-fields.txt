@@ -1,0 +1,55 @@
+Features
+Download
+Guides
+Get Flux
+Mac control plane
+Monitor, manage, and control your Mac remotely.
+Flux pairs a native macOS launcher with a web dashboard and Flux Remote. Watch system health, manage ports and firewall rules, inspect logs, control Docker and Nginx, and keep your Mac reachable from anywhere.
+Download for macOS
+Mobile clients:
+One Mac, local and remote control.
+Run Flux Monitor on your Mac. Use Flux Remote when you need status, access, and control away from the desk.
+Start the macOS launcher
+The native launcher runs the monitor service, keeps a menu bar entry, and opens the local dashboard.
+Operate from the browser
+Inspect CPU, memory, processes, ports, logs, configs, LaunchAgents, Docker, and Nginx in one place.
+Flux Remote connects to your Mac so you can check status and handle common operations on the go.
+Built for Macs you want to reach.
+Flux focuses on the operational tasks you actually need when a Mac is running apps, services, containers, or remote workflows.
+System monitor
+CPU, memory, disk, network, and terminal execution from the dashboard.
+Process control
+Find high-usage processes and inspect runtime behavior quickly.
+Port manager
+Trace listening ports to owning processes and release occupied ports.
+Firewall
+Allow or block inbound ports by address with ordered macOS PF rules, turned on or off in one click.
+Log analysis
+Browse service logs and use optional AI assistance for explanations.
+Config audit
+Edit configuration files with history and AI-assisted review.
+Launch services
+Manage LaunchAgents and LaunchDaemons without leaving the dashboard.
+Control containers and images, then inspect resource use and logs.
+Manage site configs and operational state for local web services.
+Operational views without the admin clutter.
+The interface keeps monitoring, configuration, and action flows close together, so checking the machine and fixing common issues stay in the same context.
+Public access through InstaTunnel when you need an external route.
+Optional OpenAI configuration for logs, config review, and troubleshooting.
+Homebrew cask and DMG options for the macOS launcher.
+Download by role.
+Install Flux Monitor on the Mac you want to manage. Use Flux Remote to connect and control it on the go.
+macOS app
+Flux Monitor for macOS
+Runs on your Mac. Starts the local monitor service, keeps the dashboard available, and exposes management modules for the machine.
+Download DMG
+For the Mac you want to monitor, access, and control.
+Includes native launcher and menu bar control.
+Needed before Flux Remote can connect to your machine.
+Remote app
+Connects to your Mac through Flux Monitor so you can monitor state and perform operations away from the desk.
+Setup guide
+For remote monitoring and management from mobile devices.
+Requires Flux Monitor running on the Mac.
+Available from the App Store as Flux Remote.
+View Source Code on GitHub

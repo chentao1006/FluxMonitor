@@ -5,9 +5,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>浮光面板 Flux Monitor - Mac Monitoring & Remote Control</title>
-    <meta name="description"
-        content="Flux Monitor is a Mac monitoring, management, and remote control dashboard with a native macOS launcher and Flux Remote mobile client.">
+    <title>Flux Monitor - Mac Monitoring &amp; Remote Control</title>
+    <meta name="description" content="Flux Monitor is a Mac monitoring, management, and remote control dashboard with a native macOS launcher and Flux Remote mobile client.">
     <style>
         :root {
             color-scheme: light;
@@ -902,22 +901,6 @@
             color: var(--text);
         }
 
-        [lang-en] {
-            display: block !important;
-        }
-
-        [lang-zh] {
-            display: none !important;
-        }
-
-        .zh-active [lang-en] {
-            display: none !important;
-        }
-
-        .zh-active [lang-zh] {
-            display: block !important;
-        }
-
         @media (max-width: 1100px) {
 
             .hero,
@@ -1006,35 +989,86 @@
             }
         }
     </style>
+    <link rel="canonical" href="https://flux.ct106.com/">
+    <link rel="alternate" hreflang="en" href="https://flux.ct106.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/zh-hans/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/zh-hant/">
+    <link rel="alternate" hreflang="ja" href="https://flux.ct106.com/ja/">
+    <link rel="alternate" hreflang="ko" href="https://flux.ct106.com/ko/">
+    <link rel="alternate" hreflang="de" href="https://flux.ct106.com/de/">
+    <link rel="alternate" hreflang="es" href="https://flux.ct106.com/es/">
+    <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/fr/">
+    <link rel="alternate" hreflang="it" href="https://flux.ct106.com/it/">
+    <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/">
+<style>.site-language { position:relative; display:inline-block; flex:none; }
+.site-language summary { display:inline-flex !important; align-items:center; gap:.35em; cursor:pointer; white-space:nowrap; list-style:none; }
+.site-language summary::-webkit-details-marker { display:none; }
+.site-language[open] ul { position:absolute; top:calc(100% + .4rem); right:0; z-index:30; width:max-content; min-width:10rem; max-width:calc(100vw - 2rem); max-height:min(70vh,32rem); overflow:auto; margin:0; padding:.4rem; list-style:none; background:#161c26; color:#fff; border:1px solid #586175; box-shadow:0 .5rem 2rem #0005; border-radius:.65rem; }
+.site-language li > a { display:block !important; margin:0; padding:.35rem .65rem; color:#fff !important; border-radius:.35rem; text-decoration:none; }
+.site-language li > a:hover,.site-language li > a:focus-visible,.site-language a[aria-current="true"] { background:#334661; }
+@media (max-width: 780px) {
+  .site-language[open] ul { right: max(.5rem, calc(100% - 6.5rem)); }
+}
+</style>
+<script id="homepage-language">
+(() => {
+  const paths = {"en": "/en/", "zh": "/zh-hans/", "zh-hant": "/zh-hant/", "ja": "/ja/", "ko": "/ko/", "de": "/de/", "es": "/es/", "fr": "/fr/", "it": "/it/"};
+  const key = "flux-lang";
+  function supported(value) {
+    const lang = (value || "").trim().toLowerCase().replace(/_/g, "-");
+    if (lang === "zh-hant" || /^zh-(?:hant(?:-|$)|tw$|hk$|mo$)/.test(lang)) return "zh-hant";
+    if (lang === "zh" || /^zh-(?:hans(?:-|$)|cn$|sg$)/.test(lang)) return "zh";
+    if (lang === "pt" || lang === "pt-br") return paths["pt-br"] ? "pt-br" : null;
+    const primary = lang.split("-")[0];
+    return Object.hasOwn(paths, primary) && primary !== "zh" ? primary : null;
+  }
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.("a[data-homepage-language]");
+    if (!link) return;
+    const locale = supported(link.dataset.homepageLanguage);
+    if (!locale) return;
+    try { localStorage.setItem(key, locale); } catch (_) {}
+  });
+  // The explicit paths are never redirected, including the default-language alias.
+  if (window.location.pathname !== "/") return;
+  const url = new URL(window.location.href);
+  const explicit = supported(url.searchParams.get("lang"));
+  let remembered = null;
+  try { remembered = supported(localStorage.getItem(key)); } catch (_) {}
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const system = Array.from(preferences).map(supported).find(Boolean);
+  const locale = explicit || remembered || system || "en";
+  if (!explicit && locale === "en") return;
+  if (explicit) url.searchParams.delete("lang");
+  window.location.replace(paths[locale] + url.search + url.hash);
+})();
+</script>
 </head>
 
 <body>
     <header>
         <div class="logo-container" onclick="scrollToTop()">
-            <img src="public/logo.png" alt="Flux Logo">
-            <span lang-en>Flux Monitor</span>
-            <span lang-zh>浮光面板</span>
+            <img src="/public/logo.png" alt="Flux Logo">
+            <span>Flux Monitor</span>
+
         </div>
         <div class="nav-actions">
             <a href="#features" class="nav-link">
-                <span lang-en>Features</span>
-                <span lang-zh>功能</span>
+                <span>Features</span>
+
             </a>
             <a href="#download" class="nav-link">
-                <span lang-en>Download</span>
-                <span lang-zh>下载</span>
+                <span>Download</span>
+
             </a>
-            <a href="/guides/en/" class="nav-link guides-nav" lang-en>Guides</a>
-            <a href="/guides/zh-hans/" class="nav-link guides-nav" lang-zh>使用指南</a>
-            <button class="lang-toggle" onclick="toggleLang()">
-                <span lang-en>中文</span>
-                <span lang-zh>English</span>
-            </button>
+            <a href="/guides/en/" class="nav-link guides-nav">Guides</a>
+
+            <details class="site-language"><summary class="lang-toggle" aria-label="Language"><span aria-hidden="true">◎</span> English</summary><ul><li><a href="/en/" hreflang="en" lang="en" data-homepage-language="en" aria-current="true">English</a></li><li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-homepage-language="zh">简体中文</a></li><li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-homepage-language="zh-hant">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-homepage-language="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-homepage-language="ko">한국어</a></li><li><a href="/de/" hreflang="de" lang="de" data-homepage-language="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es" data-homepage-language="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-homepage-language="fr">Français</a></li><li><a href="/it/" hreflang="it" lang="it" data-homepage-language="it">Italiano</a></li></ul></details>
             <a href="https://github.com/chentao1006/FluxMonitor" class="github-button" data-icon="octicon-star"
                 data-size="large" data-show-count="true" aria-label="Star chentao1006/FluxMonitor on GitHub">Star</a>
             <a href="#download" class="btn btn-primary">
-                <span lang-en>Get Flux</span>
-                <span lang-zh>获取浮光</span>
+                <span>Get Flux</span>
+
             </a>
         </div>
     </header>
@@ -1044,18 +1078,17 @@
             <div>
                 <div class="eyebrow">
                     <span class="pulse"></span>
-                    <span lang-en>Mac control plane</span>
-                    <span lang-zh>Mac 控制面板</span>
+                    <span>Mac control plane</span>
+
                 </div>
                 <h1>
-                    <span lang-en><span class="gradient-text">Monitor, manage, and control your Mac remotely.</span></span>
-                    <span lang-zh><span class="gradient-text">监控、管理、远程控制你的 Mac。</span></span>
+                    <span><span class="gradient-text">Monitor, manage, and control your Mac remotely.</span></span>
+
                 </h1>
-                <p class="hero-copy" lang-en>Flux pairs a native macOS launcher with a web dashboard and Flux Remote.
+                <p class="hero-copy">Flux pairs a native macOS launcher with a web dashboard and Flux Remote.
                     Watch system health, manage ports and firewall rules, inspect logs, control Docker and Nginx, and keep your Mac
                     reachable from anywhere.</p>
-                <p class="hero-copy" lang-zh>浮光由 macOS 浮光启动器、Web 控制面板和浮光远控组成。你可以查看系统状态、管理端口与防火墙规则、分析日志、控制 Docker 与 Nginx，并让
-                    Mac 保持可访问。</p>
+
                 <div class="hero-actions">
                     <div class="hero-primary-action">
                         <a href="https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg"
@@ -1065,8 +1098,8 @@
                                 <polyline points="7 10 12 15 17 10"/>
                                 <line x1="12" y1="15" x2="12" y2="3"/>
                             </svg>
-                            <span lang-en>Download for macOS</span>
-                            <span lang-zh>下载浮光启动器</span>
+                            <span>Download for macOS</span>
+
                         </a>
                         <div class="homebrew-command" onclick="copyHomebrewCommand(this)">
                             <span>brew install --cask chentao1006/tap/flux-monitor</span>
@@ -1075,17 +1108,17 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     <div class="hero-secondary-action">
-                        <span class="mobile-label" lang-en>Mobile clients:</span>
-                        <span class="mobile-label" lang-zh>移动端远控:</span>
+                        <span class="mobile-label">Mobile clients:</span>
+
                         <div class="store-badges">
                             <a href="https://apps.apple.com/app/flux-remote/id6761290185" class="app-store-badge">
-                                <img src="public/app-store-badge-en.svg" alt="Download on the App Store" lang-en>
-                                <img src="public/app-store-badge-zh.svg" alt="在 App Store 下载" lang-zh>
+                                <img src="/public/app-store-badge-en.svg" alt="Download on the App Store">
+
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.ct106.flux_remote" class="app-store-badge play-badge">
-                                <img src="public/en-play-badge.png" alt="Get it on Google Play">
+                                <img src="/public/en-play-badge.png" alt="Get it on Google Play">
                             </a>
                         </div>
                     </div>
@@ -1103,40 +1136,40 @@
                     <div style="overflow: hidden; position: relative; width: 100%;">
                         <div class="carousel-track" id="hero-carousel-track">
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000001.jpg" alt="Flux Monitor dashboard" lang-en>
-                                <img src="screenshots/zh/000001.jpg" alt="Flux Monitor dashboard" lang-zh>
+                                <img src="/screenshots/en/000001.jpg" alt="Flux Monitor dashboard">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000002.jpg" alt="Flux process view" lang-en>
-                                <img src="screenshots/zh/000002.jpg" alt="Flux process view" lang-zh>
+                                <img src="/screenshots/en/000002.jpg" alt="Flux process view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000003.jpg" alt="Flux Monitor view" lang-en>
-                                <img src="screenshots/zh/000003.jpg" alt="Flux Monitor view" lang-zh>
+                                <img src="/screenshots/en/000003.jpg" alt="Flux Monitor view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000004.jpg" alt="Flux config view" lang-en>
-                                <img src="screenshots/zh/000004.jpg" alt="Flux config view" lang-zh>
+                                <img src="/screenshots/en/000004.jpg" alt="Flux config view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000005.jpg" alt="Flux Docker view" lang-en>
-                                <img src="screenshots/zh/000005.jpg" alt="Flux Docker view" lang-zh>
+                                <img src="/screenshots/en/000005.jpg" alt="Flux Docker view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000006.jpg" alt="Flux LaunchAgent view" lang-en>
-                                <img src="screenshots/zh/000006.jpg" alt="Flux LaunchAgent view" lang-zh>
+                                <img src="/screenshots/en/000006.jpg" alt="Flux LaunchAgent view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000007.jpg" alt="Flux detail view" lang-en>
-                                <img src="screenshots/zh/000007.jpg" alt="Flux detail view" lang-zh>
+                                <img src="/screenshots/en/000007.jpg" alt="Flux detail view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000008.jpg" alt="Flux process detail view" lang-en>
-                                <img src="screenshots/zh/000008.jpg" alt="Flux process detail view" lang-zh>
+                                <img src="/screenshots/en/000008.jpg" alt="Flux process detail view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000009.jpg" alt="Flux terminal view" lang-en>
-                                <img src="screenshots/zh/000009.jpg" alt="Flux terminal view" lang-zh>
+                                <img src="/screenshots/en/000009.jpg" alt="Flux terminal view">
+
                             </div>
                         </div>
                         <button class="carousel-btn prev" id="hero-prev" aria-label="Previous">
@@ -1157,111 +1190,111 @@
 
         <section class="workflow">
             <div class="section-header">
-                <h2 lang-en>One Mac, local and remote control.</h2>
-                <h2 lang-zh>一套系统，两个端清楚分工。</h2>
-                <p lang-en>Run Flux Monitor on your Mac. Use Flux Remote when you need status, access, and control
+                <h2>One Mac, local and remote control.</h2>
+
+                <p>Run Flux Monitor on your Mac. Use Flux Remote when you need status, access, and control
                     away from the desk.</p>
-                <p lang-zh>浮光启动器运行在 Mac 上，负责启动和管理服务；使用浮光远控，随时随地进行远程查看和操作。</p>
+
             </div>
             <div class="workflow-grid">
                 <article class="workflow-card">
                     <span class="card-kicker">01 Mac</span>
-                    <h3 lang-en>Start the macOS launcher</h3>
-                    <h3 lang-zh>启动浮光启动器</h3>
-                    <p lang-en>The native launcher runs the monitor service, keeps a menu bar entry, and opens the local
+                    <h3>Start the macOS launcher</h3>
+
+                    <p>The native launcher runs the monitor service, keeps a menu bar entry, and opens the local
                         dashboard.</p>
-                    <p lang-zh>原生启动器负责运行监控服务，提供菜单栏入口，并打开本地控制面板。</p>
+
                 </article>
                 <article class="workflow-card">
                     <span class="card-kicker">02 Dashboard</span>
-                    <h3 lang-en>Operate from the browser</h3>
-                    <h3 lang-zh>在浏览器内管理</h3>
-                    <p lang-en>Inspect CPU, memory, processes, ports, logs, configs, LaunchAgents, Docker, and Nginx in
+                    <h3>Operate from the browser</h3>
+
+                    <p>Inspect CPU, memory, processes, ports, logs, configs, LaunchAgents, Docker, and Nginx in
                         one place.</p>
-                    <p lang-zh>在一个界面里查看 CPU、内存、进程、端口、日志、配置、LaunchAgent、Docker 和 Nginx。</p>
+
                 </article>
                 <article class="workflow-card">
                     <span class="card-kicker">03 Remote</span>
-                    <h3 lang-en>Flux Remote</h3>
-                    <h3 lang-zh>浮光远控</h3>
-                    <p lang-en>Flux Remote connects to your Mac so you can check status and handle common operations on
+                    <h3>Flux Remote</h3>
+
+                    <p>Flux Remote connects to your Mac so you can check status and handle common operations on
                         the go.</p>
-                    <p lang-zh>浮光远控连接浮光启动器，让你随时随地查看状态并处理常用操作。</p>
+
                 </article>
             </div>
         </section>
 
         <section class="features" id="features">
             <div class="section-header">
-                <h2 lang-en>Built for Macs you want to reach.</h2>
-                <h2 lang-zh>为承担服务的 Mac 设计。</h2>
-                <p lang-en>Flux focuses on the operational tasks you actually need when a Mac is running apps,
+                <h2>Built for Macs you want to reach.</h2>
+
+                <p>Flux focuses on the operational tasks you actually need when a Mac is running apps,
                     services, containers, or remote workflows.</p>
-                <p lang-zh>浮光聚焦 Mac 运行应用、服务、容器或远程工作流时真正需要的操作。</p>
+
             </div>
             <div class="feature-grid">
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
-                    <h3 lang-en>System monitor</h3>
-                    <h3 lang-zh>系统监控</h3>
-                    <p lang-en>CPU, memory, disk, network, and terminal execution from the dashboard.</p>
-                    <p lang-zh>查看 CPU、内存、磁盘、网络，并可在面板中执行终端命令。</p>
+                    <h3>System monitor</h3>
+
+                    <p>CPU, memory, disk, network, and terminal execution from the dashboard.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-                    <h3 lang-en>Process control</h3>
-                    <h3 lang-zh>进程管理</h3>
-                    <p lang-en>Find high-usage processes and inspect runtime behavior quickly.</p>
-                    <p lang-zh>快速定位高占用进程，并查看运行状态。</p>
+                    <h3>Process control</h3>
+
+                    <p>Find high-usage processes and inspect runtime behavior quickly.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"></path><path d="M12 8v8"></path></svg></div>
-                    <h3 lang-en>Port manager</h3>
-                    <h3 lang-zh>端口管理</h3>
-                    <p lang-en>Trace listening ports to owning processes and release occupied ports.</p>
-                    <p lang-zh>查看监听端口、定位占用进程，并释放被占用端口。</p>
+                    <h3>Port manager</h3>
+
+                    <p>Trace listening ports to owning processes and release occupied ports.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-                    <h3 lang-en>Firewall</h3>
-                    <h3 lang-zh>防火墙</h3>
-                    <p lang-en>Allow or block inbound ports by address with ordered macOS PF rules, turned on or off in one click.</p>
-                    <p lang-zh>基于 macOS PF 按顺序放行或拦截入站端口与来源地址，一键启用或禁用。</p>
+                    <h3>Firewall</h3>
+
+                    <p>Allow or block inbound ports by address with ordered macOS PF rules, turned on or off in one click.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
-                    <h3 lang-en>Log analysis</h3>
-                    <h3 lang-zh>日志分析</h3>
-                    <p lang-en>Browse service logs and use optional AI assistance for explanations.</p>
-                    <p lang-zh>查看服务日志，并可使用可选 AI 功能辅助解释问题。</p>
+                    <h3>Log analysis</h3>
+
+                    <p>Browse service logs and use optional AI assistance for explanations.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
-                    <h3 lang-en>Config audit</h3>
-                    <h3 lang-zh>配置审计</h3>
-                    <p lang-en>Edit configuration files with history and AI-assisted review.</p>
-                    <p lang-zh>编辑配置文件，保留历史，并可进行 AI 辅助审查。</p>
+                    <h3>Config audit</h3>
+
+                    <p>Edit configuration files with history and AI-assisted review.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-5a2 2 0 0 1 3-1"></path><path d="M12 15v5s3.03-.55 5-2a2 2 0 0 0 1-3"></path></svg></div>
-                    <h3 lang-en>Launch services</h3>
-                    <h3 lang-zh>启动服务</h3>
-                    <p lang-en>Manage LaunchAgents and LaunchDaemons without leaving the dashboard.</p>
-                    <p lang-zh>在面板中管理 LaunchAgents 和 LaunchDaemons。</p>
+                    <h3>Launch services</h3>
+
+                    <p>Manage LaunchAgents and LaunchDaemons without leaving the dashboard.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg></div>
-                    <h3 lang-en>Docker</h3>
-                    <h3 lang-zh>Docker</h3>
-                    <p lang-en>Control containers and images, then inspect resource use and logs.</p>
-                    <p lang-zh>管理容器与镜像，并查看资源占用和日志。</p>
+                    <h3>Docker</h3>
+
+                    <p>Control containers and images, then inspect resource use and logs.</p>
+
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg></div>
-                    <h3 lang-en>Nginx</h3>
-                    <h3 lang-zh>Nginx</h3>
-                    <p lang-en>Manage site configs and operational state for local web services.</p>
-                    <p lang-zh>管理站点配置和本地 Web 服务运行状态。</p>
+                    <h3>Nginx</h3>
+
+                    <p>Manage site configs and operational state for local web services.</p>
+
                 </article>
             </div>
         </section>
@@ -1269,36 +1302,36 @@
         <section>
             <div class="showcase">
                 <div class="showcase-copy">
-                    <h2 lang-en>Operational views without the admin clutter.</h2>
-                    <h2 lang-zh>少一点杂乱，多一点可操作信息。</h2>
-                    <p lang-en>The interface keeps monitoring, configuration, and action flows close together, so
+                    <h2>Operational views without the admin clutter.</h2>
+
+                    <p>The interface keeps monitoring, configuration, and action flows close together, so
                         checking the machine and fixing common issues stay in the same context.</p>
-                    <p lang-zh>界面把监控、配置和操作放在同一个工作流中，查看机器状态和处理常见问题不需要频繁切换工具。</p>
+
                     <ul class="check-list">
                         <li>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="3">
                                 <path d="m20 6-11 11-5-5" />
                             </svg>
-                            <span lang-en>Public access through InstaTunnel when you need an external route.</span>
-                            <span lang-zh>需要外部访问时，可通过 InstaTunnel 开启公网入口。</span>
+                            <span>Public access through InstaTunnel when you need an external route.</span>
+
                         </li>
                         <li>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="3">
                                 <path d="m20 6-11 11-5-5" />
                             </svg>
-                            <span lang-en>Optional OpenAI configuration for logs, config review, and
+                            <span>Optional OpenAI configuration for logs, config review, and
                                 troubleshooting.</span>
-                            <span lang-zh>可选 OpenAI 配置，用于日志、配置审查和故障分析。</span>
+
                         </li>
                         <li>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="3">
                                 <path d="m20 6-11 11-5-5" />
                             </svg>
-                            <span lang-en>Homebrew cask and DMG options for the macOS launcher.</span>
-                            <span lang-zh>浮光启动器同时提供 DMG 和 Homebrew Cask 安装方式。</span>
+                            <span>Homebrew cask and DMG options for the macOS launcher.</span>
+
                         </li>
                     </ul>
                 </div>
@@ -1306,36 +1339,36 @@
                     <div class="carousel-container" id="carousel">
                         <div class="carousel-track" id="carousel-track">
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000002.jpg" alt="Flux process view" lang-en>
-                                <img src="screenshots/zh/000002.jpg" alt="Flux process view" lang-zh>
+                                <img src="/screenshots/en/000002.jpg" alt="Flux process view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000003.jpg" alt="Flux Monitor view" lang-en>
-                                <img src="screenshots/zh/000003.jpg" alt="Flux Monitor view" lang-zh>
+                                <img src="/screenshots/en/000003.jpg" alt="Flux Monitor view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000004.jpg" alt="Flux config view" lang-en>
-                                <img src="screenshots/zh/000004.jpg" alt="Flux config view" lang-zh>
+                                <img src="/screenshots/en/000004.jpg" alt="Flux config view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000005.jpg" alt="Flux Docker view" lang-en>
-                                <img src="screenshots/zh/000005.jpg" alt="Flux Docker view" lang-zh>
+                                <img src="/screenshots/en/000005.jpg" alt="Flux Docker view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000006.jpg" alt="Flux LaunchAgent view" lang-en>
-                                <img src="screenshots/zh/000006.jpg" alt="Flux LaunchAgent view" lang-zh>
+                                <img src="/screenshots/en/000006.jpg" alt="Flux LaunchAgent view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000007.jpg" alt="Flux detail view" lang-en>
-                                <img src="screenshots/zh/000007.jpg" alt="Flux detail view" lang-zh>
+                                <img src="/screenshots/en/000007.jpg" alt="Flux detail view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000008.jpg" alt="Flux process detail view" lang-en>
-                                <img src="screenshots/zh/000008.jpg" alt="Flux process detail view" lang-zh>
+                                <img src="/screenshots/en/000008.jpg" alt="Flux process detail view">
+
                             </div>
                             <div class="carousel-slide">
-                                <img src="screenshots/en/000009.jpg" alt="Flux terminal view" lang-en>
-                                <img src="screenshots/zh/000009.jpg" alt="Flux terminal view" lang-zh>
+                                <img src="/screenshots/en/000009.jpg" alt="Flux terminal view">
+
                             </div>
                         </div>
                         <button class="carousel-btn prev" id="showcase-prev" aria-label="Previous">
@@ -1358,72 +1391,72 @@
 
         <section class="download-section" id="download">
             <div class="section-header">
-                <h2 lang-en>Download by role.</h2>
-                <h2 lang-zh>按使用端下载。</h2>
-                <p lang-en>Install Flux Monitor on the Mac you want to manage. Use Flux Remote to connect and control
+                <h2>Download by role.</h2>
+
+                <p>Install Flux Monitor on the Mac you want to manage. Use Flux Remote to connect and control
                     it on the go.</p>
-                <p lang-zh>要被管理的 Mac 安装浮光启动器；使用浮光远控进行远程操作。</p>
+
             </div>
             <div class="download-grid">
                 <article class="download-card mac">
                     <span class="download-label">macOS app</span>
-                    <h3 lang-en>Flux Monitor for macOS</h3>
-                    <h3 lang-zh>浮光启动器 macOS 端</h3>
-                    <p lang-en>Runs on your Mac. Starts the local monitor service, keeps the dashboard available, and
+                    <h3>Flux Monitor for macOS</h3>
+
+                    <p>Runs on your Mac. Starts the local monitor service, keeps the dashboard available, and
                         exposes management modules for the machine.</p>
-                    <p lang-zh>运行在你的 Mac 上。负责启动本地监控服务、保持控制面板可用，并提供这台机器的管理模块。</p>
+
                     <div class="download-actions">
                         <a href="https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg"
                             class="btn btn-primary">
-                            <span lang-en>Download DMG</span>
-                            <span lang-zh>下载 DMG</span>
+                            <span>Download DMG</span>
+
                         </a>
                         <a href="https://github.com/chentao1006/homebrew-tap" class="btn btn-secondary">
-                            <span lang-en>Homebrew Cask</span>
-                            <span lang-zh>Homebrew Cask</span>
+                            <span>Homebrew Cask</span>
+
                         </a>
                     </div>
                     <div class="command">brew install --cask chentao1006/tap/flux-monitor</div>
                     <ul class="download-points">
-                        <li lang-en>For the Mac you want to monitor, access, and control.</li>
-                        <li lang-zh>用于你想监控、访问和控制的 Mac。</li>
-                        <li lang-en>Includes native launcher and menu bar control.</li>
-                        <li lang-zh>包含原生启动器和菜单栏控制。</li>
-                        <li lang-en>Needed before Flux Remote can connect to your machine.</li>
-                        <li lang-zh>浮光远控连接前，需要先安装并运行浮光启动器。</li>
+                        <li>For the Mac you want to monitor, access, and control.</li>
+
+                        <li>Includes native launcher and menu bar control.</li>
+
+                        <li>Needed before Flux Remote can connect to your machine.</li>
+
                     </ul>
                 </article>
 
                 <article class="download-card remote">
                     <span class="download-label">Remote app</span>
-                    <h3 lang-en>Flux Remote</h3>
-                    <h3 lang-zh>浮光远控</h3>
-                    <p lang-en>Connects to your Mac through Flux Monitor so you can monitor state and perform operations
+                    <h3>Flux Remote</h3>
+
+                    <p>Connects to your Mac through Flux Monitor so you can monitor state and perform operations
                         away from the desk.</p>
-                    <p lang-zh>连接浮光启动器后，可以离开电脑查看状态并执行常用操作。</p>
+
                     <div class="download-actions">
                         <div class="store-badges">
                             <a href="https://apps.apple.com/app/flux-remote/id6761290185" class="app-store-badge">
-                                <img src="public/app-store-badge-en.svg" alt="Download on the App Store" lang-en>
-                                <img src="public/app-store-badge-zh.svg" alt="在 App Store 下载" lang-zh>
+                                <img src="/public/app-store-badge-en.svg" alt="Download on the App Store">
+
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.ct106.flux_remote" class="app-store-badge play-badge">
-                                <img src="public/en-play-badge.png" alt="Get it on Google Play">
+                                <img src="/public/en-play-badge.png" alt="Get it on Google Play">
                             </a>
                         </div>
                         <a href="https://github.com/chentao1006/FluxMonitor#installation--setup"
                             class="btn btn-secondary">
-                            <span lang-en>Setup guide</span>
-                            <span lang-zh>查看配置说明</span>
+                            <span>Setup guide</span>
+
                         </a>
                     </div>
                     <ul class="download-points">
-                        <li lang-en>For remote monitoring and management from mobile devices.</li>
-                        <li lang-zh>用于在移动设备上远程监控和管理。</li>
-                        <li lang-en>Requires Flux Monitor running on the Mac.</li>
-                        <li lang-zh>需要已运行的浮光启动器配合使用。</li>
-                        <li lang-en>Available from the App Store as Flux Remote.</li>
-                        <li lang-zh>可在 App Store 下载“浮光远控”。</li>
+                        <li>For remote monitoring and management from mobile devices.</li>
+
+                        <li>Requires Flux Monitor running on the Mac.</li>
+
+                        <li>Available from the App Store as Flux Remote.</li>
+
                     </ul>
                 </article>
             </div>
@@ -1432,18 +1465,18 @@
 
     <footer>
         <div class="footer-logo">
-            <img src="public/logo.png" alt="Flux">
-            <span lang-en>Flux Monitor</span>
-            <span lang-zh>浮光面板</span>
+            <img src="/public/logo.png" alt="Flux">
+            <span>Flux Monitor</span>
+
         </div>
         <p>&copy; 2026 chentao1006. All rights reserved.</p>
         <div class="footer-links">
             <a href="https://github.com/chentao1006/FluxMonitor" class="footer-link">
-                <span lang-en>View Source Code on GitHub</span>
-                <span lang-zh>在 GitHub 上查看源码</span>
+                <span>View Source Code on GitHub</span>
+
             </a>
         </div>
-    <p><a href="/guides/en/">Guides</a> · <a href="/guides/zh-hans/" lang="zh-Hans">使用指南</a></p>
+
     </footer>
 
     <!-- Lightbox for Image Zoom -->
@@ -1455,39 +1488,10 @@
     </div>
 
     <script>
-        function toggleLang() {
-            document.body.classList.toggle('zh-active');
-            const isZh = document.body.classList.contains('zh-active');
-            localStorage.setItem('flux-lang', isZh ? 'zh' : 'en');
-        }
 
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        const savedLang = localStorage.getItem('flux-lang');
-
-        function detectZh() {
-            if (navigator.languages && navigator.languages.length > 0) {
-                return navigator.languages.some(lang => lang.toLowerCase().includes('zh'));
-            }
-            const lang = navigator.language || navigator.userLanguage || '';
-            if (lang.toLowerCase().includes('zh')) return true;
-
-            try {
-                const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
-                if (intlLocale && intlLocale.toLowerCase().includes('zh')) return true;
-            } catch (e) { }
-
-            return false;
-        }
-
-        if (savedLang === 'zh') {
-            document.body.classList.add('zh-active');
-        } else if (savedLang !== 'en' && detectZh()) {
-            document.body.classList.add('zh-active');
-        }
-
         // Carousel Logic
         function initCarousel(trackId, indicatorsId, prevId, nextId) {
             const track = document.getElementById(trackId);
@@ -1573,8 +1577,8 @@
 
         function closeLightbox() {
             lightbox.classList.remove('active');
-            setTimeout(() => { 
-                if (!lightbox.classList.contains('active')) lightboxImg.src = ''; 
+            setTimeout(() => {
+                if (!lightbox.classList.contains('active')) lightboxImg.src = '';
             }, 300);
         }
 
