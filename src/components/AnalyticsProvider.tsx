@@ -51,7 +51,11 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (enabled && aptabaseKey) {
       // Force isDebug to false so events from localhost or dev aren't hidden
-      init(aptabaseKey, { appVersion, isDebug: false });
+      init(aptabaseKey, {
+        appVersion,
+        isDebug: false,
+        ...(aptabaseKey.startsWith("A-SH-") ? { host: "https://appstats.ct106.cc" } : {}),
+      });
       trackEvent('app_started');
     }
   }, [enabled, aptabaseKey, appVersion]);

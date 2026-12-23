@@ -106,7 +106,7 @@ class AptabaseTracker {
         let parts = appKey.components(separatedBy: "-")
         if parts.count >= 2, parts[0] == "A" {
             let region = parts[1].lowercased()
-            self.host = "https://\(region).aptabase.com"
+            self.host = region == "sh" ? "https://appstats.ct106.cc" : "https://\(region).aptabase.com"
         }
         self.isReady = true
         for event in queuedEvents {

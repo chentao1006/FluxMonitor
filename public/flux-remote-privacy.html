@@ -157,7 +157,7 @@
 
             <section>
                 <h2>1. Overview</h2>
-                <p>Flux Remote is a remote monitoring and management client. It connects to Flux Monitor servers that you add in the app. The developer does not operate a central account service for Flux Remote and does not collect personal data from the Android app for advertising, tracking, or analytics.</p>
+                <p>Flux Remote is a remote monitoring and management client. It connects to Flux Monitor servers that you add in the app. The developer does not operate a central account service for Flux Remote. Limited usage statistics are described in Section 4.</p>
             </section>
 
             <section>
@@ -178,7 +178,7 @@
 
             <section>
                 <h2>4. Third-party Services</h2>
-                <p>Flux Remote for Android does not include third-party advertising or tracking SDKs. If you connect to a server through a public tunnel, reverse proxy, VPN, DNS provider, or other network service, that service may process network traffic according to its own policy. If your Flux Monitor server uses optional AI features, those requests are processed by the AI provider configured on the server side, not by Flux Remote itself.</p>
+                <p>Flux Remote for Android does not include third-party advertising SDKs. The app uses the open-source Aptabase SDK to report limited usage events (such as app launch, switching or adding servers, and changing settings), alongside session identifiers and basic runtime information such as app and OS versions, device model and language. New builds send these events over HTTPS to the developer-hosted AppStats service (appstats.ct106.cc); older builds may still send them to Aptabase Cloud. Analytics events do not include server credentials, addresses, commands, or log contents and are not used for advertising or cross-app tracking. If you connect to a server through a public tunnel, reverse proxy, VPN, DNS provider, or other network service, that service may process network traffic according to its own policy. If your Flux Monitor server uses optional AI features, those requests are processed by the AI provider configured on the server side, not by Flux Remote itself.</p>
             </section>
 
             <section>
@@ -216,7 +216,7 @@
 
             <section lang="zh-CN">
                 <h2>中文说明</h2>
-                <p>Flux Remote 安卓版用于连接用户自行配置的 Flux Monitor 服务器。开发者不通过安卓版应用收集用于广告、追踪或统计分析的个人数据。应用可能在本机保存服务器地址、端口、登录凭据或令牌以及应用偏好，用于完成远程连接。</p>
+                <p>Flux Remote 安卓版用于连接用户自行配置的 Flux Monitor 服务器。开发者不运营集中式账户服务。本软件使用 Aptabase 开源 SDK 上报有限的使用事件（如启动、切换或添加服务器、修改设置），以及会话标识、应用版本、系统版本、设备型号和语言等基础运行信息。新版本将统计数据通过 HTTPS 发送到开发者自托管的 AppStats（appstats.ct106.cc），旧版本仍可能发送至 Aptabase 云端。统计事件不包含服务器连接凭据、地址、命令或日志内容；不用于广告或跨应用跟踪。应用可能在本机保存服务器地址、端口、登录凭据或令牌以及应用偏好，用于完成远程连接。</p>
                 <p>当你使用应用时，请求会直接发送到你配置的 Flux Monitor 服务器。请求可能包含登录凭据、命令、配置修改或你主动触发的管理操作。请使用 HTTPS 或可信网络连接服务器，并在不再使用时删除本机保存的服务器配置。</p>
                 <p>如需删除本机数据，可在应用内删除服务器配置，或通过 Android 系统设置清除应用存储、卸载应用。服务器端保存的数据需要在你的 Flux Monitor 服务器上删除。</p>
             </section>

@@ -1,6 +1,6 @@
 {
   "name": "flux-monitor",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
