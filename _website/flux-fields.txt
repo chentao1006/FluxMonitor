@@ -3,17 +3,17 @@ Download
 Guides
 Get Flux
 Mac control plane
-Monitor, manage, and control your Mac remotely.
-Flux pairs a native macOS launcher with a web dashboard and Flux Remote. Watch system health, manage ports and firewall rules, inspect logs, control Docker and Nginx, and keep your Mac reachable from anywhere.
+Your Mac, under control.
+Install Flux Monitor on your Mac mini or other Mac. Check CPU, memory, ports, firewall rules, logs, Docker and Nginx in a browser. Add Flux Remote on iPhone or Android for remote access.
 Download for macOS
-Mobile clients:
+Flux Remote for iPhone & Android:
 One Mac, local and remote control.
 Run Flux Monitor on your Mac. Use Flux Remote when you need status, access, and control away from the desk.
 Start the macOS launcher
 The native launcher runs the monitor service, keeps a menu bar entry, and opens the local dashboard.
 Operate from the browser
 Inspect CPU, memory, processes, ports, logs, configs, LaunchAgents, Docker, and Nginx in one place.
-Flux Remote connects to your Mac so you can check status and handle common operations on the go.
+Enable network access on your Mac when needed, then add the server in Flux Remote by QR code or manually. The Mac must be reachable from your phone.
 Built for Macs you want to reach.
 Flux focuses on the operational tasks you actually need when a Mac is running apps, services, containers, or remote workflows.
 System monitor
@@ -23,7 +23,7 @@ Find high-usage processes and inspect runtime behavior quickly.
 Port manager
 Trace listening ports to owning processes and release occupied ports.
 Firewall
-Allow or block inbound ports by address with ordered macOS PF rules, turned on or off in one click.
+Manage macOS PF inbound rules and review blocked connections. Firewall setup requires administrator approval.
 Log analysis
 Browse service logs and use optional AI assistance for explanations.
 Config audit
@@ -34,7 +34,7 @@ Control containers and images, then inspect resource use and logs.
 Manage site configs and operational state for local web services.
 Operational views without the admin clutter.
 The interface keeps monitoring, configuration, and action flows close together, so checking the machine and fixing common issues stay in the same context.
-Public access through InstaTunnel when you need an external route.
+Local dashboard by default; optional network access and InstaTunnel for remote connections.
 Optional OpenAI configuration for logs, config review, and troubleshooting.
 Homebrew cask and DMG options for the macOS launcher.
 Download by role.
@@ -51,5 +51,5 @@ Connects to your Mac through Flux Monitor so you can monitor state and perform o
 Setup guide
 For remote monitoring and management from mobile devices.
 Requires Flux Monitor running on the Mac.
-Available from the App Store as Flux Remote.
+Available on the App Store and Google Play.
 View Source Code on GitHub

@@ -92,8 +92,8 @@ def flux_page(locale):
     s=re.sub(r'\n\s*const savedLang = .*?(?=        // Carousel Logic)','\n',s,count=1,flags=re.S)
     s=re.sub(r'\n\s*(?:\.zh-active )?\[lang-(?:en|zh)\]\s*\{[^{}]*\}','',s)
     # Localize metadata using the existing localized homepage headline and lead.
-    title={'en':'Flux Monitor - Mac Monitoring & Remote Control','zh':'浮光面板 - Mac 监控与远程管理'}[base]
-    description={'en':'Flux Monitor is a Mac monitoring, management, and remote control dashboard with a native macOS launcher and Flux Remote mobile client.','zh':'浮光面板由 Mac 启动器、网页控制面板和浮光远控组成，支持系统监控、端口管理、日志、Docker 和 Nginx。'}[base]
+    title={'en':'Flux Monitor – Mac & Mac mini Monitoring, Docker and Remote Access','zh':'浮光面板 Flux Monitor – Mac、Mac mini 监控与远程管理'}[base]
+    description={'en':'Monitor your Mac mini or Mac: CPU, memory, processes, firewall, Docker and Nginx. Connect from iPhone or Android using Flux Remote.','zh':'在 Mac 或 Mac mini 上监控 CPU、内存、进程、端口、防火墙、Docker 和 Nginx；搭配 iPhone 或 Android 浮光远控。'}[base]
     return flux_translate(s,locale) if locale!=base else (s,title,description)
 
 def flux_translate(s,loc):
@@ -150,6 +150,21 @@ def render(loc,path):
     canonical=f'    <link rel="canonical" href="{BASE+canonical_path(loc)}">\n'
     alternates=[(v[0],canonical_path(l)) for l,v in LANGS.items()]+[('x-default','/')]
     canonical+=''.join(f'    <link rel="alternate" hreflang="{l}" href="{BASE+p}">\n' for l,p in alternates)
+    if FLUX:
+        page_url=BASE+canonical_path(loc)
+        thumb=BASE+'/public/flux-share.jpg'
+        language=LANGS[loc][0]
+        og_locale={'en':'en_US','zh':'zh_CN','zh-hant':'zh_TW','de':'de_DE','es':'es_ES','fr':'fr_FR','it':'it_IT','ja':'ja_JP','ko':'ko_KR'}[loc]
+        tags={'og:type':'website','og:site_name':'Flux Monitor','og:title':t,'og:description':d,'og:url':page_url,'og:image':thumb,'og:image:alt':'Flux Monitor dashboard','og:locale':og_locale}
+        canonical+=''.join(f'    <meta property="{key}" content="{escape(value,quote=True)}">\n' for key,value in tags.items())
+        tags={'twitter:card':'summary_large_image','twitter:title':t,'twitter:description':d,'twitter:image':thumb}
+        canonical+=''.join(f'    <meta name="{key}" content="{escape(value,quote=True)}">\n' for key,value in tags.items())
+        graph=[
+            {'@type':'WebPage','@id':page_url+'#page','url':page_url,'name':t,'description':d,'inLanguage':language,'mainEntity':[{'@id':BASE+'/#flux-monitor'},{'@id':BASE+'/#flux-remote'}]},
+            {'@type':'SoftwareApplication','@id':BASE+'/#flux-monitor','name':'Flux Monitor','operatingSystem':'macOS','applicationCategory':'UtilitiesApplication','url':page_url,'downloadUrl':'https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg','image':BASE+'/public/logo.png','screenshot':thumb},
+            {'@type':'SoftwareApplication','@id':BASE+'/#flux-remote','name':'Flux Remote','operatingSystem':'iOS, Android','applicationCategory':'UtilitiesApplication','url':page_url+'#download','downloadUrl':['https://apps.apple.com/app/flux-remote/id6761290185','https://play.google.com/store/apps/details?id=com.ct106.flux_remote'],'softwareRequirements':'Flux Monitor running on a reachable Mac','screenshot':BASE+'/public/flux-remote-en.webp'},
+        ]
+        canonical+='    <script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>\n'
     s=s.replace('</head>',canonical+'</head>',1)
     locale_script=(ROOT/'_website/homepage-language.js').read_text()
     s=s.replace('</head>', '<style>'+ (ROOT/'_website/homepage-language.css').read_text()+'</style>\n</head>',1)

@@ -5,8 +5,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>浮光面板 - Mac 监控与远程管理</title>
-    <meta name="description" content="浮光面板由 Mac 启动器、网页控制面板和浮光远控组成，支持系统监控、端口管理、日志、Docker 和 Nginx。">
+    <title>浮光面板 Flux Monitor – Mac、Mac mini 监控与远程管理</title>
+    <meta name="description" content="在 Mac 或 Mac mini 上监控 CPU、内存、进程、端口、防火墙、Docker 和 Nginx；搭配 iPhone 或 Android 浮光远控。">
     <style>
         :root {
             color-scheme: light;
@@ -988,6 +988,58 @@
                 margin: 0 auto;
             }
         }
+
+        /* A compact, stable product overview with real screenshots. */
+        html { scroll-padding-top: 90px; }
+        header { position: sticky; top: 0; inset: auto; top: 0; padding-block: 12px; gap: 16px; }
+        .logo-container { color: var(--text); text-decoration: none; }
+        section { padding-block: clamp(54px, 6vw, 92px); }
+        .hero { min-height: 0; padding-top: clamp(48px, 6vw, 88px); gap: clamp(24px, 4vw, 64px); max-width: 1650px; margin: auto; }
+        .hero-copy { margin-top: 20px; }
+        .hero-actions { margin-top: 24px; gap: 14px; }
+        .screen-shell .hero-shot { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+        .hero-visual { align-self: center; }
+        .hero > div, .hero-actions, .hero-primary-action, .hero-secondary-action { min-width: 0; max-width: 100%; }
+        .homebrew-command { max-width: 100%; white-space: normal; width: fit-content; }
+        .homebrew-command span { min-width: 0; overflow-wrap: anywhere; }
+        .homebrew-command .copy-btn { flex: 0 0 auto; }
+        .carousel-slide img { aspect-ratio: auto; height: auto; }
+        .screenshot-stack, .carousel-container, .showcase-copy { min-width: 0; max-width: 100%; }
+        .carousel-track { width: 100%; }
+        .carousel-slide { min-width: 0; }
+        .carousel-btn { opacity: 1; pointer-events: auto; width: 38px; height: 38px; }
+        .carousel-dot { border: 0; width: 28px; height: 28px; background: transparent; position: relative; }
+        .carousel-dot::before { content: ""; width: 9px; height: 9px; position: absolute; border-radius: 50%; inset: 0; margin: auto; background: var(--line); }
+        .carousel-dot.active { background: transparent; transform: none; }
+        .carousel-dot.active::before { background: var(--accent); }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .remote-preview { display: block; width: min(100%, 210px); margin: 18px auto 12px; }
+        .remote-preview img { display: block; width: 100%; height: auto; border-radius: 14px; }
+        .download-card { align-content: start; }
+        .download-card::after { pointer-events: none; }
+        .download-grid { align-items: stretch; }
+        @media (min-width: 1100px) { .remote-preview { float: right; width: min(40%, 185px); margin: 18px 0 8px 18px; } .remote .download-actions, .remote .download-points { display: block; } .remote .download-actions > a { margin-top: 10px; } .remote .download-actions .store-badges { flex-wrap: wrap; } }
+        .download-card .command { white-space: normal; overflow-wrap: anywhere; }
+        @media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr); max-width: 900px; } }
+        @media (max-width: 780px) {
+            header { padding: 10px 16px; gap: 8px; flex-wrap: wrap; }
+            .hero-primary-action { width: 100%; }
+            .logo-container { gap: 7px; font-size: .94rem; }
+            .logo-container img { width: 29px; height: 29px; border-radius: 8px; }
+            .nav-actions { flex-wrap: wrap; gap: 6px; }
+            .hero { padding-top: 42px; gap: 32px; }
+            .hero-actions .store-badges, .download-actions .store-badges { flex-direction: row; flex-wrap: wrap; width: auto; align-items: center; gap: 8px; }
+            .hero-actions .app-store-badge, .download-actions .app-store-badge { width: auto; }
+            .carousel-btn { display: flex; width: 32px; height: 32px; }
+            .carousel-btn.prev { left: 8px; }
+            .carousel-btn.next { right: 8px; }
+            .carousel-indicators { gap: 2px; }
+            .workflow-card, .feature-card { min-height: auto; }
+            .download-card { padding: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
     </style>
     <link rel="canonical" href="https://flux.ct106.com/zh-hans/">
     <link rel="alternate" hreflang="en" href="https://flux.ct106.com/">
@@ -1000,6 +1052,19 @@
     <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/fr/">
     <link rel="alternate" hreflang="it" href="https://flux.ct106.com/it/">
     <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flux Monitor">
+    <meta property="og:title" content="浮光面板 Flux Monitor – Mac、Mac mini 监控与远程管理">
+    <meta property="og:description" content="在 Mac 或 Mac mini 上监控 CPU、内存、进程、端口、防火墙、Docker 和 Nginx；搭配 iPhone 或 Android 浮光远控。">
+    <meta property="og:url" content="https://flux.ct106.com/zh-hans/">
+    <meta property="og:image" content="https://flux.ct106.com/public/flux-share.jpg">
+    <meta property="og:image:alt" content="Flux Monitor dashboard">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="浮光面板 Flux Monitor – Mac、Mac mini 监控与远程管理">
+    <meta name="twitter:description" content="在 Mac 或 Mac mini 上监控 CPU、内存、进程、端口、防火墙、Docker 和 Nginx；搭配 iPhone 或 Android 浮光远控。">
+    <meta name="twitter:image" content="https://flux.ct106.com/public/flux-share.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://flux.ct106.com/zh-hans/#page", "url": "https://flux.ct106.com/zh-hans/", "name": "浮光面板 Flux Monitor – Mac、Mac mini 监控与远程管理", "description": "在 Mac 或 Mac mini 上监控 CPU、内存、进程、端口、防火墙、Docker 和 Nginx；搭配 iPhone 或 Android 浮光远控。", "inLanguage": "zh-Hans", "mainEntity": [{"@id": "https://flux.ct106.com/#flux-monitor"}, {"@id": "https://flux.ct106.com/#flux-remote"}]}, {"@type": "SoftwareApplication", "@id": "https://flux.ct106.com/#flux-monitor", "name": "Flux Monitor", "operatingSystem": "macOS", "applicationCategory": "UtilitiesApplication", "url": "https://flux.ct106.com/zh-hans/", "downloadUrl": "https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg", "image": "https://flux.ct106.com/public/logo.png", "screenshot": "https://flux.ct106.com/public/flux-share.jpg"}, {"@type": "SoftwareApplication", "@id": "https://flux.ct106.com/#flux-remote", "name": "Flux Remote", "operatingSystem": "iOS, Android", "applicationCategory": "UtilitiesApplication", "url": "https://flux.ct106.com/zh-hans/#download", "downloadUrl": ["https://apps.apple.com/app/flux-remote/id6761290185", "https://play.google.com/store/apps/details?id=com.ct106.flux_remote"], "softwareRequirements": "Flux Monitor running on a reachable Mac", "screenshot": "https://flux.ct106.com/public/flux-remote-en.webp"}]}</script>
 <style>.site-language { position:relative; display:inline-block; flex:none; }
 .site-language summary { display:inline-flex !important; align-items:center; gap:.35em; cursor:pointer; white-space:nowrap; list-style:none; }
 .site-language summary::-webkit-details-marker { display:none; }
@@ -1045,14 +1110,14 @@
 </script>
 </head>
 
-<body>
+<body id="top">
     <header>
-        <div class="logo-container" onclick="scrollToTop()">
+        <a href="#top" class="logo-container">
             <img src="/public/logo.png" alt="Flux Logo">
 
             <span>浮光面板</span>
-        </div>
-        <div class="nav-actions">
+        </a>
+        <nav class="nav-actions" aria-label="Main navigation">
             <a href="#features" class="nav-link">
 
                 <span>功能</span>
@@ -1064,13 +1129,11 @@
 
             <a href="/guides/zh-hans/" class="nav-link guides-nav">使用指南</a>
             <details class="site-language"><summary class="lang-toggle" aria-label="语言"><span aria-hidden="true">◎</span> 简体中文</summary><ul><li><a href="/en/" hreflang="en" lang="en" data-homepage-language="en">English</a></li><li><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" data-homepage-language="zh" aria-current="true">简体中文</a></li><li><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant" data-homepage-language="zh-hant">繁體中文</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-homepage-language="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-homepage-language="ko">한국어</a></li><li><a href="/de/" hreflang="de" lang="de" data-homepage-language="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es" data-homepage-language="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-homepage-language="fr">Français</a></li><li><a href="/it/" hreflang="it" lang="it" data-homepage-language="it">Italiano</a></li></ul></details>
-            <a href="https://github.com/chentao1006/FluxMonitor" class="github-button" data-icon="octicon-star"
-                data-size="large" data-show-count="true" aria-label="Star chentao1006/FluxMonitor on GitHub">Star</a>
             <a href="#download" class="btn btn-primary">
 
                 <span>获取浮光</span>
             </a>
-        </div>
+        </nav>
     </header>
 
     <main>
@@ -1083,11 +1146,10 @@
                 </div>
                 <h1>
 
-                    <span><span class="gradient-text">监控、管理、远程控制你的 Mac。</span></span>
+                    <span><span class="gradient-text">你的 Mac，一目了然。</span></span>
                 </h1>
 
-                <p class="hero-copy">浮光由 macOS 浮光启动器、Web 控制面板和浮光远控组成。你可以查看系统状态、管理端口与防火墙规则、分析日志、控制 Docker 与 Nginx，并让
-                    Mac 保持可访问。</p>
+                <p class="hero-copy">在 Mac mini 或其他 Mac 上安装浮光面板，即可通过浏览器查看 CPU、内存、端口、防火墙、日志，管理 Docker 和 Nginx。搭配 iPhone 或 Android 上的浮光远控，还能远程访问。</p>
                 <div class="hero-actions">
                     <div class="hero-primary-action">
                         <a href="https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg"
@@ -1100,9 +1162,9 @@
 
                             <span>下载浮光启动器</span>
                         </a>
-                        <div class="homebrew-command" onclick="copyHomebrewCommand(this)">
+                        <div class="homebrew-command">
                             <span>brew install --cask chentao1006/tap/flux-monitor</span>
-                            <button class="copy-btn" aria-label="Copy command">
+                            <button type="button" class="copy-btn" aria-label="Copy command" onclick="copyHomebrewCommand(this.parentElement)">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             </button>
                         </div>
@@ -1110,7 +1172,7 @@
 
                     <div class="hero-secondary-action">
 
-                        <span class="mobile-label">移动端远控:</span>
+                        <span class="mobile-label">浮光远控（iPhone / Android）：</span>
                         <div class="store-badges">
                             <a href="https://apps.apple.com/app/flux-remote/id6761290185" class="app-store-badge">
 
@@ -1132,58 +1194,9 @@
                         <span class="dot"></span>
                         <span class="dot"></span>
                     </div>
-                    <div style="overflow: hidden; position: relative; width: 100%;">
-                        <div class="carousel-track" id="hero-carousel-track">
-                            <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000001.jpg" alt="Flux Monitor dashboard">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000002.jpg" alt="Flux process view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000003.jpg" alt="Flux Monitor view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000004.jpg" alt="Flux config view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000005.jpg" alt="Flux Docker view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000006.jpg" alt="Flux LaunchAgent view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000007.jpg" alt="Flux detail view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000008.jpg" alt="Flux process detail view">
-                            </div>
-                            <div class="carousel-slide">
-
-                                <img src="/screenshots/zh/000009.jpg" alt="Flux terminal view">
-                            </div>
-                        </div>
-                        <button class="carousel-btn prev" id="hero-prev" aria-label="Previous">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M15 18l-6-6 6-6" />
-                            </svg>
-                        </button>
-                        <button class="carousel-btn next" id="hero-next" aria-label="Next">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M9 18l6-6-6-6" />
-                            </svg>
-                        </button>
-                    </div>
+                    <a href="/screenshots/zh/000001.jpg"><img class="hero-shot" src="/screenshots/zh/000001.webp" width="1440" height="800" alt="浮光面板系统监控概览" fetchpriority="high" decoding="async"></a>
                 </div>
-                <div class="carousel-indicators" id="hero-carousel-indicators" style="margin-top: 24px;"></div>
             </div>
         </section>
 
@@ -1214,7 +1227,7 @@
 
                     <h3>浮光远控</h3>
 
-                    <p>浮光远控连接浮光启动器，让你随时随地查看状态并处理常用操作。</p>
+                    <p>按需在 Mac 上启用网络访问，在浮光远控中扫码或手动添加服务器。手机必须能够连接这台 Mac。</p>
                 </article>
             </div>
         </section>
@@ -1253,7 +1266,7 @@
 
                     <h3>防火墙</h3>
 
-                    <p>基于 macOS PF 按顺序放行或拦截入站端口与来源地址，一键启用或禁用。</p>
+                    <p>管理 macOS PF 入站规则并查看拦截记录。配置防火墙需管理员授权。</p>
                 </article>
                 <article class="feature-card">
                     <div class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
@@ -1307,7 +1320,7 @@
                                 <path d="m20 6-11 11-5-5" />
                             </svg>
 
-                            <span>需要外部访问时，可通过 InstaTunnel 开启公网入口。</span>
+                            <span>默认仅本机访问；可按需开启网络访问，通过 InstaTunnel 建立远程连接。</span>
                         </li>
                         <li>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1332,35 +1345,35 @@
                         <div class="carousel-track" id="carousel-track">
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000002.jpg" alt="Flux process view">
+                                <a href="/screenshots/zh/000002.jpg"><img src="/screenshots/zh/000002.webp" alt="Flux process view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000003.jpg" alt="Flux Monitor view">
+                                <a href="/screenshots/zh/000003.jpg"><img src="/screenshots/zh/000003.webp" alt="Flux Monitor view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000004.jpg" alt="Flux config view">
+                                <a href="/screenshots/zh/000004.jpg"><img src="/screenshots/zh/000004.webp" alt="Flux config view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000005.jpg" alt="Flux Docker view">
+                                <a href="/screenshots/zh/000005.jpg"><img src="/screenshots/zh/000005.webp" alt="Flux Docker view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000006.jpg" alt="Flux LaunchAgent view">
+                                <a href="/screenshots/zh/000006.jpg"><img src="/screenshots/zh/000006.webp" alt="Flux LaunchAgent view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000007.jpg" alt="Flux detail view">
+                                <a href="/screenshots/zh/000007.jpg"><img src="/screenshots/zh/000007.webp" alt="Flux detail view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000008.jpg" alt="Flux process detail view">
+                                <a href="/screenshots/zh/000008.jpg"><img src="/screenshots/zh/000008.webp" alt="Flux process detail view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                             <div class="carousel-slide">
 
-                                <img src="/screenshots/zh/000009.jpg" alt="Flux terminal view">
+                                <a href="/screenshots/zh/000009.jpg"><img src="/screenshots/zh/000009.webp" alt="Flux terminal view" width="1440" height="800" loading="lazy" decoding="async"></a>
                             </div>
                         </div>
                         <button class="carousel-btn prev" id="showcase-prev" aria-label="Previous">
@@ -1423,6 +1436,8 @@
                     <h3>浮光远控</h3>
 
                     <p>连接浮光启动器后，可以离开电脑查看状态并执行常用操作。</p>
+
+                    <a class="remote-preview" href="/public/flux-remote-zh.webp"><img src="/public/flux-remote-zh.webp" width="500" height="1082" loading="lazy" decoding="async" alt="浮光远控 iPhone 日志分析界面"></a>
                     <div class="download-actions">
                         <div class="store-badges">
                             <a href="https://apps.apple.com/app/flux-remote/id6761290185" class="app-store-badge">
@@ -1445,7 +1460,7 @@
 
                         <li>需要已运行的浮光启动器配合使用。</li>
 
-                        <li>可在 App Store 下载“浮光远控”。</li>
+                        <li>可在 App Store 和 Google Play 下载。</li>
                     </ul>
                 </article>
             </div>
@@ -1468,14 +1483,6 @@
 
     </footer>
 
-    <!-- Lightbox for Image Zoom -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">
-            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-        <img id="lightbox-img" src="" alt="Zoomed screenshot">
-    </div>
-
     <script>
 
         function scrollToTop() {
@@ -1491,15 +1498,17 @@
 
             const slides = Array.from(track.children);
             let currentSlide = 0;
-            let carouselInterval;
+
 
             slides.forEach((_, index) => {
-                const dot = document.createElement('div');
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', (index + 1) + ' / ' + slides.length);
                 dot.classList.add('carousel-dot');
                 if (index === 0) dot.classList.add('active');
                 dot.addEventListener('click', () => {
-                    track.scrollLeft = index * track.offsetWidth;
-                    resetInterval();
+                    track.scrollTo({left: index * track.clientWidth, behavior: "instant"});
+
                 });
                 indicators.appendChild(dot);
             });
@@ -1518,81 +1527,32 @@
 
             function nextSlide() {
                 let nextIndex = (currentSlide + 1) % slides.length;
-                track.scrollLeft = nextIndex * track.offsetWidth;
+                track.scrollTo({left: nextIndex * track.clientWidth, behavior: "instant"});
             }
 
-            function resetInterval() {
-                clearInterval(carouselInterval);
-                carouselInterval = setInterval(nextSlide, 3500);
-            }
+
 
             if (prevBtn) {
                 prevBtn.addEventListener('click', () => {
                     let prevIndex = currentSlide - 1;
                     if (prevIndex < 0) prevIndex = slides.length - 1;
-                    track.scrollLeft = prevIndex * track.offsetWidth;
-                    resetInterval();
+                    track.scrollTo({left: prevIndex * track.clientWidth, behavior: "instant"});
+
                 });
             }
 
             if (nextBtn) {
                 nextBtn.addEventListener('click', () => {
                     nextSlide();
-                    resetInterval();
+
                 });
             }
 
-            track.addEventListener('mouseenter', () => clearInterval(carouselInterval));
-            track.addEventListener('mouseleave', resetInterval);
-            track.addEventListener('touchstart', () => clearInterval(carouselInterval), { passive: true });
-            track.addEventListener('touchend', resetInterval, { passive: true });
 
-            resetInterval();
         }
 
-        initCarousel('hero-carousel-track', 'hero-carousel-indicators', 'hero-prev', 'hero-next');
+
         initCarousel('carousel-track', 'carousel-indicators', 'showcase-prev', 'showcase-next');
-
-        // Lightbox Logic
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        document.querySelectorAll('.carousel-slide img').forEach(img => {
-            img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightbox.classList.add('active');
-            });
-        });
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            setTimeout(() => {
-                if (!lightbox.classList.contains('active')) lightboxImg.src = '';
-            }, 300);
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                closeLightbox();
-            }
-        });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.workflow-card, .feature-card, .download-card, .carousel-container').forEach((el) => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(22px)';
-            el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
-            observer.observe(el);
-        });
 
         function copyHomebrewCommand(el) {
             const cmd = "brew install --cask chentao1006/tap/flux-monitor";
@@ -1606,7 +1566,6 @@
             });
         }
     </script>
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "07dcd212cd984d0ab382dcf95a944661"}'></script>
 <!-- End Cloudflare Web Analytics -->
