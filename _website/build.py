@@ -142,8 +142,59 @@ def noti_page(locale):
     s=s.replace('</head>','<style>.nav-links > .btn-lang { display: inline-flex !important; white-space: nowrap; }</style>\n</head>',1)
     return s,data['page_title'],data['hero_subtitle']
 
+# Localized gallery controls. Thumbnails link to the original JPEG without JS;
+# the browser enhancement turns them into direct selectors for the large preview.
+GALLERY_COPY={
+ 'en':('View all 9 screenshots','Flux Monitor screenshots','Screenshot','Previous','Next'),
+ 'zh':('查看全部 9 张截图','浮光面板截图','截图','上一张','下一张'),
+ 'zh-hant':('查看全部 9 張截圖','浮光面板截圖','截圖','上一張','下一張'),
+ 'de':('Alle 9 Screenshots ansehen','Flux Monitor – Screenshots','Screenshot','Zurück','Weiter'),
+ 'es':('Ver las 9 capturas','Capturas de Flux Monitor','Captura','Anterior','Siguiente'),
+ 'fr':('Voir les 9 captures','Captures de Flux Monitor','Capture','Précédente','Suivante'),
+ 'it':('Vedi tutte le 9 schermate','Schermate di Flux Monitor','Schermata','Precedente','Successiva'),
+ 'ja':('9 枚のスクリーンショットを見る','Flux Monitor のスクリーンショット','スクリーンショット','前へ','次へ'),
+ 'ko':('스크린샷 9장 모두 보기','Flux Monitor 스크린샷','스크린샷','이전','다음')
+}
+GALLERY_NAMES={
+ 'en':('Overview','Processes','Ports','Logs','Config','Services','Docker','Nginx','Terminal'),
+ 'zh':('系统概览','进程管理','端口管理','日志分析','配置管理','自启服务','Docker','Nginx','终端'),
+ 'zh-hant':('系統概覽','程序管理','連接埠管理','日誌分析','設定管理','自啟服務','Docker','Nginx','終端'),
+ 'de':('Übersicht','Prozesse','Ports','Protokolle','Konfiguration','Dienste','Docker','Nginx','Terminal'),
+ 'es':('Resumen','Procesos','Puertos','Registros','Configuración','Servicios','Docker','Nginx','Terminal'),
+ 'fr':('Aperçu','Processus','Ports','Journaux','Configuration','Services','Docker','Nginx','Terminal'),
+ 'it':('Panoramica','Processi','Porte','Log','Configurazione','Servizi','Docker','Nginx','Terminale'),
+ 'ja':('概要','プロセス','ポート','ログ','設定','サービス','Docker','Nginx','ターミナル'),
+ 'ko':('개요','프로세스','포트','로그','설정','서비스','Docker','Nginx','터미널')
+}
+def flux_gallery(s,loc):
+    link,title,label,prev,nxt=GALLERY_COPY[loc]
+    lang='zh' if loc in ('zh','zh-hant') else 'en'
+    thumbnails=[]
+    names=GALLERY_NAMES[loc]
+    for n in range(1,10):
+        path=f'/screenshots/{lang}/{n:06d}'
+        # Traditional Chinese uses the existing Chinese screenshots, not invented images.
+        thumbnails.append(f'<a class="gallery-thumb" href="{path}.jpg" aria-label="{escape(names[n-1])} — {escape(label)} {n} / 9"'+(' aria-current="true"' if n==1 else '')+f'><img src="{path}.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>{escape(names[n-1])}</span></a>')
+    if loc=='zh-hant':
+        s=s.replace('/screenshots/en/','/screenshots/zh/')
+    s=s.replace('<!-- GALLERY_HERO_LINK -->',f'<a class="gallery-hero-link" href="#screenshots">{escape(link)} <span aria-hidden="true">↓</span></a>')
+    s=s.replace('<!-- GALLERY_TOOLBAR -->',f'<div class="gallery-toolbar"><h3>{escape(title)}</h3><span id="gallery-status" aria-live="polite" aria-atomic="true">1 / 9</span></div>')
+    s=s.replace('<!-- GALLERY_THUMBNAILS -->','\n                        '.join(thumbnails))
+    s=s.replace('id="showcase-prev" aria-label="Previous"',f'id="showcase-prev" aria-label="{escape(prev)}"')
+    s=s.replace('id="showcase-next" aria-label="Next"',f'id="showcase-next" aria-label="{escape(nxt)}"')
+    # Keep labels honest for all locales, including ones using English UI screenshots.
+    count=0
+    def alt(m):
+        nonlocal count
+        count+=1
+        return m[1]+escape(f'{names[count-1]} — {title} {count} / 9')+m[2]
+    s=re.sub(r'(<a href="/screenshots/[^"]+\.jpg"><img src="/screenshots/[^"]+\.webp" alt=")[^"]+(")',alt,s)
+    assert count==9,(loc,count)
+    return s
+
 def render(loc,path):
     s,t,d=(flux_page if FLUX else noti_page)(loc)
+    if FLUX: s=flux_gallery(s,loc)
     s=re.sub(r'(<html\s+lang=")[^"]+(")',rf'\g<1>{LANGS[loc][0]}\2',s,count=1)
     s=re.sub(r'<title>.*?</title>','<title>'+escape(t)+'</title>',s,count=1,flags=re.S)
     s=re.sub(r'<meta name="description"\s+content="[^"]*">',f'<meta name="description" content="{escape(d,quote=True)}">',s,count=1)

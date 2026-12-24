@@ -27,6 +27,14 @@ for path,loc in paths.items():
     assert 'href="'+guides_path(loc)+'"' in before
     assert 'site-language' in before
     assert s.count('static.cloudflareinsights.com/beacon.min.js')==1
+    if BASE.startswith('https://flux.'):
+        slides=[r for r in tags if r[1].get('class')=='carousel-slide']
+        thumbs=[r for r in tags if r[1].get('class')=='gallery-thumb']
+        assert len(slides)==len(thumbs)==9
+        for n,(t,a,x,y,z,w) in enumerate(thumbs,1):
+            assert a['href'].endswith(f'{n:06d}.jpg') and '<span>' in s[y:z]
+        assert any(a.get('href')=='#screenshots' for _,a,*_ in tags)
+
     for t,a,*_ in tags:
         for key in ('src','href'):
             val=a.get(key)

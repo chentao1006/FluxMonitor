@@ -737,27 +737,6 @@
             }
         }
 
-        .carousel-indicators {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--line);
-            cursor: pointer;
-            transition: background 0.3s, transform 0.3s;
-        }
-
-        .carousel-dot.active {
-            background: var(--accent);
-            transform: scale(1.2);
-        }
-
         .download-section {
             background: linear-gradient(180deg, rgba(59, 107, 184, 0.055), rgba(120, 159, 214, 0.045));
         }
@@ -1008,10 +987,30 @@
         .carousel-track { width: 100%; }
         .carousel-slide { min-width: 0; }
         .carousel-btn { opacity: 1; pointer-events: auto; width: 38px; height: 38px; }
-        .carousel-dot { border: 0; width: 28px; height: 28px; background: transparent; position: relative; }
-        .carousel-dot::before { content: ""; width: 9px; height: 9px; position: absolute; border-radius: 50%; inset: 0; margin: auto; background: var(--line); }
-        .carousel-dot.active { background: transparent; transform: none; }
-        .carousel-dot.active::before { background: var(--accent); }
+        /* Keep every product screenshot discoverable without scrolling a hidden gallery. */
+        .showcase { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 1120px; }
+        .showcase-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+        .showcase-copy .check-list { margin-top: 0; }
+        .gallery-hero-link { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 14px; color: var(--accent); font-weight: 600; text-decoration: none; font-size: .95rem; }
+        .gallery-hero-link:hover { text-decoration: underline; }
+        .gallery-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .gallery-toolbar h3 { font-size: 1.08rem; }
+        #gallery-status { color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .carousel-indicators { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+        .gallery-thumb { display: block; min-width: 0; overflow: hidden; border: 2px solid var(--line); background: var(--panel); padding: 2px; border-radius: 8px; cursor: pointer; transition: border-color .15s; }
+        .gallery-thumb img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; display: block; border-radius: 4px; }
+        .gallery-thumb { text-decoration: none; color: var(--text); text-align: center; }
+        .gallery-thumb span { display: block; padding: 4px 2px; font-size: .76rem; line-height: 1.25; overflow-wrap: anywhere; }
+        .gallery-thumb[aria-current="true"] span { color: var(--accent); font-weight: 600; }
+        .gallery-thumb[aria-current="true"], .gallery-thumb:hover { border-color: var(--accent); }
+        .carousel-container { border-radius: 16px; }
+        .carousel-slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg-soft); }
+        @media (max-width: 780px) {
+            .showcase-copy { grid-template-columns: minmax(0,1fr); gap: 18px; }
+            .carousel-indicators { grid-template-columns: repeat(3,minmax(0,1fr)); }
+            .screenshot-stack { gap: 10px; }
+            .carousel-container { border-radius: 10px; }
+        }
         :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
         .remote-preview { display: block; width: min(100%, 210px); margin: 18px auto 12px; }
         .remote-preview img { display: block; width: 100%; height: auto; border-radius: 14px; }
@@ -1033,7 +1032,7 @@
             .carousel-btn { display: flex; width: 32px; height: 32px; }
             .carousel-btn.prev { left: 8px; }
             .carousel-btn.next { right: 8px; }
-            .carousel-indicators { gap: 2px; }
+            .carousel-indicators { gap: 6px; }
             .workflow-card, .feature-card { min-height: auto; }
             .download-card { padding: 22px; }
         }
@@ -1197,6 +1196,7 @@
                     <a href="/screenshots/en/000001.jpg"><img class="hero-shot" src="/screenshots/en/000001.webp" width="1440" height="800" alt="Flux Monitor dashboard with system metrics" fetchpriority="high" decoding="async"></a>
 
                 </div>
+                <a class="gallery-hero-link" href="#screenshots">Voir les 9 captures <span aria-hidden="true">↓</span></a>
             </div>
         </section>
 
@@ -1306,13 +1306,15 @@
             </div>
         </section>
 
-        <section>
+        <section id="screenshots">
             <div class="showcase">
                 <div class="showcase-copy">
+                    <div class="gallery-intro">
                     <h2>L’essentiel pour administrer votre Mac.</h2>
 
                     <p>La surveillance, la configuration et les actions sont réunies pour diagnostiquer et résoudre les problèmes courants sans changer d’outil.</p>
 
+                    </div>
                     <ul class="check-list">
                         <li>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1341,55 +1343,69 @@
                     </ul>
                 </div>
                 <div class="screenshot-stack">
+                    <div class="gallery-toolbar"><h3>Captures de Flux Monitor</h3><span id="gallery-status" aria-live="polite" aria-atomic="true">1 / 9</span></div>
+                    <div class="carousel-indicators" id="carousel-indicators">
+                        <a class="gallery-thumb" href="/screenshots/en/000001.jpg" aria-label="Aperçu — Capture 1 / 9" aria-current="true"><img src="/screenshots/en/000001.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Aperçu</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000002.jpg" aria-label="Processus — Capture 2 / 9"><img src="/screenshots/en/000002.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Processus</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000003.jpg" aria-label="Ports — Capture 3 / 9"><img src="/screenshots/en/000003.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Ports</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000004.jpg" aria-label="Journaux — Capture 4 / 9"><img src="/screenshots/en/000004.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Journaux</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000005.jpg" aria-label="Configuration — Capture 5 / 9"><img src="/screenshots/en/000005.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Configuration</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000006.jpg" aria-label="Services — Capture 6 / 9"><img src="/screenshots/en/000006.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Services</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000007.jpg" aria-label="Docker — Capture 7 / 9"><img src="/screenshots/en/000007.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Docker</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000008.jpg" aria-label="Nginx — Capture 8 / 9"><img src="/screenshots/en/000008.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Nginx</span></a>
+                        <a class="gallery-thumb" href="/screenshots/en/000009.jpg" aria-label="Terminal — Capture 9 / 9"><img src="/screenshots/en/000009.webp" alt="" width="144" height="80" loading="lazy" decoding="async"><span>Terminal</span></a>
+                    </div>
                     <div class="carousel-container" id="carousel">
-                        <div class="carousel-track" id="carousel-track">
+                        <div class="carousel-track" id="carousel-track" tabindex="0">
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000002.jpg"><img src="/screenshots/en/000002.webp" alt="Flux process view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000001.jpg"><img src="/screenshots/en/000001.webp" alt="Aperçu — Captures de Flux Monitor 1 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000003.jpg"><img src="/screenshots/en/000003.webp" alt="Flux Monitor view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000002.jpg"><img src="/screenshots/en/000002.webp" alt="Processus — Captures de Flux Monitor 2 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000004.jpg"><img src="/screenshots/en/000004.webp" alt="Flux config view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000003.jpg"><img src="/screenshots/en/000003.webp" alt="Ports — Captures de Flux Monitor 3 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000005.jpg"><img src="/screenshots/en/000005.webp" alt="Flux Docker view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000004.jpg"><img src="/screenshots/en/000004.webp" alt="Journaux — Captures de Flux Monitor 4 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000006.jpg"><img src="/screenshots/en/000006.webp" alt="Flux LaunchAgent view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000005.jpg"><img src="/screenshots/en/000005.webp" alt="Configuration — Captures de Flux Monitor 5 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000007.jpg"><img src="/screenshots/en/000007.webp" alt="Flux detail view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000006.jpg"><img src="/screenshots/en/000006.webp" alt="Services — Captures de Flux Monitor 6 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000008.jpg"><img src="/screenshots/en/000008.webp" alt="Flux process detail view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000007.jpg"><img src="/screenshots/en/000007.webp" alt="Docker — Captures de Flux Monitor 7 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                             <div class="carousel-slide">
-                                <a href="/screenshots/en/000009.jpg"><img src="/screenshots/en/000009.webp" alt="Flux terminal view" width="1440" height="800" loading="lazy" decoding="async"></a>
+                                <a href="/screenshots/en/000008.jpg"><img src="/screenshots/en/000008.webp" alt="Nginx — Captures de Flux Monitor 8 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
+
+                            </div>
+                            <div class="carousel-slide">
+                                <a href="/screenshots/en/000009.jpg"><img src="/screenshots/en/000009.webp" alt="Terminal — Captures de Flux Monitor 9 / 9" width="1440" height="800" loading="lazy" decoding="async"></a>
 
                             </div>
                         </div>
-                        <button class="carousel-btn prev" id="showcase-prev" aria-label="Previous">
+                        <button class="carousel-btn prev" id="showcase-prev" aria-label="Précédente">
                             <svg viewBox="0 0 24 24">
                                 <path d="M15 18l-6-6 6-6" />
                             </svg>
                         </button>
-                        <button class="carousel-btn next" id="showcase-next" aria-label="Next">
+                        <button class="carousel-btn next" id="showcase-next" aria-label="Suivante">
                             <svg viewBox="0 0 24 24">
                                 <path d="M9 18l6-6-6-6" />
                             </svg>
                         </button>
                     </div>
-                    <div class="carousel-indicators" id="carousel-indicators">
-                        <!-- Dots inserted by JS -->
-                    </div>
+
                 </div>
             </div>
         </section>
@@ -1488,69 +1504,80 @@
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        // Carousel Logic
+
+        const savedLang = localStorage.getItem('flux-lang');
+
+        function detectZh() {
+            if (navigator.languages && navigator.languages.length > 0) {
+                return navigator.languages.some(lang => lang.toLowerCase().includes('zh'));
+            }
+            const lang = navigator.language || navigator.userLanguage || '';
+            if (lang.toLowerCase().includes('zh')) return true;
+
+            try {
+                const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+                if (intlLocale && intlLocale.toLowerCase().includes('zh')) return true;
+            } catch (e) { }
+
+            return false;
+        }
+
+        if (savedLang === 'zh') {
+            document.body.classList.add('zh-active');
+        } else if (savedLang !== 'en' && detectZh()) {
+            document.body.classList.add('zh-active');
+        }
+
+        // Screenshot gallery: direct thumbnails, swipe, arrows, and keyboard.
         function initCarousel(trackId, indicatorsId, prevId, nextId) {
             const track = document.getElementById(trackId);
             const indicators = document.getElementById(indicatorsId);
             const prevBtn = document.getElementById(prevId);
             const nextBtn = document.getElementById(nextId);
             if (!track || !indicators) return;
-
             const slides = Array.from(track.children);
+            const thumbs = Array.from(indicators.querySelectorAll('a'));
+            const status = document.getElementById('gallery-status');
             let currentSlide = 0;
-
-
-            slides.forEach((_, index) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.setAttribute('aria-label', (index + 1) + ' / ' + slides.length);
-                dot.classList.add('carousel-dot');
-                if (index === 0) dot.classList.add('active');
-                dot.addEventListener('click', () => {
-                    track.scrollTo({left: index * track.clientWidth, behavior: "instant"});
-
+            function activate(index) {
+                currentSlide = index;
+                thumbs.forEach((thumb, i) => {
+                    if (index === i) thumb.setAttribute('aria-current', 'true');
+                    else thumb.removeAttribute('aria-current');
                 });
-                indicators.appendChild(dot);
-            });
-
-            const dots = Array.from(indicators.children);
-
+                status.textContent = (index + 1) + ' / ' + slides.length;
+            }
+            function go(index) {
+                index = (index + slides.length) % slides.length;
+                track.scrollTo({left: index * track.clientWidth, behavior: 'instant'});
+                activate(index);
+            }
+            thumbs.forEach((thumb, index) => thumb.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                go(index);
+            }));
             track.addEventListener('scroll', () => {
-                if (!track.offsetWidth) return;
-                const index = Math.round(track.scrollLeft / track.offsetWidth);
-                if (index !== currentSlide && index >= 0 && index < slides.length) {
-                    if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
-                    if (dots[index]) dots[index].classList.add('active');
-                    currentSlide = index;
+                if (!track.clientWidth) return;
+                activate(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth))));
+            }, {passive: true});
+            prevBtn.addEventListener('click', () => go(currentSlide - 1));
+            nextBtn.addEventListener('click', () => go(currentSlide + 1));
+            track.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    go(currentSlide + (event.key === 'ArrowRight' ? 1 : -1));
                 }
             });
-
-            function nextSlide() {
-                let nextIndex = (currentSlide + 1) % slides.length;
-                track.scrollTo({left: nextIndex * track.clientWidth, behavior: "instant"});
-            }
-
-
-
-            if (prevBtn) {
-                prevBtn.addEventListener('click', () => {
-                    let prevIndex = currentSlide - 1;
-                    if (prevIndex < 0) prevIndex = slides.length - 1;
-                    track.scrollTo({left: prevIndex * track.clientWidth, behavior: "instant"});
-
-                });
-            }
-
-            if (nextBtn) {
-                nextBtn.addEventListener('click', () => {
-                    nextSlide();
-
-                });
-            }
-
-
+            let oldWidth = track.clientWidth;
+            new ResizeObserver(() => {
+                if (track.clientWidth !== oldWidth) {
+                    oldWidth = track.clientWidth;
+                    go(currentSlide);
+                }
+            }).observe(track);
+            activate(0);
         }
-
 
         initCarousel('carousel-track', 'carousel-indicators', 'showcase-prev', 'showcase-next');
 
