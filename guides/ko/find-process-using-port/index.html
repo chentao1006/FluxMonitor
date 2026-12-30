@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac에서 포트를 사용하는 프로세스 찾기 | Flux Monitor</title><meta name="description" content="주소가 이미 사용 중이라는 오류가 나면 서비스를 종료하기 전에 어떤 프로세스가 포트를 열고 있는지 확인합니다."><link rel="canonical" href="https://flux.ct106.com/guides/ko/find-process-using-port/">
-<meta property="og:title" content="Mac에서 포트를 사용하는 프로세스 찾기"><meta property="og:description" content="주소가 이미 사용 중이라는 오류가 나면 서비스를 종료하기 전에 어떤 프로세스가 포트를 열고 있는지 확인합니다."><meta property="og:url" content="https://flux.ct106.com/guides/ko/find-process-using-port/">
+
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/guides/en/find-process-using-port/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/guides/zh-hans/find-process-using-port/">
 <link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/guides/zh-hant/find-process-using-port/">
@@ -13,7 +13,26 @@
 <link rel="alternate" hreflang="ko" href="https://flux.ct106.com/guides/ko/find-process-using-port/">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
-<link rel="stylesheet" href="/guides/guide.css"></head>
+<link rel="stylesheet" href="/guides/guide.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flux Monitor">
+<meta property="og:title" content="Flux Monitor – Mac에서 포트를 사용하는 프로세스 찾기">
+<meta property="og:description" content="주소가 이미 사용 중이라는 오류가 나면 서비스를 종료하기 전에 어떤 프로세스가 포트를 열고 있는지 확인합니다.">
+<meta property="og:url" content="https://flux.ct106.com/guides/ko/find-process-using-port/">
+<meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Flux Monitor 앱 아이콘">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flux Monitor – Mac에서 포트를 사용하는 프로세스 찾기">
+<meta name="twitter:description" content="주소가 이미 사용 중이라는 오류가 나면 서비스를 종료하기 전에 어떤 프로세스가 포트를 열고 있는지 확인합니다.">
+<meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta name="twitter:image:alt" content="Flux Monitor 앱 아이콘">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
+</head>
 <body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/#features">기능</a><a href="/#download">다운로드</a><a class="guide-current" href="/guides/ko/">가이드</a><details class="guide-language"><summary>언어 · 한국어</summary><ul><li><a href="/guides/en/find-process-using-port/" lang="en" hreflang="en">English</a></li><li><a href="/guides/zh-hans/find-process-using-port/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/guides/zh-hant/find-process-using-port/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/guides/ja/find-process-using-port/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/guides/de/find-process-using-port/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/guides/es/find-process-using-port/" lang="es" hreflang="es">Español</a></li><li><a href="/guides/fr/find-process-using-port/" lang="fr" hreflang="fr">Français</a></li><li><a href="/guides/it/find-process-using-port/" lang="it" hreflang="it">Italiano</a></li><li><a href="/guides/ko/find-process-using-port/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li></ul></details></nav></div></header>
 <main class="guide-shell">
 <section class="guide-hero"><div class="guide-intro"><p class="guide-tag"><a href="/guides/ko/">가이드</a> / 기능 가이드</p><h1>Mac에서 포트를 사용하는 프로세스 찾기</h1><p class="guide-lead">Flux Monitor는 Mac에서 실행하는 여러 개발용 서비스의 프로세스와 포트를 한곳에서 확인할 수 있는 대시보드입니다.</p><p class="guide-lead">주소가 이미 사용 중이라는 오류가 나면 서비스를 종료하기 전에 어떤 프로세스가 포트를 열고 있는지 확인합니다.</p><a class="guide-cta" href="/#download">Flux Monitor 다운로드</a></div><figure class="guide-figure"><img class="guide-shot" src="/screenshots/en/000003.jpg" alt="포트 관리 화면에서 수신 대기 중인 포트와 관련 프로세스를 확인할 수 있습니다(영문 화면)."><figcaption>포트 관리 화면에서 수신 대기 중인 포트와 관련 프로세스를 확인할 수 있습니다(영문 화면). <span class="guide-screen-note">이전 버전의 화면입니다. 실제 조작은 아래에 적힌 메뉴 이름을 확인하세요.</span></figcaption></figure></section>

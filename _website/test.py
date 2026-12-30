@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import sys
 sys.dont_write_bytecode=True
-from build import BASE,DEFAULT,LANGS,Parsed,canonical_path,guides_path,ROOT
+from build import BASE,DEFAULT,LANGS,Parsed,canonical_path,guides_path,ROOT,SHARE_COPY
 paths={'/':DEFAULT,**{v[2]:k for k,v in LANGS.items()}}
 alternates={v[0]:BASE+canonical_path(l) for l,v in LANGS.items()}|{'x-default':BASE+'/'}
 assert {guides_path(l).split('/')[2] for l in LANGS}=={f.name for f in (ROOT/'guides').iterdir() if f.is_dir()}
@@ -27,6 +27,10 @@ for path,loc in paths.items():
     assert 'href="'+guides_path(loc)+'"' in before
     assert 'site-language' in before
     assert s.count('static.cloudflareinsights.com/beacon.min.js')==1
+    metadata={a.get('property',a.get('name')):a.get('content') for t,a,*_ in tags if t=='meta'}
+    assert (metadata['og:title'],metadata['og:description'])==SHARE_COPY[loc]
+    assert metadata['og:image']==BASE+'/public/share-app-icon.png'
+    assert metadata['twitter:card']=='summary' and metadata['og:image:width']==metadata['og:image:height']=='512'
     if BASE.startswith('https://flux.'):
         slides=[r for r in tags if r[1].get('class')=='carousel-slide']
         thumbs=[r for r in tags if r[1].get('class')=='gallery-thumb']
