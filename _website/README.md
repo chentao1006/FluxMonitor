@@ -12,6 +12,11 @@ Check in the template and all generated files. The root is the canonical URL for
 
 The root stays static without JavaScript. In a browser, a recognized legacy
 `?lang=` takes precedence, then the last manual selection on this site, then
-the first supported language in `navigator.languages`. Explicit locale URLs
+the first supported language in `navigator.languages`. Only the new explicit-choice key (`flux-user-language-v2`) is read, ignoring legacy automatically written preferences. Explicit locale URLs
 always stay in the chosen language. Check the enhancement using Node:
 `node _website/test-homepage-language.cjs`.
+
+The Chinese mobile download controls use Apple's official Simplified and
+Traditional Chinese badges, and Google's corresponding Google Play artwork.
+Google Play PNGs are trimmed only at fully transparent edges to align their
+visible black badge with the App Store badge; no artwork pixels are modified.

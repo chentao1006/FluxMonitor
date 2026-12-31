@@ -14,8 +14,8 @@ function simulate(path, languages, saved, unavailable=false, language) {
     document:{addEventListener: (type, callback) => {assert.equal(type,'click'); listener=callback}},
     window:{location:{href:url.href,pathname:url.pathname,replace: path => redirect=path}},
     localStorage:{
-      getItem: () => {if(unavailable) throw Error(); return saved},
-      setItem: (_, value) => {if(unavailable) throw Error(); saved=value},
+      getItem: key => {assert.equal(key,'flux-user-language-v2'); if(unavailable) throw Error(); return saved},
+      setItem: (key, value) => {assert.equal(key,'flux-user-language-v2'); if(unavailable) throw Error(); saved=value},
     },
   });
   return {redirect, click: value => {

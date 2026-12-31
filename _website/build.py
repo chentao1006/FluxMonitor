@@ -204,7 +204,15 @@ def flux_gallery(s,loc):
 
 def render(loc,path):
     s,t,d=(flux_page if FLUX else noti_page)(loc)
-    if FLUX: s=flux_gallery(s,loc)
+    if FLUX:
+        s=flux_gallery(s,loc)
+        if loc in ('zh','zh-hant'):
+            region='cn' if loc=='zh' else 'tw'
+            apple_alt='在 App Store 下载' if loc=='zh' else '在 App Store 下載'
+            play_alt='在 Google Play 下载' if loc=='zh' else '在 Google Play 下載'
+            s,napple=re.subn(r'<img src="public/app-store-badge-(?:en|zh)\.svg" alt="[^"]+">',f'<img src="public/app-store-badge-zh-{region}.svg" alt="{apple_alt}">',s)
+            s,nplay=re.subn(r'<img src="public/en-play-badge\.png" alt="[^"]+">',f'<img src="public/google-play-zh-{region}.png" alt="{play_alt}">',s)
+            assert napple==nplay==2,(loc,napple,nplay)
     s=re.sub(r'(<html\s+lang=")[^"]+(")',rf'\g<1>{LANGS[loc][0]}\2',s,count=1)
     s=re.sub(r'<title>.*?</title>','<title>'+escape(t)+'</title>',s,count=1,flags=re.S)
     s=re.sub(r'<meta name="description"\s+content="[^"]*">',f'<meta name="description" content="{escape(d,quote=True)}">',s,count=1)
@@ -231,10 +239,10 @@ def render(loc,path):
         ]
         canonical+='    <script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>\n'
     s=s.replace('</head>',canonical+'</head>',1)
-    s=s.replace('</head>', '<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231" defer></script>\n</head>', 1)
+    s=s.replace('</head>', '<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>\n</head>', 1)
     locale_script=(ROOT/'_website/homepage-language.js').read_text()
     s=s.replace('</head>', '<style>'+ (ROOT/'_website/homepage-language.css').read_text()+'</style>\n</head>',1)
-    locale_script=locale_script.replace('__PATHS__',json.dumps({l:v[2] for l,v in LANGS.items()})).replace('__DEFAULT__',DEFAULT).replace('__STORAGE_KEY__','flux-lang' if FLUX else 'lang')
+    locale_script=locale_script.replace('__PATHS__',json.dumps({l:v[2] for l,v in LANGS.items()})).replace('__DEFAULT__',DEFAULT).replace('__STORAGE_KEY__','flux-user-language-v2' if FLUX else 'lang')
     s=s.replace('</head>', '<script id="homepage-language">\n'+locale_script+'</script>\n</head>',1)
     s=re.sub(r'<p><a href="/guides/[^"]+">[^<]*</a>[^\n]*</p>', '', s)
     return '\n'.join(l.rstrip() for l in normalize(s).splitlines()).rstrip()+'\n'

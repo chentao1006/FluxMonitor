@@ -15,6 +15,13 @@
       menu.querySelector('summary')?.focus();
     });
   });
+  // Remember a deliberate language selection from home, guides, blog or privacy.
+  document.addEventListener('click', event => {
+    const choice = event.target.closest?.('details.site-language a[hreflang], details.guide-language a[hreflang], details.language a[hreflang], details.privacy-language [data-lang]');
+    if (!choice) return;
+    const value = choice.hreflang || choice.dataset.lang;
+    if (value) { try { localStorage.setItem('flux-user-language-v2', value); } catch (_) {} }
+  });
   window.addEventListener('pageshow', () => {
     document.querySelectorAll(selector).forEach(menu => { menu.open = false; });
   });
