@@ -16,8 +16,8 @@ brew install --cask chentao1006/tap/flux-monitor
 
 **移动端:** 
 
-[![Download on the App Store](public/app-store-badge-zh.svg)](https://apps.apple.com/app/flux-remote/id6761290185)
-[![Get it on Google Play](public/en-play-badge.png)](https://play.google.com/store/apps/details?id=com.ct106.flux_remote)
+[![在 App Store 下载](public/app-store-badge-zh-cn.svg)](https://apps.apple.com/app/flux-remote/id6761290185)
+[![在 Google Play 下载](public/google-play-zh-cn.png)](https://play.google.com/store/apps/details?id=com.ct106.flux_remote)
 
 
 ### 功能
@@ -81,8 +81,8 @@ brew install --cask flux-monitor
 ### 2. 移动端客户端 (iOS & Android)
 在手机或平板上随时随地远程连接、监控并控制你的 Mac。
 
-[![Download on the App Store](public/app-store-badge-zh.svg)](https://apps.apple.com/app/flux-remote/id6761290185)
-[![Get it on Google Play](public/en-play-badge.png)](https://play.google.com/store/apps/details?id=com.ct106.flux_remote)
+[![在 App Store 下载](public/app-store-badge-zh-cn.svg)](https://apps.apple.com/app/flux-remote/id6761290185)
+[![在 Google Play 下载](public/google-play-zh-cn.png)](https://play.google.com/store/apps/details?id=com.ct106.flux_remote)
 
 
 ---

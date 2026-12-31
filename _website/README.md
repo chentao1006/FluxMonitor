@@ -16,7 +16,7 @@ the first supported language in `navigator.languages`. Only the new explicit-cho
 always stay in the chosen language. Check the enhancement using Node:
 `node _website/test-homepage-language.cjs`.
 
-The Chinese mobile download controls use Apple's official Simplified and
-Traditional Chinese badges, and Google's corresponding Google Play artwork.
+Each supported language uses Apple’s official App Store badge and Google’s
+corresponding Google Play artwork.
 Google Play PNGs are trimmed only at fully transparent edges to align their
 visible black badge with the App Store badge; no artwork pixels are modified.

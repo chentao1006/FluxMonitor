@@ -32,6 +32,11 @@ for path,loc in paths.items():
     assert metadata['og:image']==BASE+'/public/share-app-icon.png'
     assert metadata['twitter:card']=='summary' and metadata['og:image:width']==metadata['og:image:height']=='512'
     if BASE.startswith('https://flux.'):
+        code={'zh':'zh-cn','zh-hant':'zh-tw'}.get(loc,loc)
+        apple='/public/app-store-badge-'+code+'.svg'
+        play='/public/'+('en-play-badge.png' if loc=='en' else 'google-play-'+code+'.png')
+        for expected in (apple,play):
+            assert len([a for t,a,*_ in tags if t=='img' and urlsplit(a.get('src','')).path==expected])==2,(loc,expected)
         slides=[r for r in tags if r[1].get('class')=='carousel-slide']
         thumbs=[r for r in tags if r[1].get('class')=='gallery-thumb']
         assert len(slides)==len(thumbs)==9

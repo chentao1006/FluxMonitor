@@ -206,12 +206,23 @@ def render(loc,path):
     s,t,d=(flux_page if FLUX else noti_page)(loc)
     if FLUX:
         s=flux_gallery(s,loc)
-        if loc in ('zh','zh-hant'):
-            region='cn' if loc=='zh' else 'tw'
-            apple_alt='在 App Store 下载' if loc=='zh' else '在 App Store 下載'
-            play_alt='在 Google Play 下载' if loc=='zh' else '在 Google Play 下載'
-            s,napple=re.subn(r'<img src="public/app-store-badge-(?:en|zh)\.svg" alt="[^"]+">',f'<img src="public/app-store-badge-zh-{region}.svg" alt="{apple_alt}">',s)
-            s,nplay=re.subn(r'<img src="public/en-play-badge\.png" alt="[^"]+">',f'<img src="public/google-play-zh-{region}.png" alt="{play_alt}">',s)
+        # Official localized artwork. Keep the fallback language explicit.
+        badges={
+            'zh': ('zh-cn','在 App Store 下载','在 Google Play 下载'),
+            'zh-hant': ('zh-tw','在 App Store 下載','在 Google Play 下載'),
+            'de': ('de','Laden im App Store','Jetzt bei Google Play'),
+            'es': ('es','Descargar en el App Store','Disponible en Google Play'),
+            'fr': ('fr','Télécharger dans l’App Store','Disponible sur Google Play'),
+            'it': ('it','Scarica su App Store','Disponibile su Google Play'),
+            'ja': ('ja','App Storeからダウンロード','Google Playで手に入れよう'),
+            'ko': ('ko','App Store에서 다운로드','Google Play에서 다운로드'),
+        }
+        if loc in badges:
+            code,apple_alt,play_alt=badges[loc]
+            # New assets use a versioned URL to avoid cached 404 responses.
+            version='' if loc in ('zh','zh-hant') else '?v=20261231-locale'
+            s,napple=re.subn(r'<img src="public/app-store-badge-(?:en|zh)\.svg" alt="[^"]+">',f'<img src="public/app-store-badge-{code}.svg{version}" alt="{apple_alt}">',s)
+            s,nplay=re.subn(r'<img src="public/en-play-badge\.png" alt="[^"]+">',f'<img src="public/google-play-{code}.png{version}" alt="{play_alt}">',s)
             assert napple==nplay==2,(loc,napple,nplay)
     s=re.sub(r'(<html\s+lang=")[^"]+(")',rf'\g<1>{LANGS[loc][0]}\2',s,count=1)
     s=re.sub(r'<title>.*?</title>','<title>'+escape(t)+'</title>',s,count=1,flags=re.S)
