@@ -10,7 +10,20 @@ func waitUntil(_ condition: () -> Bool) {
     expect(condition(), "Timed out waiting for an asynchronous result")
 }
 func drain() { RunLoop.current.run(until: Date().addingTimeInterval(0.1)) }
+let logDirectory = regressionRoot.appendingPathComponent("regression")
+try FileManager.default.createDirectory(at: logDirectory, withIntermediateDirectories: true)
+let logURL = logDirectory.appendingPathComponent("tunnel.log")
+try Data("old history".utf8).write(to: logURL)
+let history = try FileHandle(forWritingTo: logURL)
+try history.seek(toOffset: 543 * 1024 * 1024)
+try history.write(contentsOf: Data("\n最近のログ\n".utf8))
+try history.close()
 let manager = TunnelManager.shared
+expect(manager.logs == "最近のログ\n", "Startup should only decode complete recent lines")
+manager.appendLog("new entry\n")
+drain()
+let trimmed = try Data(contentsOf: logURL, options: .mappedIfSafe)
+expect(trimmed.count <= 1024 * 1024 && String(decoding: trimmed, as: UTF8.self).hasSuffix("new entry\n"), "Bound disk usage on append")
 manager.healthCheckTimer?.invalidate()
 let key = "regression-key"
 let keyedStorage = manager.tunnelStorageKey(apiKey: key)

@@ -123,6 +123,26 @@ require_root() {
     fi
 }
 
+# Stage only the three known resources as fresh files. Leave bundle metadata intact.
+stage_resource() {
+    local source="$1" dest="$2" mode="$3"
+    [[ -f "$source" && ! -L "$source" ]] || { echo "Invalid resource: $source" >&2; exit 1; }
+    staged="$(mktemp "${dest}.XXXXXX")"
+    TEMP_FILES+=("$staged")
+    cat "$source" > "$staged"
+    cmp -s "$source" "$staged"
+    chown root:wheel "$staged"
+    chmod "$mode" "$staged"
+}
+
+bootstrap_service() {
+    /bin/launchctl bootstrap system "$1" || {
+        local status=$?
+        echo "launchctl bootstrap $1 failed (exit $status)" >&2
+        return "$status"
+    }
+}
+
 do_install() {
     require_root
     if [[ "${PURGE}" -eq 1 ]]; then
@@ -197,8 +217,23 @@ PY
     fi
 
     install -d -o root -g wheel -m 0755 "/Library/PrivilegedHelperTools"
-    install -o root -g wheel -m 0755 "${HELPER_SRC}-log" "${HELPER_DST}-log"
-    install -o root -g wheel -m 0755 "${HELPER_SRC}" "${HELPER_DST}"
+    local staged helper capture capture_plist
+    stage_resource "${HELPER_SRC}" "${HELPER_DST}" 0755
+    helper="$staged"
+    stage_resource "${HELPER_SRC}-log" "${HELPER_DST}-log" 0755
+    capture="$staged"
+    stage_resource "${SCRIPT_DIR}/${CAPTURE_LABEL}.plist" "${CAPTURE_PLIST}" 0644
+    capture_plist="$staged"
+    /usr/bin/python3 -I - "$helper" "$capture" "$capture_plist" "${CAPTURE_LABEL}" "${HELPER_DST}-log" <<'PYTHON'
+import pathlib, plistlib, sys
+for path in sys.argv[1:3]:
+    compile(pathlib.Path(path).read_bytes(), path, "exec")
+job = plistlib.loads(pathlib.Path(sys.argv[3]).read_bytes())
+if job.get("Label") != sys.argv[4] or job["ProgramArguments"][0] != sys.argv[5]:
+    sys.exit("Unexpected capture LaunchDaemon")
+PYTHON
+    mv "$capture" "${HELPER_DST}-log"
+    mv "$helper" "${HELPER_DST}"
 
     install -d -o root -g wheel -m 0700 "${DATA_DIR}"
     chown root:wheel "${DATA_DIR}"
@@ -257,14 +292,19 @@ PY
 PLIST
     chown root:wheel "${tmp_plist}"
     chmod 0644 "${tmp_plist}"
+    /usr/bin/plutil -lint "${tmp_plist}" "$capture_plist"
+    mv "$capture_plist" "${CAPTURE_PLIST}"
     mv "${tmp_plist}" "${PLIST_DST}"
 
     /bin/launchctl bootout "system/${CAPTURE_LABEL}" 2>/dev/null || true
     /bin/launchctl bootout "system/${PLIST_LABEL}" 2>/dev/null || true
-    install -o root -g wheel -m 0644 "${SCRIPT_DIR}/com.ct106.flux-monitor-pf-log.plist" "${CAPTURE_PLIST}"
-    /bin/launchctl bootstrap system "${CAPTURE_PLIST}"
-    "${HELPER_DST}" --restore
-    /bin/launchctl bootstrap system "${PLIST_DST}"
+    bootstrap_service "${CAPTURE_PLIST}"
+    local status
+    "${HELPER_DST}" --restore && bootstrap_service "${PLIST_DST}" || {
+        status=$?
+        /bin/launchctl bootout "system/${CAPTURE_LABEL}" 2>/dev/null || true
+        exit "$status"
+    }
 
     if [[ -r "/etc/sudoers" ]] && ! grep -Eq '^[#@]includedir[[:space:]]+(/private)?/etc/sudoers\.d([[:space:]]|$)' /etc/sudoers; then
         echo "Warning: /etc/sudoers does not include /etc/sudoers.d; add '#includedir /private/etc/sudoers.d' via visudo." >&2

@@ -402,13 +402,8 @@ class TunnelManager: ObservableObject {
     private let urlRegex = try! NSRegularExpression(pattern: #"(https:\/\/[a-zA-Z0-9\-\.]+\.instatunnel\.my)"#, options: [])
     
     private init() {
-        // Load initial logs from file
-        if let savedLogs = try? String(contentsOf: logFileUrl, encoding: .utf8) {
-            self.logs = savedLogs
-            // Keep to recent logs on load
-            if self.logs.count > 10000 {
-                self.logs = String(self.logs.suffix(10000))
-            }
+        if let savedLogs = try? Self.recentLogs(at: logFileUrl) {
+            logs = String(savedLogs.suffix(10000))
             restoreSavedTunnels(from: savedLogs)
         }
         
@@ -1069,6 +1064,21 @@ class TunnelManager: ObservableObject {
         UserDefaults.standard.removeObject(forKey: currentLaunchTunnelStorageKey)
     }
 
+    // Only legacy recovery needs the log. Current registrations live in UserDefaults.
+    private static func recentLogs(at url: URL) throws -> String {
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        let size = try file.seekToEnd()
+        let limit: UInt64 = 64 * 1024
+        try file.seek(toOffset: size - min(size, limit))
+        var bytes = try file.read(upToCount: Int(limit)) ?? Data()
+        if size > limit {
+            // Never interpret a partial line (possibly starting inside a UTF-8 scalar).
+            bytes = bytes.drop(while: { $0 != 10 }).dropFirst()
+        }
+        return String(decoding: bytes, as: UTF8.self)
+    }
+
     private func restoreSavedTunnels(from savedLogs: String) {
         // Older versions erased the saved subdomain on EOF. Recover only a URL
         // this Mac actually brought online, with an explicitly logged auth mode.
@@ -1412,12 +1422,17 @@ class TunnelManager: ObservableObject {
                 
                 // Append to file
                 if let data = formattedMessage.data(using: .utf8) {
-                    if let fileHandle = try? FileHandle(forWritingTo: self.logFileUrl) {
-                        fileHandle.seekToEndOfFile()
-                        fileHandle.write(data)
-                        fileHandle.closeFile()
+                    let url = self.logFileUrl
+                    let limit = 1024 * 1024
+                    if let file = try? FileHandle(forWritingTo: url) {
+                        defer { try? file.close() }
+                        if let size = try? file.seekToEnd(), size <= limit - data.count {
+                            try? file.write(contentsOf: data)
+                        } else if let tail = try? Self.recentLogs(at: url) {
+                            try? (Data(tail.utf8) + data).suffix(limit).write(to: url, options: .atomic)
+                        }
                     } else {
-                        try? data.write(to: self.logFileUrl)
+                        try? data.suffix(limit).write(to: url, options: .atomic)
                     }
                 }
                 

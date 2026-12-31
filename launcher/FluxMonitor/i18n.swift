@@ -87,6 +87,10 @@ class I18N: ObservableObject {
     
     private let zhDict = [
         "firewall_manage": "防火墙管理",
+        "firewall_install": "安装",
+        "firewall_repair": "修复",
+        "firewall_incomplete": "组件未就绪",
+        "firewall_dashboard": "在仪表盘显示防火墙",
         "firewall_installed": "组件已安装",
         "firewall_not_installed": "组件未安装",
         "firewall_rules_kept": "已应用的防火墙规则仍会生效。卸载组件可一并移除。",
@@ -207,6 +211,10 @@ class I18N: ObservableObject {
     
     private let enDict = [
         "firewall_manage": "Firewall management",
+        "firewall_install": "Install",
+        "firewall_repair": "Repair",
+        "firewall_incomplete": "Component not ready",
+        "firewall_dashboard": "Show firewall on dashboard",
         "firewall_installed": "Component installed",
         "firewall_not_installed": "Component not installed",
         "firewall_rules_kept": "Rules already applied stay active. Uninstall the component to remove them.",
@@ -327,6 +335,10 @@ class I18N: ObservableObject {
 
     private let zhTWDict = [
         "firewall_manage": "防火牆管理",
+        "firewall_install": "安裝",
+        "firewall_repair": "修復",
+        "firewall_incomplete": "元件未就緒",
+        "firewall_dashboard": "在儀表板顯示防火牆",
         "firewall_installed": "元件已安裝",
         "firewall_not_installed": "元件未安裝",
         "firewall_rules_kept": "已套用的防火牆規則仍會生效。解除安裝元件可一併移除。",
@@ -447,6 +459,10 @@ class I18N: ObservableObject {
 
     private let jaDict = [
         "firewall_manage": "ファイアウォール管理",
+        "firewall_install": "インストール",
+        "firewall_repair": "修復",
+        "firewall_incomplete": "コンポーネントは使用できません",
+        "firewall_dashboard": "ダッシュボードにファイアウォールを表示",
         "firewall_installed": "コンポーネントはインストール済みです",
         "firewall_not_installed": "コンポーネントは未インストールです",
         "firewall_rules_kept": "適用済みのルールは有効なままです。削除するにはコンポーネントをアンインストールしてください。",
@@ -567,6 +583,10 @@ class I18N: ObservableObject {
 
     private let koDict = [
         "firewall_manage": "방화벽 관리",
+        "firewall_install": "설치",
+        "firewall_repair": "복구",
+        "firewall_incomplete": "구성 요소 준비 안 됨",
+        "firewall_dashboard": "대시보드에 방화벽 표시",
         "firewall_installed": "구성 요소가 설치됨",
         "firewall_not_installed": "구성 요소가 설치되지 않음",
         "firewall_rules_kept": "이미 적용된 규칙은 계속 유지됩니다. 제거하려면 구성 요소를 제거하세요.",
@@ -687,6 +707,10 @@ class I18N: ObservableObject {
 
     private let esDict = [
         "firewall_manage": "Gestión del cortafuegos",
+        "firewall_install": "Instalar",
+        "firewall_repair": "Reparar",
+        "firewall_incomplete": "Componente no disponible",
+        "firewall_dashboard": "Mostrar cortafuegos en el panel",
         "firewall_installed": "Componente instalado",
         "firewall_not_installed": "Componente no instalado",
         "firewall_rules_kept": "Las reglas aplicadas siguen activas. Desinstala el componente para quitarlas.",
@@ -807,6 +831,10 @@ class I18N: ObservableObject {
 
     private let deDict = [
         "firewall_manage": "Firewall-Verwaltung",
+        "firewall_install": "Installieren",
+        "firewall_repair": "Reparieren",
+        "firewall_incomplete": "Komponente nicht bereit",
+        "firewall_dashboard": "Firewall im Dashboard anzeigen",
         "firewall_installed": "Komponente installiert",
         "firewall_not_installed": "Komponente nicht installiert",
         "firewall_rules_kept": "Bereits angewendete Regeln bleiben aktiv. Deinstallieren Sie die Komponente, um sie zu entfernen.",
@@ -927,6 +955,10 @@ class I18N: ObservableObject {
 
     private let frDict = [
         "firewall_manage": "Gestion du pare-feu",
+        "firewall_install": "Installer",
+        "firewall_repair": "Réparer",
+        "firewall_incomplete": "Composant indisponible",
+        "firewall_dashboard": "Afficher le pare-feu dans le tableau de bord",
         "firewall_installed": "Composant installé",
         "firewall_not_installed": "Composant non installé",
         "firewall_rules_kept": "Les règles déjà appliquées restent actives. Désinstallez le composant pour les supprimer.",
@@ -1047,6 +1079,10 @@ class I18N: ObservableObject {
 
     private let itDict = [
         "firewall_manage": "Gestione firewall",
+        "firewall_install": "Installa",
+        "firewall_repair": "Ripara",
+        "firewall_incomplete": "Componente non pronto",
+        "firewall_dashboard": "Mostra firewall nel pannello",
         "firewall_installed": "Componente installato",
         "firewall_not_installed": "Componente non installato",
         "firewall_rules_kept": "Le regole già applicate restano attive. Disinstalla il componente per rimuoverle.",

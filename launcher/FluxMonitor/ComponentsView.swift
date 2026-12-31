@@ -31,7 +31,7 @@ struct FirewallSetupView: View {
     @ObservedObject private var i18n = I18N.shared
     @State private var ready = false
     @State private var busy = false
-    @State private var failed = false
+    @State private var failure: String?
     /// Mirrors `features.firewall == false` in config.json, the switch the dashboard also edits,
     /// so turning the module off or on in either place is reflected in the other.
     @State private var declined = !ConfigManager.shared.isFeatureEnabled("firewall")
@@ -67,10 +67,10 @@ struct FirewallSetupView: View {
             HStack {
                 Button {
                     busy = true
-                    failed = false
+                    failure = nil
                     Task {
-                        ready = await Task.detached { FirewallComponent.install() && FirewallComponent.isReady() }.value
-                        failed = !ready
+                        failure = await Task.detached { FirewallComponent.install() }.value
+                        ready = failure == nil
                         busy = false
                         if ready {
                             declined = false
@@ -88,14 +88,14 @@ struct FirewallSetupView: View {
                 if !ready && !busy {
                     Button(i18n.t("firewall_decline")) {
                         declined = true
-                        failed = false
+                        failure = nil
                         ConfigManager.shared.setFeature("firewall", enabled: false)
                     }
                     .buttonStyle(.link)
                 }
             }
-            if failed {
-                Text(i18n.t("firewall_retry")).font(.caption).foregroundColor(.secondary)
+            if let failure {
+                Text(i18n.t("firewall_retry") + failure).font(.caption).foregroundColor(.secondary)
             }
         }
         .task {
@@ -111,24 +111,27 @@ enum FirewallComponent {
 
     nonisolated static func isReady() -> Bool {
         FileManager.default.isExecutableFile(atPath: helper)
+            && FileManager.default.isExecutableFile(atPath: helper + "-log")
+            && run("/bin/launchctl", ["print", "system/com.ct106.flux-monitor-pf-log"])
             && run("/usr/bin/sudo", ["-n", "-l", helper])
             && run("/bin/launchctl", ["print", "system/com.ct106.flux-monitor-pf"])
     }
 
-    nonisolated static func install() -> Bool {
-        setup(["install", "--user", NSUserName()])
+    nonisolated static func install() -> String? {
+        if let error = setup(["install", "--user", NSUserName()]) { return error }
+        return isReady() ? nil : ""
     }
 
     /// Removes the helper, its sudo rule, the LaunchDaemon and the PF anchor rules.
     /// The saved policy in /var/db is kept, so reinstalling restores it.
-    nonisolated static func uninstall() -> Bool {
+    nonisolated static func uninstall() -> String? {
         setup(["uninstall"])
     }
 
     /// Runs bundled pf/setup.sh as root through the standard macOS administrator prompt.
-    nonisolated private static func setup(_ arguments: [String]) -> Bool {
+    nonisolated private static func setup(_ arguments: [String]) -> String? {
         guard let script = Bundle.main.url(forResource: "setup", withExtension: "sh", subdirectory: "pf") else {
-            return false
+            return ""
         }
         let command = """
         on run argv
@@ -139,7 +142,20 @@ enum FirewallComponent {
             do shell script cmd with administrator privileges
         end run
         """
-        return run("/usr/bin/osascript", ["-e", command, "--", script.path] + arguments)
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = ["-e", command, "--", script.path] + arguments
+        process.standardOutput = FileHandle.nullDevice
+        let errors = Pipe()
+        process.standardError = errors
+        do {
+            try process.run()
+            let data = errors.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            return process.terminationStatus == 0 ? nil : "\n" + String(decoding: data.suffix(1024), as: UTF8.self)
+        } catch {
+            return "\n" + error.localizedDescription
+        }
     }
 
     nonisolated private static func run(_ executable: String, _ arguments: [String]) -> Bool {
@@ -164,52 +180,47 @@ struct FirewallComponentRow: View {
     @ObservedObject private var i18n = I18N.shared
     @State private var enabled = ConfigManager.shared.isFeatureEnabled("firewall")
     @State private var installed = false
+    @State private var ready = false
+    @State private var revision = 0
     @State private var busy = false
-    @State private var failed = false
+    @State private var failure: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(i18n.t("firewall_manage"))
-                    Text(i18n.t(installed ? "firewall_installed" : "firewall_not_installed"))
+                    Text(i18n.t(ready ? "firewall_installed" : (installed ? "firewall_incomplete" : "firewall_not_installed")))
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
                 Spacer()
                 if busy { ProgressView().controlSize(.small) }
-                Toggle("", isOn: Binding(get: { enabled }, set: setEnabled))
-                    .toggleStyle(.switch)
-                    .labelsHidden()
-                    .disabled(busy)
+                if !ready {
+                    Button(i18n.t(installed ? "firewall_repair" : "firewall_install")) {
+                        run { FirewallComponent.install() }
+                    }.disabled(busy)
+                }
             }
+            Toggle(i18n.t("firewall_dashboard"), isOn: Binding(get: { enabled }, set: setFeature))
+                .toggleStyle(.switch)
+                .disabled(busy)
             if installed && !enabled {
                 Text(i18n.t("firewall_rules_kept")).font(.caption).foregroundColor(.secondary)
             }
-            if failed {
-                Text(i18n.t("firewall_retry")).font(.caption).foregroundColor(.secondary)
+            if let failure {
+                Text(i18n.t("firewall_retry") + failure).font(.caption).foregroundColor(.secondary)
             }
             if installed {
                 Button(i18n.t("firewall_uninstall"), role: .destructive) {
-                    run { FirewallComponent.uninstall() } then: { ok in
-                        if ok { setFeature(false) }
-                    }
+                    run { FirewallComponent.uninstall() }
                 }
                 .disabled(busy)
             }
         }
         .task { await refresh() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await refresh() }
-        }
-    }
-
-    private func setEnabled(_ on: Bool) {
-        guard on else { return setFeature(false) }
-        if installed { return setFeature(true) }
-        // Turning it on without the helper installs it first; the switch stays off if that fails.
-        run { FirewallComponent.install() && FirewallComponent.isReady() } then: { ok in
-            if ok { setFeature(true) }
+            if !busy { Task { await refresh() } }
         }
     }
 
@@ -218,20 +229,28 @@ struct FirewallComponentRow: View {
         ConfigManager.shared.setFeature("firewall", enabled: on)
     }
 
-    private func run(_ work: @escaping @Sendable () -> Bool, then done: @escaping (Bool) -> Void) {
+    private func run(_ work: @escaping @Sendable () -> String?) {
         busy = true
-        failed = false
+        failure = nil
         Task {
-            let ok = await Task.detached(operation: work).value
+            failure = await Task.detached(operation: work).value
             await refresh()
-            failed = !ok
             busy = false
-            done(ok)
         }
     }
 
     private func refresh() async {
-        installed = await Task.detached { FirewallComponent.isReady() }.value
+        revision += 1
+        let current = revision
+        let result = await Task.detached {
+            let helper = FirewallComponent.helper
+            let present = [helper, helper + "-log", "/Library/LaunchDaemons/com.ct106.flux-monitor-pf.plist",
+                           "/Library/LaunchDaemons/com.ct106.flux-monitor-pf-log.plist"]
+                .contains { FileManager.default.fileExists(atPath: $0) }
+            return (present, FirewallComponent.isReady())
+        }.value
+        guard current == revision else { return }
+        (installed, ready) = result
         enabled = ConfigManager.shared.isFeatureEnabled("firewall")
     }
 }
