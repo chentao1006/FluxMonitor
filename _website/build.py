@@ -38,8 +38,8 @@ def guides_path(loc):
 def menu(loc,cls):
     items=''.join(f'<li><a href="{v[2]}" hreflang="{v[0]}" lang="{v[0]}" data-homepage-language="{l}"'
                   +(' aria-current="true"' if l==loc else '')+f'>{v[1]}</a></li>' for l,v in LANGS.items())
-    return (f'<details class="site-language"><summary class="{cls}" aria-label="{LABELS[loc]}">'
-            f'<span aria-hidden="true">◎</span> {LANGS[loc][1]}</summary><ul>{items}</ul></details>')
+    return (f'<details class="site-language"><summary class="{cls}" aria-label="{LABELS[loc]}: {LANGS[loc][1]}">'
+            f'<svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> {LANGS[loc][1]}</summary><ul>{items}</ul></details>')
 
 VOID=set('area base br col embed hr img input link meta param source track wbr'.split())
 
@@ -231,6 +231,7 @@ def render(loc,path):
         ]
         canonical+='    <script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')+'</script>\n'
     s=s.replace('</head>',canonical+'</head>',1)
+    s=s.replace('</head>', '<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231" defer></script>\n</head>', 1)
     locale_script=(ROOT/'_website/homepage-language.js').read_text()
     s=s.replace('</head>', '<style>'+ (ROOT/'_website/homepage-language.css').read_text()+'</style>\n</head>',1)
     locale_script=locale_script.replace('__PATHS__',json.dumps({l:v[2] for l,v in LANGS.items()})).replace('__DEFAULT__',DEFAULT).replace('__STORAGE_KEY__','flux-lang' if FLUX else 'lang')

@@ -160,7 +160,16 @@
         li {
             margin-bottom: 10px;
         }
-    </style>
+
+/* The same compact bilingual language picker as the official homepage. */
+.privacy-language { position:relative; display:inline-block; flex:none; text-align:start; font-size:14px; }
+.privacy-language summary { color:inherit; background:transparent; border:1px solid #8886; border-radius:10px; padding:.38rem .75rem; font:inherit; font-weight:600; }
+.privacy-language .language-list { position:absolute; z-index:50; top:calc(100% + .3rem); inset-inline-end:0; min-width:9rem; border-radius:12px; border:1px solid #8886; padding:.3rem; background:white; color:#18181b; box-shadow:0 .5rem 1.5rem #0002; }
+.privacy-language .language-list button,.privacy-language .language-list a { display:block; width:100%; font:inherit; color:inherit; text-align:start; text-decoration:none; background:transparent; padding:.4rem .65rem; border:0; border-radius:6px; cursor:pointer; margin:0; }
+.privacy-language .language-list [aria-current=true],.privacy-language .language-list button:hover,.privacy-language .language-list a:hover { background:#007aff1a; color:#005bc4; }
+@media(prefers-color-scheme:dark) { .privacy-language .language-list{background:#232329;color:#f5f5f7}.privacy-language .language-list [aria-current=true],.privacy-language .language-list button:hover,.privacy-language .language-list a:hover{background:#74aaff29;color:#88bcff} }
+
+</style>
 <meta name="description" content="了解 Flux Monitor 如何处理数据、第三方服务、安全性及您的隐私权利。">
 <link rel="canonical" href="https://flux.ct106.com/public/privacy.html">
 <link rel="icon" type="image/png" href="/public/share-app-icon.png">
@@ -182,6 +191,7 @@
 <meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta name="twitter:image:alt" content="浮光面板 应用图标">
 <link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
+<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231" defer></script>
 </head>
 <body>
     <div class="container">
@@ -190,10 +200,7 @@
             <p>Privacy Policy | 隐私政策</p>
         </header>
 
-        <div class="lang-switch">
-            <button class="lang-btn active" onclick="switchLang('zh')">简体中文</button>
-            <button class="lang-btn" onclick="switchLang('en')">English</button>
-        </div>
+        <div class="lang-switch"><details class="language privacy-language"><summary aria-label="语言: 简体中文"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> <span id="language-current">简体中文</span></summary><div class="language-list"><button type="button" class="lang-btn" data-lang="zh" aria-current="true" onclick="switchLang('zh')">简体中文</button><button type="button" class="lang-btn" data-lang="en" aria-current="false" onclick="switchLang('en')">English</button></div></details></div>
 
         <div class="card">
             <!-- Chinese Version -->
@@ -295,12 +302,20 @@
     </div>
 
     <script>
+function syncLanguagePicker(lang) {
+    const picker = document.querySelector('.privacy-language');
+    const label = lang === 'zh' ? '简体中文' : 'English';
+    document.getElementById('language-current').textContent = label;
+    picker.querySelector('summary').setAttribute('aria-label', (lang === 'zh' ? '语言: ' : 'Language: ') + label);
+    picker.querySelectorAll('[data-lang]').forEach(item => item.setAttribute('aria-current', String(item.dataset.lang === lang)));
+    picker.open = false;
+}
         function switchLang(lang) {
             document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
             
             document.getElementById(lang + '-content').classList.add('active');
-            event.target.classList.add('active');
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            syncLanguagePicker(lang);
         }
     </script>
 </body>

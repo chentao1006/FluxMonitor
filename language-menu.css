@@ -1,0 +1,7 @@
+/* Explicit language icon, no native disclosure arrow. */
+details.site-language > summary, details.guide-language > summary, details.language > summary {
+  display: inline-flex; align-items: center; gap: .45em; list-style: none; white-space: nowrap; cursor: pointer;
+}
+details.site-language > summary::marker, details.guide-language > summary::marker, details.language > summary::marker { content: ""; }
+details.site-language > summary::-webkit-details-marker, details.guide-language > summary::-webkit-details-marker, details.language > summary::-webkit-details-marker { display: none; }
+.language-globe { display: inline-block; flex-shrink: 0; width: 1.12em; height: 1.12em; }
