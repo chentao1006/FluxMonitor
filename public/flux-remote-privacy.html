@@ -148,7 +148,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flux Remote">
 <meta property="og:title" content="Flux Remote – Privacy Policy">
-<meta property="og:description" content="Learn how Flux Remote handles your Android device data, server connections, permissions and privacy rights.">
+<meta property="og:description" content="Learn how Flux Remote handles mobile device data, server connections, optional AI services, permissions and privacy rights.">
 <meta property="og:url" content="https://flux.ct106.com/public/flux-remote-privacy.html">
 <meta property="og:image" content="https://flux.ct106.com/public/flux-remote-share-app-icon.png">
 <meta property="og:image:secure_url" content="https://flux.ct106.com/public/flux-remote-share-app-icon.png">
@@ -159,7 +159,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Flux Remote – Privacy Policy">
-<meta name="twitter:description" content="Learn how Flux Remote handles your Android device data, server connections, permissions and privacy rights.">
+<meta name="twitter:description" content="Learn how Flux Remote handles mobile device data, server connections, optional AI services, permissions and privacy rights.">
 <meta name="twitter:image" content="https://flux.ct106.com/public/flux-remote-share-app-icon.png">
 <meta name="twitter:image:alt" content="Flux Remote app icon">
 <link rel="image_src" href="https://flux.ct106.com/public/flux-remote-share-app-icon.png">
@@ -174,37 +174,42 @@
         </header>
 
         <main class="policy">
-            <span class="updated">Last updated: December 24, 2026</span>
+            <span class="updated">Last updated: January 1, 2027</span>
 
             <section>
                 <h2>1. Overview</h2>
-                <p>Flux Remote is a remote monitoring and management client. It connects to Flux Monitor servers that you add in the app. The developer does not operate a central account service for Flux Remote. Limited usage statistics are described in Section 4.</p>
+                <p>Flux Remote is a remote monitoring and management client. It connects to Flux Monitor servers that you add in the app. The developer does not operate a central account service for Flux Remote. Usage statistics and optional AI services are described in Section 4.</p>
             </section>
 
             <section>
                 <h2>2. Data Stored on Your Device</h2>
-                <p>Flux Remote may store the following information locally on your Android device so the app can connect to your server:</p>
+                <p>Flux Remote may store the following information locally on your device so the app can connect to your server:</p>
                 <ul>
                     <li>Server name, address, port, and connection settings.</li>
                     <li>Login credentials or tokens that you enter for your own Flux Monitor server.</li>
                     <li>App preferences such as language, theme, and display settings.</li>
                 </ul>
-                <p>This data is used only to provide the app's remote connection features. It is not sold or shared by the developer.</p>
+                <p>This data supports remote connection features. On supported Apple devices, server profiles and settings may be synchronized through your iCloud when enabled; Apple processes that synchronization and the developer has no access to your personal iCloud account. The optional AI services are described in Section 4; their requests may include selected content from the remote server. The developer does not sell your data.</p>
             </section>
 
             <section>
                 <h2>3. Data Sent to Your Server</h2>
-                <p>When you use Flux Remote, the app sends requests directly to the Flux Monitor server address you configure. These requests may include login credentials, commands, configuration changes, or other management actions that you initiate. The data is handled by your own Flux Monitor server and by the network path between your Android device and that server.</p>
+                <p>When you use Flux Remote, the app sends requests directly to the Flux Monitor server address you configure. These requests may include login credentials, commands, configuration changes, or other management actions that you initiate. The data is handled by your own Flux Monitor server and by the network path between your device and that server.</p>
             </section>
 
             <section>
                 <h2>4. Third-party Services</h2>
-                <p>Flux Remote for Android does not include third-party advertising SDKs. The app uses the open-source Aptabase SDK to report anonymous feature usage events (such as app launch, screen visits, connection outcomes, switching or adding servers, settings changes, and management or AI feature actions), alongside session identifiers and basic runtime information such as app and OS versions, device model and language. New builds send these events over HTTPS to the developer-hosted AppStats service (appstats.ct106.cc); older builds may still send them to Aptabase Cloud. The analytics service may derive the country or region from the request’s network address and use a daily, app-specific pseudonymous identifier to estimate usage; AppStats does not store the original IP address in its event records. Analytics events do not include server credentials, addresses, commands, or log contents and are not used for advertising or cross-app tracking. If you connect to a server through a public tunnel, reverse proxy, VPN, DNS provider, or other network service, that service may process network traffic according to its own policy. If your Flux Monitor server uses optional AI features, those requests are processed by the AI provider configured on the server side, not by Flux Remote itself.</p>
+                <p>Flux Remote for iOS and Android does not include third-party advertising SDKs. The app uses the open-source Aptabase SDK to report anonymous feature usage events (such as app launch, screen visits, connection outcomes, switching or adding servers, settings changes, and management or AI feature actions), alongside session identifiers and basic runtime information such as app and OS versions, device model and language. New builds send these events over HTTPS to the developer-hosted AppStats service (appstats.ct106.cc); older builds may still send them to Aptabase Cloud. The analytics service may derive the country or region from the request’s network address and use a daily, app-specific pseudonymous identifier to estimate usage; AppStats does not store the original IP address in its event records. Analytics events do not include server credentials, addresses, commands, or log contents and are not used for advertising or cross-app tracking. If you connect to a server through a public tunnel, reverse proxy, VPN, DNS provider, or other network service, that service may process network traffic according to its own policy. </p>
+                <h3>Optional AI Services</h3>
+                <p>AI features are optional. When you enable AI and request analysis or generation, relevant text needed to fulfill that request may be sent, including system statistics, process details, log or configuration content you select, terminal output, or a description of a command to generate. Please avoid including passwords, tokens, or other information you do not want an AI service to process.</p>
+                <p>With the built-in public AI service, requests are sent over HTTPS to the developer-operated gateway at openai.ct106.com, which forwards them to the selected upstream AI provider for inference. The gateway receives a random, app-generated UUID stored on your device and a rotating authentication token for authentication and abuse prevention. Rate-limit counters derived from the UUID expire after approximately 60 seconds for minute counters and 24 hours for daily counters. The UUID and token are not forwarded to the upstream AI provider.</p>
+                <p>The current gateway does not log new AI request content, response bodies, or raw error bodies in the developer proxy. Earlier gateway versions recorded request content and some error and diagnostic metadata (including prompts, status and time); this update does not mean those historical records have been deleted. Please contact the developer for retention or deletion requests. The upstream AI provider may process and retain inputs, outputs or operational information according to its own policies; consult that provider’s data processing terms.</p>
+                <p>If you choose a custom AI service, the app sends the relevant request directly to the endpoint you configure and uses your configured API key for authentication when required. It does not pass through the developer’s public AI gateway or send the public gateway UUID or token. Processing and retention are determined by your selected provider. AI request content is not included in AppStats usage event properties.</p>
             </section>
 
             <section>
                 <h2>5. Permissions</h2>
-                <p>Flux Remote needs network access to connect to your configured server. The app does not request access to contacts, precise location, microphone, camera, or photos for its core monitoring features.</p>
+                <p>Flux Remote needs network access to connect to your configured server. The app does not request access to contacts, precise location, microphone, or photos for its core monitoring features. Camera access is used only if you choose to scan a pairing QR code.</p>
             </section>
 
             <section>
@@ -214,8 +219,8 @@
 
             <section>
                 <h2>7. Data Deletion</h2>
-                <p>You can delete saved server profiles and app data from within Flux Remote if the app provides those controls, or by using Android system settings to clear the app's storage or uninstall the app. Data stored on your Flux Monitor server must be deleted on that server.</p>
-                <p>AppStats event records currently have no automatic expiration period. To inquire about retention or request deletion, contact the developer using Section 10. Since the service is designed without personal accounts, identifying records belonging to a specific person may not be possible. Older versions using Aptabase Cloud are subject to its <a href="https://aptabase.com/legal/privacy">privacy policy</a>.</p>
+                <p>You can delete saved server profiles in Flux Remote, clear synchronized data through system iCloud settings where applicable, clear the app storage on Android, or delete the app on your device. Data stored on your Flux Monitor server must be deleted on that server.</p>
+                <p>AppStats event records currently have no automatic expiration period. To inquire about retention or request deletion of AppStats records or historical AI logs, contact the developer using Section 10. Since the service is designed without personal accounts, identifying records belonging to a specific person may not be possible. Older versions using Aptabase Cloud are subject to its <a href="https://aptabase.com/legal/privacy">privacy policy</a>.</p>
             </section>
 
             <section>
@@ -239,10 +244,15 @@
 
             <section lang="zh-CN">
                 <h2>中文说明</h2>
-                <p>Flux Remote 安卓版用于连接用户自行配置的 Flux Monitor 服务器。开发者不运营集中式账户服务。本软件使用 Aptabase 开源 SDK 上报匿名功能使用事件（如启动、页面访问、连接结果、切换或添加服务器、修改设置及管理或 AI 功能操作），以及会话标识、应用版本、系统版本、设备型号和语言等基础运行信息。新版本将统计数据通过 HTTPS 发送到开发者自托管的 AppStats（appstats.ct106.cc），旧版本仍可能发送至 Aptabase 云端。统计服务可能根据网络请求推断国家或地区，并通过按日、按应用生成的去标识化标识估算使用情况；AppStats 的事件记录不保存原始 IP 地址。统计事件不包含服务器连接凭据、地址、命令或日志内容；不用于广告或跨应用跟踪。应用可能在本机保存服务器地址、端口、登录凭据或令牌以及应用偏好，用于完成远程连接。</p>
-                <p>当你使用应用时，请求会直接发送到你配置的 Flux Monitor 服务器。请求可能包含登录凭据、命令、配置修改或你主动触发的管理操作。请使用 HTTPS 或可信网络连接服务器，并在不再使用时删除本机保存的服务器配置。</p>
-                <p>如需删除本机数据，可在应用内删除服务器配置，或通过 Android 系统设置清除应用存储、卸载应用。服务器端保存的数据需要在你的 Flux Monitor 服务器上删除。</p>
-                <p>AppStats 事件记录目前未设自动过期时间。如需咨询保留时间或请求删除，请通过下方邮箱联系开发者。由于统计没有个人账户，可能无法将记录定位到特定个人。旧版 Aptabase 云端统计的保留规则见 <a href="https://aptabase.com/legal/privacy">Aptabase 隐私政策</a>。</p>
+                <p>Flux Remote（iOS 和 Android）用于连接用户自行配置的 Flux Monitor 服务器。开发者不运营集中式账户服务。本软件使用 Aptabase 开源 SDK 上报匿名功能使用事件（如启动、页面访问、连接结果、切换或添加服务器、修改设置及管理或 AI 功能操作），以及会话标识、应用版本、系统版本、设备型号和语言等基础运行信息。新版本将统计数据通过 HTTPS 发送到开发者自托管的 AppStats（appstats.ct106.cc），旧版本仍可能发送至 Aptabase 云端。统计服务可能根据网络请求推断国家或地区，并通过按日、按应用生成的去标识化标识估算使用情况；AppStats 的事件记录不保存原始 IP 地址。统计事件不包含服务器连接凭据、地址、命令或日志内容；不用于广告或跨应用跟踪。应用可能在本机保存服务器地址、端口、登录凭据或令牌以及应用偏好，用于完成远程连接。在适用的 Apple 设备中启用同步时，服务器配置和设置可能经您的 iCloud 同步，由 Apple 处理同步数据，开发者无权访问您的个人 iCloud 账户。</p>
+                <p>当你使用应用时，管理请求发送到你配置的 Flux Monitor 服务器，可能包括登录凭据、命令、配置修改或你主动触发的管理操作。请使用 HTTPS 或可信网络连接服务器，并在不再使用时删除本机保存的服务器配置。相机权限仅用于你主动选择扫描配对二维码。</p>
+                <h3>可选 AI 服务</h3>
+                <p>AI 功能是可选功能。您启用 AI 并主动请求分析或生成内容时，本软件可能发送为完成该请求所需的文本，例如系统运行信息、进程详情、您选择的日志或配置文件内容、终端输出、命令生成描述等。请在提交前避免包含密码、令牌或其他不适合交给 AI 服务处理的信息。</p>
+                <p>使用内置公共 AI 服务时，相关请求经 HTTPS 发送至开发者运营的 openai.ct106.com 网关，再转发给所选上游 AI 服务提供商完成推理。网关接收应用随机生成、保存在本机的 UUID 和定期变化的鉴权令牌，用于鉴权和防止滥用；速率限制仅保存由该 UUID 派生的计数（分钟级记录约 60 秒、日级记录约 24 小时）。该 UUID 与令牌不转发至上游 AI 提供商。</p>
+                <p>现行网关不在开发者代理中记录新的 AI 请求内容、模型响应正文或原始错误正文。此前的网关曾记录请求内容及部分错误和诊断元数据（包括提示文本、状态、时间等）；本次更新不表示之前的记录已删除。如需咨询其保留情况或提出删除请求，请联系开发者。上游 AI 提供商可能依据自身政策处理及保留相关输入、输出或运营信息，请以其数据处理条款为准。</p>
+                <p>若您选择自定义 AI 服务，应用会直接将相关请求发送至您配置的端点，并在需要时使用您配置的 API 密钥鉴权，不经过开发者的公共 AI 网关，也不会发送公共网关的 UUID 或令牌。数据处理与保留由您选择的服务提供商决定。AI 请求内容不会作为 AppStats 使用统计的事件参数。</p>
+                <p>如需删除本机数据，可在应用内删除服务器配置，在适用时通过系统 iCloud 设置清除同步数据，通过 Android 系统设置清除应用存储，或在设备上卸载应用。服务器端保存的数据需要在你的 Flux Monitor 服务器上删除。</p>
+                <p>AppStats 事件记录目前未设自动过期时间。如需咨询保留时间或请求删除 AI 历史日志或 AppStats 记录，请通过下方邮箱联系开发者。由于统计没有个人账户，可能无法将记录定位到特定个人。旧版 Aptabase 云端统计的保留规则见 <a href="https://aptabase.com/legal/privacy">Aptabase 隐私政策</a>。</p>
                 <p>隐私咨询及数据删除请求请联系开发者陈涛（Google Play 开发者名称：网遐），邮箱 <a href="mailto:chentao1006@gmail.com">chentao1006@gmail.com</a>。请勿在邮件中附带密码、令牌或服务器日志。</p>
             </section>
         </main>
