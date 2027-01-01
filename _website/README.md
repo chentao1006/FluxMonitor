@@ -24,12 +24,12 @@ visible black badge with the App Store badge; no artwork pixels are modified.
 ## Blog publishing
 
 The blog is a distinct section alongside Guides. Add a new unique slug, ISO
-publication date and complete localized editorial copy to
+publication date and complete localized editorial copy (including a separate substantive listing summary: at least 200 Chinese characters, or roughly 150–200 words / an equivalent length in other languages) to
 `blog_content.py`'s ARTICLES collection. Check each claim against the
 released product, link to existing localized guides where appropriate, and
 do not use unreleased features or invented personal experience. The generator
 builds static article pages, language-specific lists (newest first),
-reciprocal alternates and official-icon sharing metadata.
+reciprocal alternates and official-icon sharing metadata. Every article ends with the download CTA from the localized homepage, including the original App Store and Google Play badges, DMG, and Homebrew command. Short lead text remains the SEO description, separate from the long listing summary.
 
 ```sh
 python3 _website/build_blog.py

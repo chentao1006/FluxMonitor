@@ -1,7 +1,7 @@
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 from build import ROOT,BASE,LANGS,Parsed,canonical_path,guides_path
-from build_blog import blog_path
+from build_blog import blog_path,download_cta
 from blog_content import ARTICLES, POST
 urls={e.text for e in ElementTree.parse(ROOT/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 for loc,(tag,_,home) in LANGS.items():
@@ -24,4 +24,20 @@ for loc,(tag,_,home) in LANGS.items():
                 target=ROOT/urlsplit(link).path.lstrip('/')
                 assert target.is_file() or (target/'index.html').is_file(),(path,link)
         assert len([1 for t,*_ in tags if t=='h1'])==1
+        if slug:
+            assert s.index('class="blog-download"')>s.index('class="blog-next"')
+            assert download_cta(loc)+'</article>' in s
+            cta=download_cta(loc)
+            assert 'FluxMonitor/releases/latest/download/FluxMonitor.dmg' in cta
+            assert 'brew install --cask chentao1006/tap/flux-monitor' in cta
+            assert 'https://apps.apple.com/app/flux-remote/id6761290185' in cta
+            assert 'https://play.google.com/store/apps/details?id=com.ct106.flux_remote' in cta
+            assert len([1 for t,a,*_ in Parsed(cta).tags if t=='img'])==2
+            article=next(row for row in ARTICLES if row[0]==slug)[2][loc]
+            assert article[8] not in s
+            assert article[4]!=article[8]
+        else:
+            from html import escape
+            for _,_,copy in ARTICLES:
+                assert f'<p class="blog-summary">{escape(copy[loc][8])}</p>' in s
 print(f'Blog navigation, article assets, canonical/hreflang and sitemap verified in {len(LANGS)} locales.')

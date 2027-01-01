@@ -17,3 +17,19 @@
 @media(max-width:520px){.blog-shell{width:calc(100% - 32px)}.blog-article{font-size:1rem}.blog-card{padding:20px}.blog-read{right:20px;top:18px}}
 
 .blog-card+.blog-card{margin-top:16px}
+
+.blog-summary{line-height:1.75;text-wrap:pretty;overflow-wrap:anywhere}
+.blog-article .blog-download{margin-top:36px;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:22px;background:var(--panel-strong);box-shadow:var(--g-shadow)}
+.blog-download > p{color:var(--muted);margin-bottom:20px}
+.blog-download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blog-download-card{display:flex;flex-direction:column;min-width:0;background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:16px}
+.blog-download-card h3{font-size:1.03rem;margin-bottom:6px}
+.blog-download-card p{font-size:.92rem;color:var(--muted);line-height:1.55;margin-bottom:14px;flex:1}
+.blog-download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.blog-download-button{display:inline-flex;padding:.64rem .75rem;color:var(--accent);background:var(--panel-strong);border:1px solid var(--line);border-radius:9px;font-size:.83rem;font-weight:680;line-height:1.25}
+.blog-download-card:first-child .blog-download-button:first-child{color:white;background:var(--accent-deep);border-color:var(--accent-deep)}
+.blog-download-button:hover{filter:brightness(.93)}
+.blog-badge{display:inline-flex;max-width:100%;align-items:center}
+.blog-badge img{display:block;width:auto;height:40px;max-width:100%;object-fit:contain}
+.blog-command{display:block;margin-top:10px;padding:9px;background:var(--panel-strong);border:1px solid var(--line);border-radius:8px;font-size:.78rem;line-height:1.45;white-space:normal;overflow-wrap:anywhere;user-select:all}
+@media(max-width:680px){.blog-download-grid{grid-template-columns:minmax(0,1fr)}}
