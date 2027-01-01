@@ -40,4 +40,4 @@ python3 _website/test.py
 python3 _website/test_blog.py
 ```
 
-Commit the editorial source, generated pages and sitemap together.
+Commit the editorial source, generated pages and sitemap together. Shared list layout uses full-width headings and summaries in a single column with 880px max width, and article pages have 740px max width. Update the versioned blog stylesheet URL if its layout changes.

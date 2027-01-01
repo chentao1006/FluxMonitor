@@ -21,6 +21,9 @@ def nav(loc, slug):
     # Keep native language picker on corresponding blog page, not guide/home.
     for other, (tag, label, path) in LANGS.items():
         header=header.replace(f'<li><a href="{guides_path(other)}"',f'<li><a href="{blog_path(other, slug)}"')
+    # Preserve the reader's language on product/feature/download links.
+    home=canonical_path(loc)
+    header=header.replace('href="/"',f'href="{home}"').replace('href="/#features"',f'href="{home}#features"').replace('href="/#download"',f'href="{home}#download"')
     return header
 
 def download_cta(loc):
@@ -80,11 +83,11 @@ def page(loc, entry=None):
             body+=f'<section><h2>{escape(heading)}</h2><p>{escape(paragraph)}</p></section>'
         body+=f'<aside class="blog-next"><a href="{guides_path(loc)}find-process-using-port/">{escape(guide_label)} <span aria-hidden="true">→</span></a></aside>{download_cta(loc)}</article>'
     else:
-        body=f'<h1>{escape(blog_title)}</h1><p class="blog-lead">{escape(blog_desc)}</p>'
+        body=f'<h1>{escape(label)}</h1><p class="blog-lead">{escape(blog_desc)}</p>'
         for item_slug,item_date,copy in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True):
             _,_,_,item_title,item_lead,*_,item_summary=copy[loc]
             item_url=blog_path(loc,item_slug)
-            body+=f'<article class="blog-card"><time datetime="{item_date}">{item_date}</time><h2><a href="{item_url}">{escape(item_title)}</a></h2><p class="blog-summary">{escape(item_summary)}</p><a class="blog-read" aria-label="{escape(item_title,quote=True)}" href="{item_url}"><span aria-hidden="true">→</span></a></article>'
+            body+=f'<article class="blog-card"><time datetime="{item_date}">{item_date}</time><h2><a href="{item_url}">{escape(item_title)}</a></h2><p class="blog-summary">{escape(item_summary)}</p></article>'
 
     footer=f'<footer class="guide-footer"><div class="guide-footer-inner"><a href="{canonical_path(loc)}"><img src="/public/logo.png" width="28" height="28" alt="">{brand}</a><a href="{blog_path(loc)}">{escape(label)}</a></div></footer>'
     return f"""<!doctype html>
@@ -98,12 +101,12 @@ def page(loc, entry=None):
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">
-<link rel="stylesheet" href="/blog/site.css">
+<link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
 </head>
 <body class="flux-guide">{nav(loc,slug)}
-<main class="blog-shell">{body}</main>
+<main class="blog-shell {"blog-detail" if article else "blog-list"}">{body}</main>
 {footer}
 </body>
 </html>

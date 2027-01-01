@@ -24,6 +24,10 @@ for loc,(tag,_,home) in LANGS.items():
                 target=ROOT/urlsplit(link).path.lstrip('/')
                 assert target.is_file() or (target/'index.html').is_file(),(path,link)
         assert len([1 for t,*_ in tags if t=='h1'])==1
+        assert 'site.css?v=20270101-blog-layout2' in s
+        assert f'href="{canonical_path(loc)}#download"' in s
+        assert s.count('class="language-globe"')==1
+        assert ('class="blog-shell blog-detail"' if slug else 'class="blog-shell blog-list"') in s
         if slug:
             assert s.index('class="blog-download"')>s.index('class="blog-next"')
             assert download_cta(loc)+'</article>' in s
@@ -38,6 +42,8 @@ for loc,(tag,_,home) in LANGS.items():
             assert article[4]!=article[8]
         else:
             from html import escape
+            assert f'<h1>{escape(POST[loc][0])}</h1>' in s
+            assert 'class="blog-read"' not in s
             for _,_,copy in ARTICLES:
                 assert f'<p class="blog-summary">{escape(copy[loc][8])}</p>' in s
 print(f'Blog navigation, article assets, canonical/hreflang and sitemap verified in {len(LANGS)} locales.')
