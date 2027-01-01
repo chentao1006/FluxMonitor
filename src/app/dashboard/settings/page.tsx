@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import { useState } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useSettings } from '@/lib/SettingsContext';
@@ -52,10 +53,12 @@ export default function SettingsPage() {
   };
 
   const handleSave = () => {
+    trackUsageEvent("settings_save_requested");
     if (config) saveConfig(config);
   };
 
   const handleRestart = async () => {
+    trackUsageEvent("service_restart_requested");
     if (restarting || !window.confirm(t.settings.restartConfirm)) return;
     setRestarting(true);
     setRestartStatus(t.settings.restarting);

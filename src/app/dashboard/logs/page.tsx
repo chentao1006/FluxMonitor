@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -130,6 +131,7 @@ export default function LogsPage() {
   };
 
   const handleExplain = async () => {
+    trackUsageEvent("log_ai_analyze_requested");
     if (!content || isExplaining) return;
     setIsExplaining(true);
     setAnalysisResult(`${t.common.analyzing}...`);
@@ -169,6 +171,7 @@ export default function LogsPage() {
 
   // Execute clear/delete action
   const executeAction = async (filePath: string, action: ActionType, password?: string) => {
+    trackUsageEvent("log_action_requested");
     setActionLoadingPath(filePath);
     try {
       const body: { file: string; action: ActionType; password?: string } = { file: filePath, action };
@@ -239,6 +242,7 @@ export default function LogsPage() {
   };
 
   const handleAddFile = async () => {
+    trackUsageEvent("log_add_requested");
     if (!addModal.path) return;
     setAddModal(prev => ({ ...prev, loading: true }));
     try {
@@ -260,6 +264,7 @@ export default function LogsPage() {
   };
 
   const handleRemoveFile = async (e: React.MouseEvent, path: string) => {
+    trackUsageEvent("log_remove_requested");
     e.stopPropagation();
     if (!confirm(t.logs.removeConfirm)) return;
     

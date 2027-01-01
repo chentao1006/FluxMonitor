@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { Terminal, X, Square, Sparkles, Brain, Play, Settings, Plus, Trash2, ArrowUp, ArrowDown, Save, RotateCcw } from 'lucide-react';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -148,6 +149,7 @@ export default function GlobalTerminal() {
   };
 
   const saveQuickCommands = async (commands: QuickCommand[], closeEditor = false) => {
+    trackUsageEvent("quick_commands_modified");
     const nextCommands = normalizeQuickCommands(commands);
     setIsSavingQuickCommands(true);
     setQuickCommandError('');
@@ -220,6 +222,7 @@ export default function GlobalTerminal() {
   };
 
   const executeCommand = async (e: React.FormEvent) => {
+    trackUsageEvent("terminal_execute_requested");
     e.preventDefault();
     if (isExecuting || !cmd) return;
 

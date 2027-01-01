@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import { useState, useRef, useEffect } from "react";
 import { X, Play, Square, Sparkles, Brain } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -44,6 +45,7 @@ export default function ExecModal({ isOpen, onClose, command }: ExecModalProps) 
   }, [isOpen, command]);
 
   const handleExec = async () => {
+    trackUsageEvent("terminal_execute_requested");
     setIsExecuting(true);
     setResult("");
     setError("");

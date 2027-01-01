@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -122,6 +123,7 @@ export default function ConfigsDashboard() {
   }, [fetchConfigs]);
 
   const handleSave = async (password?: string) => {
+    trackUsageEvent("config_save_requested");
     if (!editingId) return;
 
     setSaveStatus(t.common.saving);
@@ -168,6 +170,7 @@ export default function ConfigsDashboard() {
   };
 
   const handleAiAction = async () => {
+    trackUsageEvent("config_ai_analyze_requested");
     const config = configs.find(c => c.id === editingId);
     if (!config) return;
 
@@ -205,6 +208,7 @@ export default function ConfigsDashboard() {
   };
 
   const handleAiModify = async () => {
+    trackUsageEvent("config_ai_modify_requested");
     const config = configs.find(c => c.id === editingId);
     if (!config || !aiModifyDemand.trim() || isAiModifying) return;
 
@@ -247,6 +251,7 @@ export default function ConfigsDashboard() {
   };
 
   const handleAddConfig = async () => {
+    trackUsageEvent("config_add_requested");
     if (!addModal.path) return;
     setAddModal(prev => ({ ...prev, loading: true }));
     try {
@@ -268,6 +273,7 @@ export default function ConfigsDashboard() {
   };
 
   const handleRemoveConfig = async (e: React.MouseEvent, path: string) => {
+    trackUsageEvent("config_remove_requested");
     e.stopPropagation();
     if (!confirm(t.configs.removeConfirm)) return;
     

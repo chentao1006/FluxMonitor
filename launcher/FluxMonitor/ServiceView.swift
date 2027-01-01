@@ -191,6 +191,7 @@ struct AddressLinkView: View {
                 if !isLocal {
                     Button(action: {
                         showQR.toggle()
+                        if showQR { AptabaseTracker.shared.trackEvent("local_qr_opened") }
                     }) {
                         Image(systemName: "qrcode")
                             .foregroundColor(.secondary)

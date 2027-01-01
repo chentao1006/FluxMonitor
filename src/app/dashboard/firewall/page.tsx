@@ -1,5 +1,6 @@
 'use client';
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -392,6 +393,7 @@ export default function FirewallPage() {
   }, []);
 
   async function reloadStatus(install = false) {
+    if (install) trackUsageEvent("firewall_install_requested");
     dispatch({ type: 'request_start' });
     try {
       const snapshot = await requestFirewallStatus({ method: install ? 'POST' : 'GET' });
@@ -406,6 +408,7 @@ export default function FirewallPage() {
   }
 
   async function applyChanges(policy = draftPolicy) {
+    trackUsageEvent("firewall_apply_requested");
     if (!state.saved || !policy) {
       return;
     }
@@ -417,7 +420,9 @@ export default function FirewallPage() {
         body: JSON.stringify({ revision: state.saved.revision, policy }),
       });
       dispatch({ type: 'load_success', snapshot, applied: true });
+      trackUsageEvent("firewall_apply_succeeded");
     } catch (reason: unknown) {
+      trackUsageEvent("firewall_apply_failed");
       const code = reason instanceof FirewallRequestError ? reason.code : 'unavailable';
       dispatch({ type: 'request_error', error: code });
     }

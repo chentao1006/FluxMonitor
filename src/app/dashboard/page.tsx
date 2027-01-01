@@ -1,5 +1,6 @@
 
 "use client";
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -46,6 +47,7 @@ export default function DashboardOverview() {
     };
 
     const handleAiAnalyze = async () => {
+        trackUsageEvent("system_ai_analyze_requested");
       if (aiAnalyzing) return;
       const statsText = buildSystemHealthPrompt();
       const cacheKey = `overview:${statsText}`;

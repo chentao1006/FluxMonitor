@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -130,6 +131,7 @@ export default function PortsPage() {
   }, [groups]);
 
   const handleAction = async (group: PortProcessGroup, action: 'kill' | 'term') => {
+    trackUsageEvent("port_action_requested");
     if (!window.confirm(t.ports.killConfirm.replace('{name}', group.command).replace('{pid}', group.pid))) return;
 
     try {
@@ -150,6 +152,7 @@ export default function PortsPage() {
   };
 
   const handleAiAnalyze = () => {
+    trackUsageEvent("port_ai_analyze_requested");
     setAnalyzing(true);
     setAiAnalysis('');
     

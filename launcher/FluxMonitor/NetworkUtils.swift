@@ -94,6 +94,7 @@ class NetworkUtils {
 class AptabaseTracker {
     static let shared = AptabaseTracker()
     
+    private let stateLock = NSLock()
     private var appKey: String?
     private var host: String = "https://aptabase.com"
     private var sessionId: String = UUID().uuidString
@@ -102,6 +103,7 @@ class AptabaseTracker {
     
     func setup(appKey: String) {
         if appKey.isEmpty { return }
+        stateLock.lock()
         self.appKey = appKey
         let parts = appKey.components(separatedBy: "-")
         if parts.count >= 2, parts[0] == "A" {
@@ -109,10 +111,12 @@ class AptabaseTracker {
             self.host = region == "sh" ? "https://appstats.ct106.cc" : "https://\(region).aptabase.com"
         }
         self.isReady = true
-        for event in queuedEvents {
+        let pending = queuedEvents
+        queuedEvents.removeAll()
+        stateLock.unlock()
+        for event in pending {
             trackEvent(event.0, props: event.1)
         }
-        queuedEvents.removeAll()
     }
     
     func tryInitializeFromBundle() {
@@ -125,12 +129,18 @@ class AptabaseTracker {
     }
     
     func trackEvent(_ eventName: String, props: [String: Any] = [:]) {
+        stateLock.lock()
         guard isReady, let appKey = appKey else {
+            // Bound only the pending buffer before a usable key arrives.
+            if queuedEvents.count == 256 { queuedEvents.removeFirst() }
             queuedEvents.append((eventName, props))
+            stateLock.unlock()
             return
         }
-        
-        let urlString = "\(host)/api/v0/events"
+        let targetHost = host
+        stateLock.unlock()
+
+        let urlString = "\(targetHost)/api/v0/events"
         guard let url = URL(string: urlString) else { return }
         
         var request = URLRequest(url: url)

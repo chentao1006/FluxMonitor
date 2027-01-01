@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -131,6 +132,7 @@ export default function LaunchAgentDashboard() {
   }, [plists, loading, editingFile, openEditor]);
 
   const handleAction = async (filePath: string, action: string, password?: string) => {
+    trackUsageEvent("launchagent_action_requested");
     setActionLoading(`${filePath}-${action}`);
     try {
       const payload: { filePath: string; action: string; sudoPassword?: string } = { filePath, action };
@@ -181,6 +183,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const handleAddNew = () => {
+    trackUsageEvent("launchagent_add_opened");
     const defaultName = 'com.example.agent.plist';
     setNewName(defaultName);
     setNewContent(`<?xml version="1.0" encoding="UTF-8"?>
@@ -202,6 +205,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const handleGenerateNewAgent = async () => {
+    trackUsageEvent("launchagent_ai_generate_requested");
     if (!newAiDemand.trim() || isGeneratingNew) return;
 
     setIsGeneratingNew(true);
@@ -280,6 +284,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const handleDelete = async (filePath: string, password?: string) => {
+    trackUsageEvent("launchagent_delete_requested");
     if (!password && !window.confirm(t.common.deleteConfirm)) return;
 
     setActionLoading(`${filePath}-delete`);
@@ -323,6 +328,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const saveFile = async (password?: string) => {
+    trackUsageEvent("launchagent_save_requested");
     if (!editingFile) return;
     setSaveStatus(t.common.saving);
     try {
@@ -404,6 +410,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const handleAiModify = async () => {
+    trackUsageEvent("launchagent_ai_modify_requested");
     if (!aiModifyDemand.trim() || isAiModifying) return;
     setIsAiModifying(true);
     setEditorMode('code');
@@ -444,6 +451,7 @@ export default function LaunchAgentDashboard() {
   };
 
   const handleAiExplain = async () => {
+    trackUsageEvent("launchagent_ai_analyze_requested");
     if (!fileContent || isAiAnalyzing) return;
     if (analysisResult) { setAnalysisResult(''); return; }
 

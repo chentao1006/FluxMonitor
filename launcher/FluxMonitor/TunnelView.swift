@@ -99,6 +99,7 @@ class InstaTunnelDownloader: ObservableObject {
     }
     
     func resetInstallation() {
+        AptabaseTracker.shared.trackEvent("tunnel_environment_reset_requested")
         try? FileManager.default.removeItem(atPath: localInstaTunnelPath)
         DispatchQueue.main.async {
             self.status = .idle
@@ -1383,6 +1384,7 @@ class TunnelManager: ObservableObject {
 
         if case .starting = self.status {
             self.status = .running(url: url)
+            AptabaseTracker.shared.trackEvent("tunnel_start_succeeded")
             self.retryCount = 0
             self.consecutiveHealthCheckFailures = 0
             self.isRetrying = false
@@ -1531,7 +1533,7 @@ struct TunnelView: View {
                                     .underline()
                             }
                             
-                            Button(action: { showingQRPopover.toggle() }) {
+                            Button(action: { showingQRPopover.toggle(); if showingQRPopover { AptabaseTracker.shared.trackEvent("public_qr_opened") } }) {
                                 Image(systemName: "qrcode")
                                     .foregroundColor(.secondary)
                             }
@@ -1636,6 +1638,7 @@ struct TunnelView: View {
                         get: { UserDefaults.standard.bool(forKey: "icloudSyncEnabled") },
                         set: { newValue in
                             UserDefaults.standard.set(newValue, forKey: "icloudSyncEnabled")
+                            AptabaseTracker.shared.trackEvent(newValue ? "icloud_sync_enabled" : "icloud_sync_disabled")
                             if newValue {
                                 // Trigger immediate sync
                                 if case .running(let url) = tunnelManager.status {
@@ -1670,6 +1673,7 @@ struct TunnelView: View {
                 Spacer()
                 Button(i18n.t("clear_logs")) {
                     tunnelManager.clearLogs()
+                    AptabaseTracker.shared.trackEvent("tunnel_logs_cleared")
                 }
                 .buttonStyle(.plain)
                 .font(.caption)
@@ -1750,6 +1754,7 @@ struct TunnelView: View {
     }
     
     private func startTunnel() {
+        AptabaseTracker.shared.trackEvent("tunnel_start_requested")
         if !ProcessManager.shared.isRunning {
              self.errorMessage = i18n.t("service_not_running_message")
              self.showingErrorAlert = true

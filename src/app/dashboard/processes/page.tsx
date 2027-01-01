@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -95,12 +96,14 @@ export default function ProcessManager() {
   };
 
   const handleRowClick = (pid: string) => {
+    trackUsageEvent("process_detail_opened");
     setSelectedPid(pid);
     setAiAnalysis(null);
     fetchProcessDetail(pid);
   };
 
   const handleAiAnalyze = async () => {
+    trackUsageEvent("process_ai_analyze_requested");
     if (!processDetail) return;
     setAnalyzing(true);
     setAiAnalysis(null);
@@ -180,6 +183,7 @@ export default function ProcessManager() {
   };
 
   const handleAction = async (pid: string, action: 'kill' | 'term') => {
+    trackUsageEvent("process_action_requested");
     if (!window.confirm(t.processes.killConfirm.replace('{name}', pid).replace('{pid}', pid))) return;
 
     try {

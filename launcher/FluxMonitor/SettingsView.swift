@@ -50,6 +50,7 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .labelsHidden()
                     .onChange(of: autoStartService) { newValue in
+                        AptabaseTracker.shared.trackEvent("service_autostart_modified")
                         if !newValue { autoStartTunnel = false }
                         saveSettings()
                     }
@@ -61,6 +62,7 @@ struct SettingsView: View {
                 Toggle("", isOn: $autoStartTunnel)
                     .toggleStyle(.switch)
                     .labelsHidden()
+                    .onChange(of: autoStartTunnel) { _ in AptabaseTracker.shared.trackEvent("tunnel_autostart_modified") }
                     .disabled(!autoStartService)
                     .opacity(autoStartService ? 1.0 : 0.5)
             }
@@ -71,6 +73,7 @@ struct SettingsView: View {
                 Toggle("", isOn: $silentStart)
                     .toggleStyle(.switch)
                     .labelsHidden()
+                    .onChange(of: silentStart) { _ in AptabaseTracker.shared.trackEvent("silent_start_modified") }
             }
         }
         
@@ -90,6 +93,7 @@ struct SettingsView: View {
     }
     
     private func updateLaunchAtLogin(enabled: Bool) {
+        AptabaseTracker.shared.trackEvent("launch_at_login_modified")
         #if compiler(>=5.7)
         if #available(macOS 13.0, *) {
             do {

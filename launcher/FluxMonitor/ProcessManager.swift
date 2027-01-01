@@ -213,12 +213,14 @@ class ProcessManager: ObservableObject {
         do {
             try newProcess.run()
             isRunning = true
+            AptabaseTracker.shared.trackEvent("service_process_started")
             appendLog("Service started on port \(port)...\n")
             DispatchQueue.main.async {
                 (NSApp.delegate as? AppDelegate)?.updateMenu()
             }
             fetchAptabaseKey(port: port)
         } catch {
+            AptabaseTracker.shared.trackEvent("service_start_failed")
             appendLog("ProcessManager: Failed to run process: \(error.localizedDescription)\n")
             isRunning = false
             self.process = nil

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -136,6 +137,7 @@ export default function DockerDashboard() {
   }, [fetchData]);
 
   const handleAction = async (id: string, action: string) => {
+    trackUsageEvent("docker_action_requested");
     setActionLoading(`${id}-${action}`);
     try {
       const res = await fetch('/api/docker/action', {
@@ -145,11 +147,14 @@ export default function DockerDashboard() {
       });
       const data = await res.json();
       if (data.success) {
+        trackUsageEvent("docker_action_succeeded");
         fetchData();
       } else {
+        trackUsageEvent("docker_action_failed");
         alert(`${t.common.error}: ${data.details || data.error}`);
       }
     } catch {
+      trackUsageEvent("docker_action_failed");
       alert(t.common.networkError);
     } finally {
       setActionLoading(null);
@@ -157,6 +162,7 @@ export default function DockerDashboard() {
   };
 
   const showLogs = async (id: string) => {
+    trackUsageEvent("docker_logs_opened");
     setIsLogsOpen(true);
     setDiagnosisId(id);
     setCurrentLogs('');
@@ -177,6 +183,7 @@ export default function DockerDashboard() {
   };
 
   const analyzeLogs = async (id: string, name: string) => {
+    trackUsageEvent("docker_log_ai_analyze_requested");
     if (!currentLogs || isAiAnalyzing) return;
 
     if (diagnosisId === id && analysisResult) {
@@ -286,6 +293,7 @@ export default function DockerDashboard() {
   };
 
   const handleGenerateCmd = async () => {
+    trackUsageEvent("docker_ai_generate_requested");
     if (!aiDemand.trim() || isAiGenerating) return;
 
     setIsAiGenerating(true);
@@ -319,6 +327,7 @@ export default function DockerDashboard() {
   };
 
   const handleExecAiCmd = () => {
+    trackUsageEvent("docker_ai_execute_requested");
     setExecCmd(generatedCmd);
     setIsExecModalOpen(true);
   };

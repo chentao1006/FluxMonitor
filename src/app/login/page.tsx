@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -36,6 +37,7 @@ export default function LoginPage() {
   }, [mounted, t.appTitle, systemInfo?.hostname]);
 
   const handleLogin = async (e: React.FormEvent) => {
+    trackUsageEvent("server_login_requested");
     e.preventDefault();
     setLoading(true);
     setError('');
@@ -52,8 +54,10 @@ export default function LoginPage() {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        trackUsageEvent("server_login_succeeded");
         window.location.href = '/dashboard';
       } else {
+        trackUsageEvent("server_login_failed");
         let errorMsg = t.login.error;
         if (data.error === 'INVALID_CREDENTIALS') {
           errorMsg = t.login.invalidCredentials;
@@ -65,6 +69,7 @@ export default function LoginPage() {
         setError(errorMsg);
       }
     } catch (e: unknown) {
+      trackUsageEvent("server_login_failed");
       setError(t.login.networkError);
     } finally {
       setLoading(false);

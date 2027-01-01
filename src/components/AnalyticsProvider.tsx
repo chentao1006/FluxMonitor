@@ -5,6 +5,80 @@ import { init, trackEvent } from '@aptabase/web';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/lib/LanguageContext';
 
+// Only fixed event names are accepted. Consent is checked at the action, not
+// merely when the page mounted. Never attach action arguments or remote data.
+const usageEvents = [
+  "server_login_succeeded",
+  "server_login_failed",
+  "docker_action_succeeded",
+  "docker_action_failed",
+  "docker_logs_opened",
+  "docker_log_ai_analyze_requested",
+  "firewall_apply_succeeded",
+  "firewall_apply_failed",
+  "firewall_install_requested",
+  "system_ai_analyze_requested",
+
+  "config_add_requested",
+  "config_ai_analyze_requested",
+  "config_ai_modify_requested",
+  "config_remove_requested",
+  "config_save_requested",
+  "docker_action_requested",
+  "docker_ai_execute_requested",
+  "docker_ai_generate_requested",
+  "firewall_apply_requested",
+  "launchagent_action_requested",
+  "launchagent_add_opened",
+  "launchagent_ai_analyze_requested",
+  "launchagent_ai_generate_requested",
+  "launchagent_ai_modify_requested",
+  "launchagent_delete_requested",
+  "launchagent_save_requested",
+  "log_action_requested",
+  "log_add_requested",
+  "log_ai_analyze_requested",
+  "log_remove_requested",
+  "nginx_config_ai_analyze_requested",
+  "nginx_config_ai_modify_requested",
+  "nginx_log_ai_analyze_requested",
+  "nginx_service_action_requested",
+  "nginx_site_add_opened",
+  "nginx_site_delete_requested",
+  "nginx_site_edit_opened",
+  "nginx_site_save_requested",
+  "nginx_site_toggle_requested",
+  "port_action_requested",
+  "port_ai_analyze_requested",
+  "process_action_requested",
+  "process_ai_analyze_requested",
+  "process_detail_opened",
+  "quick_commands_modified",
+  "server_login_requested",
+  "service_restart_requested",
+  "settings_save_requested",
+  "terminal_execute_requested",
+] as const;
+type UsageEvent = typeof usageEvents[number];
+const usageEventSet = new Set<string>(usageEvents);
+let analyticsReady = false;
+export function trackUsageEvent(event: UsageEvent) {
+  if (!analyticsReady || !usageEventSet.has(event)) return;
+  try {
+    if (localStorage.getItem('analytics_enabled') === 'true') {
+      void trackEvent(event).catch(() => {});
+    }
+  } catch {
+    // Telemetry must not interrupt management actions.
+  }
+}
+
+const pagePaths = new Set([
+  '/', '/login', '/dashboard', '/dashboard/settings', '/dashboard/docker',
+  '/dashboard/launchagent', '/dashboard/processes', '/dashboard/firewall',
+  '/dashboard/logs', '/dashboard/nginx', '/dashboard/configs', '/dashboard/ports',
+]);
+
 interface AnalyticsContextType {
   enabled: boolean | null;
   setEnabled: (val: boolean) => void;
@@ -49,6 +123,7 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    analyticsReady = false;
     if (enabled && aptabaseKey) {
       // Force isDebug to false so events from localhost or dev aren't hidden
       init(aptabaseKey, {
@@ -56,17 +131,20 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
         isDebug: false,
         ...(aptabaseKey.startsWith("A-SH-") ? { host: "https://appstats.ct106.cc" } : {}),
       });
-      trackEvent('app_started');
+      analyticsReady = true;
+      void trackEvent('app_started').catch(() => {});
     }
+    return () => { analyticsReady = false; };
   }, [enabled, aptabaseKey, appVersion]);
 
   useEffect(() => {
-    if (enabled && aptabaseKey && pathname) {
-      trackEvent('page_view', { path: pathname });
+    if (analyticsReady && enabled && aptabaseKey && pathname && pagePaths.has(pathname)) {
+      void trackEvent('page_view', { path: pathname }).catch(() => {});
     }
   }, [enabled, aptabaseKey, pathname]);
 
   const setEnabled = (val: boolean) => {
+    if (!val) analyticsReady = false;
     setEnabledState(val);
     localStorage.setItem('analytics_enabled', val ? 'true' : 'false');
     setShowPrompt(false);

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackUsageEvent } from "@/components/AnalyticsProvider";
 import Link from 'next/link';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -145,6 +146,7 @@ export default function NginxDashboard() {
   }, [editingSite]);
 
   const handleAction = async (action: string, password?: string) => {
+    trackUsageEvent("nginx_service_action_requested");
     if (!password) setActionLoading(action);
     if (action === 'test') setTestResult('');
 
@@ -210,6 +212,7 @@ export default function NginxDashboard() {
   };
 
   const handleAnalyzeLogs = async () => {
+    trackUsageEvent("nginx_log_ai_analyze_requested");
     if (!nginxLogs || isLogAnalyzing) return;
 
     const cacheKey = `logAnalysis:${logType}:${nginxLogs.slice(-2000)}`;
@@ -291,6 +294,7 @@ export default function NginxDashboard() {
   };
 
   const handleAiAnalyze = async () => {
+    trackUsageEvent("nginx_config_ai_analyze_requested");
     if (!siteContent || isAiAnalyzing || siteLoading) return;
 
     if (analysisResult) {
@@ -339,6 +343,7 @@ export default function NginxDashboard() {
   };
 
   const handleAiEdit = async () => {
+    trackUsageEvent("nginx_config_ai_modify_requested");
     if (!aiDemand.trim() || isAiEditing || siteLoading) return;
 
     setIsAiEditing(true);
@@ -400,6 +405,7 @@ export default function NginxDashboard() {
   };
 
   const handleEditSite = async (filename: string) => {
+    trackUsageEvent("nginx_site_edit_opened");
     setEditingSite(filename);
     setSiteContent(t.common.loading);
     setSaveStatus('');
@@ -421,6 +427,7 @@ export default function NginxDashboard() {
   };
 
   const handleSaveSite = async (password?: string) => {
+    trackUsageEvent("nginx_site_save_requested");
     if (!editingSite) return;
     setSaveStatus(t.common.saving);
     try {
@@ -465,6 +472,7 @@ export default function NginxDashboard() {
   };
 
   const handleToggleStatus = async (filename: string, currentStatus: 'enabled' | 'disabled', password?: string) => {
+    trackUsageEvent("nginx_site_toggle_requested");
     const action = currentStatus === 'enabled' ? 'disable' : 'enable';
     setSiteLoading(true);
     try {
@@ -506,6 +514,7 @@ export default function NginxDashboard() {
   };
 
   const handleDeleteSite = async (filename: string, password?: string) => {
+    trackUsageEvent("nginx_site_delete_requested");
     if (!password && !window.confirm(t.common.deleteConfirm)) return;
     setSiteLoading(true);
     try {
@@ -548,6 +557,7 @@ export default function NginxDashboard() {
   };
 
   const handleAddSite = () => {
+    trackUsageEvent("nginx_site_add_opened");
     let filename = prompt(t.nginx.newSitePrompt, 'new-site.conf');
     if (!filename) return;
     if (!filename.endsWith('.conf')) filename += '.conf';

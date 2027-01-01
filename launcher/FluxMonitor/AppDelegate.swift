@@ -314,14 +314,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc func toggleService() {
         if ProcessManager.shared.isRunning {
+            AptabaseTracker.shared.trackEvent("service_stop_requested")
             ProcessManager.shared.stop()
         } else {
+            AptabaseTracker.shared.trackEvent("service_start_requested")
             ProcessManager.shared.start()
         }
         updateMenu()
     }
 
     @objc func openDashboard() {
+        AptabaseTracker.shared.trackEvent("dashboard_opened")
         let port = UserDefaults.standard.integer(forKey: "port") != 0 ? UserDefaults.standard.integer(forKey: "port") : 4210
         if let url = URL(string: "http://localhost:\(port)") {
             NSWorkspace.shared.open(url)
@@ -329,6 +332,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc func openAppStore() {
+        AptabaseTracker.shared.trackEvent("remote_guide_opened")
         showSettings()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             NotificationCenter.default.post(name: NSNotification.Name("ShowAppGuide"), object: nil)
@@ -336,6 +340,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc func showSettings() {
+        AptabaseTracker.shared.trackEvent("launcher_settings_opened")
         if settingsWindow == nil {
             let contentView = MainView()
             settingsWindow = NSWindow(
