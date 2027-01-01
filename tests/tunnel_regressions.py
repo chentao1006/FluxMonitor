@@ -36,6 +36,13 @@ let regressionDefaults = UserDefaults(suiteName: suiteName)!
 class I18N { static let shared = I18N(); func t(_ key: String) -> String { key } }
 class ConfigManager { static let shared = ConfigManager(); func loadConfig() -> (String?, String?, String?) { (nil, nil, nil) } }
 class ProcessManager { static let shared = ProcessManager(); var isRunning = true }
+// Analytics is isolated from the network during manager regression tests.
+class AptabaseTracker {
+    static let shared = AptabaseTracker()
+    func trackEvent(_ eventName: String) {
+        precondition(eventName.range(of: "^[a-z][a-z0-9_]*$", options: .regularExpression) != nil, "Analytics identifiers must use English snake_case")
+    }
+}
 class MQTTRemoteSync { static let shared = MQTTRemoteSync(); func disconnect() {}; func publishURL(_ url: String) {} }
 class ICloudAPIKeySync { static let apiKeyDefaultsKey = "instaTunnelApiKey" }
 class InstaTunnelDownloader {
