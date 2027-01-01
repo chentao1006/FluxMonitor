@@ -24,7 +24,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         AppDelegate.shared = self
         
         AptabaseTracker.shared.tryInitializeFromBundle()
-        AptabaseTracker.shared.trackEvent("启动")
+        AptabaseTracker.shared.trackEvent("launcher_started")
         scheduleNextDailyAnalyticsEvent()
         
         // Handle SIGTERM/SIGINT for clean cleanup when killed from terminal/scripts

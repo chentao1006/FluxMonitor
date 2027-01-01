@@ -51,7 +51,7 @@ struct AboutView: View {
                 }
                 
                 Button(action: {
-                    AptabaseTracker.shared.trackEvent("检查更新")
+                    AptabaseTracker.shared.trackEvent("update_check_requested")
                     AppDelegate.shared?.updaterController?.checkForUpdates(nil)
                 }) {
                     Label(i18n.t("check_updates"), systemImage: "arrow.clockwise")

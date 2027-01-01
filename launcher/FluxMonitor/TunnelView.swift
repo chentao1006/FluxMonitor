@@ -231,7 +231,7 @@ class InstaTunnelDownloader: ObservableObject {
             appendLog("Binary architecture verified and installation completed: \(destinationURL.path)\n")
             DispatchQueue.main.async {
                 self.status = .completed
-                AptabaseTracker.shared.trackEvent("公网更新")
+                AptabaseTracker.shared.trackEvent("tunnel_binary_updated")
                 self.completion?(true)
                 self.completion = nil
             }

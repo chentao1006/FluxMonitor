@@ -239,7 +239,7 @@ class ProcessManager: ObservableObject {
                     return
                 }
                 AptabaseTracker.shared.setup(appKey: key)
-                AptabaseTracker.shared.trackEvent("本地服务启动")
+                AptabaseTracker.shared.trackEvent("local_service_ready")
             }
             task.resume()
         }
