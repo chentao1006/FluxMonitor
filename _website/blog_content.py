@@ -60,3 +60,29 @@ for locale, data in POST.items():
 
 # Add each future fully localized post to this list; newest first is generated automatically.
 ARTICLES = [(SLUG, DATE, POST)]
+
+# Search/share copy is independent of the visible lead and long listing preview.
+BLOG_SEO = {
+    'en': 'Learn how to monitor a Mac mini, check CPU, memory, processes and ports, and troubleshoot Docker and local services with Flux Monitor and Flux Remote.',
+    'zh': '浮光面板博客：了解 Mac 和 Mac mini 监控、CPU 与内存排查、进程和端口管理、Docker 服务及浮光远控的实用方法。',
+    'zh-hant': '浮光面板部落格：了解 Mac 與 Mac mini 監控、CPU 與記憶體排查、程序和連接埠管理、Docker 服務及浮光遠控的實用方法。',
+    'ja': 'Flux Monitor と Flux Remote の実践記事。Mac mini の監視、CPU・メモリ、プロセス、ポート、Docker サービスのトラブル対処。',
+    'ko': 'Flux Monitor와 Flux Remote로 Mac mini를 모니터링하고 CPU, 메모리, 프로세스, 포트, Docker 서비스 문제를 점검하는 실용적인 방법.',
+    'de': 'Mac mini überwachen, CPU, Speicher, Prozesse und Ports prüfen und Docker-Dienste mit Flux Monitor und Flux Remote gezielt untersuchen.',
+    'es': 'Aprende a supervisar un Mac mini, revisar CPU, memoria, procesos y puertos y resolver problemas de Docker con Flux Monitor y Flux Remote.',
+    'fr': 'Apprenez à surveiller un Mac mini, examiner le processeur, la mémoire, les processus et les ports, et dépanner Docker avec Flux Monitor et Flux Remote.',
+    'it': 'Impara a monitorare un Mac mini, controllare CPU, memoria, processi e porte e risolvere problemi di Docker con Flux Monitor e Flux Remote.',
+}
+ARTICLE_SEO = {
+    SLUG: {
+        'en': 'Mac mini slow? Before restarting, use Flux Monitor to inspect CPU, memory, disk, network, processes, listening ports and Docker logs without changing settings.',
+        'zh': 'Mac mini 变慢或服务无法响应？重启前，用浮光面板查看 CPU、内存、磁盘、网络、进程、监听端口和 Docker 日志，先定位问题，不急于修改设置。',
+        'zh-hant': 'Mac mini 變慢或服務無法回應？重新啟動前，用浮光面板查看 CPU、記憶體、磁碟、網路、程序、監聽連接埠與 Docker 日誌，先定位問題。',
+        'ja': 'Mac mini が遅いときは再起動の前に Flux Monitor で CPU、メモリ、ディスク、ネットワーク、プロセス、ポート、Docker のログを確認しましょう。',
+        'ko': 'Mac mini가 느려졌을 때 재시동하기 전에 Flux Monitor로 CPU, 메모리, 디스크, 네트워크, 프로세스, 포트 및 Docker 로그를 점검하는 방법.',
+        'de': 'Mac mini langsam? Vor dem Neustart mit Flux Monitor CPU, Speicher, Netzwerk, Prozesse, Ports und Docker-Protokolle prüfen, ohne Einstellungen zu ändern.',
+        'es': '¿Mac mini lento? Antes de reiniciar, revisa CPU, memoria, disco, red, procesos, puertos y registros de Docker con Flux Monitor sin modificar la configuración.',
+        'fr': 'Mac mini lent ? Avant de redémarrer, contrôlez CPU, mémoire, disque, réseau, processus, ports et journaux Docker avec Flux Monitor sans modifier les réglages.',
+        'it': 'Mac mini lento? Prima di riavviare, esamina CPU, memoria, disco, rete, processi, porte e log Docker con Flux Monitor senza modificare la configurazione.',
+    }
+}

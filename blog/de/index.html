@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Der Flux Monitor Blog | Flux Monitor</title>
+<title>Flux Monitor | Blog</title>
 <link rel="canonical" href="https://flux.ct106.com/blog/de/">
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/">
@@ -14,11 +14,11 @@
 <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/blog/fr/">
 <link rel="alternate" hreflang="it" href="https://flux.ct106.com/blog/it/">
 <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/">
-<meta name="description" content="Praktische Beiträge zum Betrieb eines Macs, zu Systemressourcen und zur Fehlersuche bei Diensten.">
+<meta name="description" content="Mac mini überwachen, CPU, Speicher, Prozesse und Ports prüfen und Docker-Dienste mit Flux Monitor und Flux Remote gezielt untersuchen.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flux Monitor">
-<meta property="og:title" content="Der Flux Monitor Blog">
-<meta property="og:description" content="Praktische Beiträge zum Betrieb eines Macs, zu Systemressourcen und zur Fehlersuche bei Diensten.">
+<meta property="og:title" content="Flux Monitor | Blog">
+<meta property="og:description" content="Mac mini überwachen, CPU, Speicher, Prozesse und Ports prüfen und Docker-Dienste mit Flux Monitor und Flux Remote gezielt untersuchen.">
 <meta property="og:url" content="https://flux.ct106.com/blog/de/">
 <meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
@@ -26,17 +26,27 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Flux Monitor App-Symbol">
+<meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Der Flux Monitor Blog">
-<meta name="twitter:description" content="Praktische Beiträge zum Betrieb eines Macs, zu Systemressourcen und zur Fehlersuche bei Diensten.">
+<meta name="twitter:title" content="Flux Monitor | Blog">
+<meta name="twitter:description" content="Mac mini überwachen, CPU, Speicher, Prozesse und Ports prüfen und Docker-Dienste mit Flux Monitor und Flux Remote gezielt untersuchen.">
 <meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta name="twitter:image:alt" content="Flux Monitor App-Symbol">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">
 <link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Der Flux Monitor Blog", "description": "Praktische Beiträge zum Betrieb eines Macs, zu Systemressourcen und zur Fehlersuche bei Diensten.", "url": "https://flux.ct106.com/blog/de/", "inLanguage": "de", "image": "https://flux.ct106.com/public/share-app-icon.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://flux.ct106.com/blog/de/#blog", "name": "Der Flux Monitor Blog", "description": "Mac mini überwachen, CPU, Speicher, Prozesse und Ports prüfen und Docker-Dienste mit Flux Monitor und Flux Remote gezielt untersuchen.", "url": "https://flux.ct106.com/blog/de/", "inLanguage": "de", "image": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}, "publisher": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/de/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "blogPost": [{"@id": "https://flux.ct106.com/blog/de/mac-mini-slow-before-restarting/#article"}]}, {"@type": "BreadcrumbList", "@id": "https://flux.ct106.com/blog/de/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Flux Monitor", "item": "https://flux.ct106.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://flux.ct106.com/blog/de/"}]}]}</script>
 </head>
 <body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/de/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/de/#features">Funktionen</a><a href="/de/#download">Download</a><a href="/guides/de/">Anleitungen</a><a href="/blog/de/" class="guide-current" aria-current="page">Blog</a><details class="guide-language"><summary aria-label="Sprache: Deutsch"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Deutsch</summary><ul><li><a href="/blog/en/" lang="en" hreflang="en">English</a></li><li><a href="/blog/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/blog/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/blog/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/blog/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="/blog/es/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
 <main class="blog-shell blog-list"><h1>Blog</h1><p class="blog-lead">Praktische Beiträge zum Betrieb eines Macs, zu Systemressourcen und zur Fehlersuche bei Diensten.</p><article class="blog-card"><time datetime="2027-01-01">2027-01-01</time><h2><a href="/blog/de/mac-mini-slow-before-restarting/">Mac mini langsam? Das sollten Sie vor einem Neustart prüfen</a></h2><p class="blog-summary">Ein Mac mini, auf dem Webdienste, Container oder andere Hintergrundaufgaben ständig laufen, kann aus ganz unterschiedlichen Gründen langsam werden. Ein Neustart kann das Symptom vorübergehend beseitigen, aber auch wertvolle Hinweise auf die Ursache. Dieser Beitrag beschreibt eine kurze Prüfung, bei der zunächst weder Prozesse beendet noch Einstellungen verändert werden. Beginnen Sie in der Systemübersicht von Flux Monitor und vergleichen Sie Prozessorlast, Arbeitsspeicher, Speicherbelegung sowie Netzwerkverkehr mit dem Normalbetrieb. Prüfen Sie anschließend in den Prozess- und Portübersichten, welcher Dienst tatsächlich betroffen ist. Ein ausgelasteter Prozess oder ein unerwartet belegter Port ist zunächst nur ein Hinweis. Klären Sie vor Eingriffen, wofür der Prozess zuständig ist und welche anderen Dienste von ihm abhängen. Ist Docker installiert, können auch Containerstatus und Protokolle wichtige Hinweise liefern. Notieren Sie Fehler und Zeitpunkt, bevor Sie Änderungen vornehmen. Mit Flux Remote lässt sich ein erreichbarer Mac auch vom Smartphone aus prüfen. So können Sie zwischen einem Ressourcenengpass, einer Verbindungsstörung und einem Dienstproblem unterscheiden und anschließend entscheiden, ob ein Neustart sinnvoll ist.</p></article></main>

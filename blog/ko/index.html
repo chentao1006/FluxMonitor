@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flux Monitor 블로그 | Flux Monitor</title>
+<title>Flux Monitor | 블로그</title>
 <link rel="canonical" href="https://flux.ct106.com/blog/ko/">
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/">
@@ -14,11 +14,11 @@
 <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/blog/fr/">
 <link rel="alternate" hreflang="it" href="https://flux.ct106.com/blog/it/">
 <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/">
-<meta name="description" content="Mac 상시 운영, 시스템 리소스 및 서비스 문제 해결에 대한 실용적인 글.">
+<meta name="description" content="Flux Monitor와 Flux Remote로 Mac mini를 모니터링하고 CPU, 메모리, 프로세스, 포트, Docker 서비스 문제를 점검하는 실용적인 방법.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flux Monitor">
-<meta property="og:title" content="Flux Monitor 블로그">
-<meta property="og:description" content="Mac 상시 운영, 시스템 리소스 및 서비스 문제 해결에 대한 실용적인 글.">
+<meta property="og:title" content="Flux Monitor | 블로그">
+<meta property="og:description" content="Flux Monitor와 Flux Remote로 Mac mini를 모니터링하고 CPU, 메모리, 프로세스, 포트, Docker 서비스 문제를 점검하는 실용적인 방법.">
 <meta property="og:url" content="https://flux.ct106.com/blog/ko/">
 <meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
@@ -26,17 +26,27 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Flux Monitor 앱 아이콘">
+<meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Flux Monitor 블로그">
-<meta name="twitter:description" content="Mac 상시 운영, 시스템 리소스 및 서비스 문제 해결에 대한 실용적인 글.">
+<meta name="twitter:title" content="Flux Monitor | 블로그">
+<meta name="twitter:description" content="Flux Monitor와 Flux Remote로 Mac mini를 모니터링하고 CPU, 메모리, 프로세스, 포트, Docker 서비스 문제를 점검하는 실용적인 방법.">
 <meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta name="twitter:image:alt" content="Flux Monitor 앱 아이콘">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">
 <link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Flux Monitor 블로그", "description": "Mac 상시 운영, 시스템 리소스 및 서비스 문제 해결에 대한 실용적인 글.", "url": "https://flux.ct106.com/blog/ko/", "inLanguage": "ko", "image": "https://flux.ct106.com/public/share-app-icon.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://flux.ct106.com/blog/ko/#blog", "name": "Flux Monitor 블로그", "description": "Flux Monitor와 Flux Remote로 Mac mini를 모니터링하고 CPU, 메모리, 프로세스, 포트, Docker 서비스 문제를 점검하는 실용적인 방법.", "url": "https://flux.ct106.com/blog/ko/", "inLanguage": "ko", "image": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}, "publisher": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/ko/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "blogPost": [{"@id": "https://flux.ct106.com/blog/ko/mac-mini-slow-before-restarting/#article"}]}, {"@type": "BreadcrumbList", "@id": "https://flux.ct106.com/blog/ko/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Flux Monitor", "item": "https://flux.ct106.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://flux.ct106.com/blog/ko/"}]}]}</script>
 </head>
 <body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/ko/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/ko/#features">기능</a><a href="/ko/#download">다운로드</a><a href="/guides/ko/">가이드</a><a href="/blog/ko/" class="guide-current" aria-current="page">블로그</a><details class="guide-language"><summary aria-label="언어: 한국어"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 한국어</summary><ul><li><a href="/blog/en/" lang="en" hreflang="en">English</a></li><li><a href="/blog/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/blog/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/blog/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/blog/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/blog/es/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li></ul></details></nav></div></header>
 <main class="blog-shell blog-list"><h1>블로그</h1><p class="blog-lead">Mac 상시 운영, 시스템 리소스 및 서비스 문제 해결에 대한 실용적인 글.</p><article class="blog-card"><time datetime="2027-01-01">2027-01-01</time><h2><a href="/blog/ko/mac-mini-slow-before-restarting/">Mac mini가 느려졌나요? 재시동 전에 확인할 항목</a></h2><p class="blog-summary">웹 서비스, 컨테이너 또는 다른 백그라운드 작업을 상시 실행하는 Mac mini가 느려지거나 응답하지 않는다고 해서 반드시 컴퓨터 전체에 장애가 발생한 것은 아닙니다. 재시동하면 일시적으로 증상이 사라질 수 있지만 원인을 찾는 데 필요한 단서도 함께 사라질 수 있습니다. 이 글에서는 프로세스를 종료하거나 설정을 변경하지 않고 진행할 수 있는 점검 절차를 소개합니다. 먼저 Flux Monitor의 시스템 개요에서 CPU, 메모리, 디스크 사용량 및 네트워크 트래픽을 평소와 비교하고, 프로세스와 포트 목록에서 실제 영향을 받는 서비스를 찾습니다. 리소스 사용량이 높거나 예상 포트를 다른 프로세스가 사용한다고 해서 바로 종료하지 않습니다. 해당 프로세스의 역할과 다른 서비스의 의존 관계를 먼저 확인해야 합니다. Docker가 설치되어 있다면 컨테이너 상태 및 로그도 확인할 수 있습니다. 변경하기 전에 오류 및 발생 시간을 기록하고, 스마트폰에서 연결 가능한 Mac은 Flux Remote로도 상태를 확인합니다. 리소스 부족과 서비스 문제, 연결 문제를 구분한 후 재시동 여부를 결정하는 것이 목표입니다.</p></article></main>

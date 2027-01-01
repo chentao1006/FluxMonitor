@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 import json, re
 from build import BASE, ROOT, LANGS, Parsed, canonical_path, guides_path, share_icon_alt
-from blog_content import ARTICLES, POST
+from blog_content import ARTICLES, POST, BLOG_SEO, ARTICLE_SEO
 
 def blog_path(loc, slug=''):
     return '/blog/'+('zh-hans' if loc=='zh' else loc)+'/'+(slug+'/' if slug else '')
@@ -65,7 +65,8 @@ def page(loc, entry=None):
     brand='浮光面板' if loc in ('zh','zh-hant') else 'Flux Monitor'
     url=BASE+blog_path(loc,slug)
     title=article_title if article else blog_title
-    desc=lead if article else blog_desc
+    desc=ARTICLE_SEO.get(slug,{}).get(loc,lead) if article else BLOG_SEO[loc]
+    search_title=f"{brand} | {article_title}" if article else f"{brand} | {label}"
     icon=BASE+'/public/share-app-icon.png'
     alt=share_icon_alt(loc)
     tag=LANGS[loc][0]
@@ -73,10 +74,24 @@ def page(loc, entry=None):
         return f'<meta {("property" if k.startswith(("og:","article:")) else "name")}="{escape(k)}" content="{escape(v,quote=True)}">'
     links='\n'.join(f'<link rel="alternate" hreflang="{t}" href="{BASE+blog_path(l,slug)}">' for l,(t,_,_) in LANGS.items())
     links+=f'\n<link rel="alternate" hreflang="x-default" href="{BASE+blog_path("en",slug)}">'
-    metadata={'description':desc,'og:type':'article' if article else 'website','og:site_name':brand,'og:title':title,'og:description':desc,'og:url':url,'og:image':icon,'og:image:secure_url':icon,'og:image:type':'image/png','og:image:width':'512','og:image:height':'512','og:image:alt':alt,'twitter:card':'summary','twitter:title':title,'twitter:description':desc,'twitter:image':icon,'twitter:image:alt':alt}
-    if article: metadata['article:published_time']=date+'T00:00:00+08:00'
-    structured={'@context':'https://schema.org','@type':'BlogPosting' if article else 'Blog','name':title,'description':desc,'url':url,'inLanguage':tag,'image':icon}
-    if article: structured.update(headline=title,datePublished=date,mainEntityOfPage=url,author={'@type':'Organization','name':brand,'url':BASE+'/'})
+    og_locales={'en':'en_US','zh':'zh_CN','zh-hant':'zh_TW','de':'de_DE','es':'es_ES','fr':'fr_FR','it':'it_IT','ja':'ja_JP','ko':'ko_KR'}
+    metadata={'description':desc,'og:type':'article' if article else 'website','og:site_name':brand,'og:title':search_title,'og:description':desc,'og:url':url,'og:image':icon,'og:image:secure_url':icon,'og:image:type':'image/png','og:image:width':'512','og:image:height':'512','og:image:alt':alt,'og:locale':og_locales[loc],'twitter:card':'summary','twitter:title':search_title,'twitter:description':desc,'twitter:image':icon,'twitter:image:alt':alt}
+    if article: metadata['article:published_time']=date
+    # The articles are published under the visible product brand, not an invented individual byline.
+    publisher={'@type':'Organization','name':brand,'url':BASE+canonical_path(loc),'logo':{'@type':'ImageObject','url':icon,'width':512,'height':512}}
+    blog_url=BASE+blog_path(loc)
+    page_id=url+('#article' if article else '#blog')
+    blog_id=blog_url+'#blog'
+    main={'@type':'BlogPosting' if article else 'Blog','@id':page_id,'name':title,'description':desc,'url':url,'inLanguage':tag,'image':{'@type':'ImageObject','url':icon,'width':512,'height':512},'publisher':publisher}
+    if article:
+        main.update(headline=article_title,datePublished=date,mainEntityOfPage={'@type':'WebPage','@id':url},author=publisher,isPartOf={'@type':'Blog','@id':blog_id,'url':blog_url,'name':blog_title})
+    else:
+        main['blogPost']=[{'@id':BASE+blog_path(loc,item_slug)+'#article'} for item_slug,_,_ in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True)]
+    trail=[(brand,BASE+canonical_path(loc)),(label,blog_url)]
+    if article: trail.append((article_title,url))
+    breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumbs','itemListElement':[{'@type':'ListItem','position':n,'name':text,'item':href} for n,(text,href) in enumerate(trail,1)]}
+    structured={'@context':'https://schema.org','@graph':[main,breadcrumb]}
+    locale_meta='\n'.join(meta('og:locale:alternate',value) for key,value in og_locales.items() if key!=loc)
     if article:
         body=f'<div class="blog-overline"><a href="{blog_path(loc)}">{escape(all_articles)}</a><time datetime="{date}">{date}</time></div><h1>{escape(article_title)}</h1><p class="blog-lead">{escape(lead)}</p><article class="blog-article">'
         for heading, paragraph in sections:
@@ -94,10 +109,12 @@ def page(loc, entry=None):
 <html lang="{tag}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | {brand}</title>
+<title>{escape(search_title)}</title>
 <link rel="canonical" href="{url}">
 {links}
 {chr(10).join(meta(k,v) for k,v in metadata.items())}
+{locale_meta}
+<link rel="image_src" href="{icon}">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">

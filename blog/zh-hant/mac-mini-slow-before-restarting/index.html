@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mac mini 變慢了？重新啟動之前先檢查這幾項 | 浮光面板</title>
+<title>浮光面板 | Mac mini 變慢了？重新啟動之前先檢查這幾項</title>
 <link rel="canonical" href="https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/mac-mini-slow-before-restarting/">
@@ -14,11 +14,11 @@
 <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/blog/fr/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="it" href="https://flux.ct106.com/blog/it/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
-<meta name="description" content="當常駐 Mac 上的服務變慢，重新啟動可能讓有用線索消失。先進行一次唯讀檢查，可以縮小問題範圍。">
+<meta name="description" content="Mac mini 變慢或服務無法回應？重新啟動前，用浮光面板查看 CPU、記憶體、磁碟、網路、程序、監聽連接埠與 Docker 日誌，先定位問題。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="浮光面板">
-<meta property="og:title" content="Mac mini 變慢了？重新啟動之前先檢查這幾項">
-<meta property="og:description" content="當常駐 Mac 上的服務變慢，重新啟動可能讓有用線索消失。先進行一次唯讀檢查，可以縮小問題範圍。">
+<meta property="og:title" content="浮光面板 | Mac mini 變慢了？重新啟動之前先檢查這幾項">
+<meta property="og:description" content="Mac mini 變慢或服務無法回應？重新啟動前，用浮光面板查看 CPU、記憶體、磁碟、網路、程序、監聽連接埠與 Docker 日誌，先定位問題。">
 <meta property="og:url" content="https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/">
 <meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
@@ -26,18 +26,28 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="浮光面板 App 圖示">
+<meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Mac mini 變慢了？重新啟動之前先檢查這幾項">
-<meta name="twitter:description" content="當常駐 Mac 上的服務變慢，重新啟動可能讓有用線索消失。先進行一次唯讀檢查，可以縮小問題範圍。">
+<meta name="twitter:title" content="浮光面板 | Mac mini 變慢了？重新啟動之前先檢查這幾項">
+<meta name="twitter:description" content="Mac mini 變慢或服務無法回應？重新啟動前，用浮光面板查看 CPU、記憶體、磁碟、網路、程序、監聽連接埠與 Docker 日誌，先定位問題。">
 <meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta name="twitter:image:alt" content="浮光面板 App 圖示">
-<meta property="article:published_time" content="2027-01-01T00:00:00+08:00">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">
 <link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "name": "Mac mini 變慢了？重新啟動之前先檢查這幾項", "description": "當常駐 Mac 上的服務變慢，重新啟動可能讓有用線索消失。先進行一次唯讀檢查，可以縮小問題範圍。", "url": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/", "inLanguage": "zh-Hant", "image": "https://flux.ct106.com/public/share-app-icon.png", "headline": "Mac mini 變慢了？重新啟動之前先檢查這幾項", "datePublished": "2027-01-01", "mainEntityOfPage": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/", "author": {"@type": "Organization", "name": "浮光面板", "url": "https://flux.ct106.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/#article", "name": "Mac mini 變慢了？重新啟動之前先檢查這幾項", "description": "Mac mini 變慢或服務無法回應？重新啟動前，用浮光面板查看 CPU、記憶體、磁碟、網路、程序、監聽連接埠與 Docker 日誌，先定位問題。", "url": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/", "inLanguage": "zh-Hant", "image": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}, "publisher": {"@type": "Organization", "name": "浮光面板", "url": "https://flux.ct106.com/zh-hant/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "headline": "Mac mini 變慢了？重新啟動之前先檢查這幾項", "datePublished": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/"}, "author": {"@type": "Organization", "name": "浮光面板", "url": "https://flux.ct106.com/zh-hant/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "Blog", "@id": "https://flux.ct106.com/blog/zh-hant/#blog", "url": "https://flux.ct106.com/blog/zh-hant/", "name": "浮光面板部落格"}}, {"@type": "BreadcrumbList", "@id": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "浮光面板", "item": "https://flux.ct106.com/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://flux.ct106.com/blog/zh-hant/"}, {"@type": "ListItem", "position": 3, "name": "Mac mini 變慢了？重新啟動之前先檢查這幾項", "item": "https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/"}]}]}</script>
 </head>
 <body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/zh-hant/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>浮光面板</span></a><nav class="guide-links"><a href="/zh-hant/#features">功能</a><a href="/zh-hant/#download">下載</a><a href="/guides/zh-hant/">使用指南</a><a href="/blog/zh-hant/" class="guide-current" aria-current="page">部落格</a><details class="guide-language"><summary aria-label="語言: 繁體中文"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 繁體中文</summary><ul><li><a href="/blog/en/mac-mini-slow-before-restarting/" lang="en" hreflang="en">English</a></li><li><a href="/blog/zh-hans/mac-mini-slow-before-restarting/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/blog/zh-hant/mac-mini-slow-before-restarting/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li><li><a href="/blog/ja/mac-mini-slow-before-restarting/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/blog/de/mac-mini-slow-before-restarting/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/blog/es/mac-mini-slow-before-restarting/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/mac-mini-slow-before-restarting/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/mac-mini-slow-before-restarting/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/mac-mini-slow-before-restarting/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
 <main class="blog-shell blog-detail"><div class="blog-overline"><a href="/blog/zh-hant/">所有文章</a><time datetime="2027-01-01">2027-01-01</time></div><h1>Mac mini 變慢了？重新啟動之前先檢查這幾項</h1><p class="blog-lead">當常駐 Mac 上的服務變慢，重新啟動可能讓有用線索消失。先進行一次唯讀檢查，可以縮小問題範圍。</p><article class="blog-article"><section><h2>先看整體狀態</h2><p>在 Mac 上開啟浮光面板的系統概覽，比較異常時與平時的 CPU、記憶體、磁碟用量及網路流量。單一 CPU 使用率並不能指出負責的服務。如果磁碟空間不足，應先排查這個問題，再考慮重新啟動資料庫或容器。</p></section><section><h2>定位受影響的服務</h2><p>開啟程序管理，檢查資源消耗。如果網頁服務無法啟動或回應異常，進入連接埠管理，確認預期連接埠實際由哪個程序監聽。不要只因為程序忙碌便終止它；應先確認用途及其他服務是否依賴它。</p></section><section><h2>依據日誌決定下一步</h2><p>查看問題發生前後的相關日誌；若服務在 Docker 中執行且已安裝 Docker，可檢查容器狀態與日誌。變更前先記下錯誤與時間。若手機可以連線至 Mac，也可使用浮光遠控查看狀態，但單憑遠端連線失敗並不能判斷 Mac 已離線。重新啟動是下一步的選擇，而不是診斷。</p></section><aside class="blog-next"><a href="/guides/zh-hant/find-process-using-port/">如何找出佔用連接埠的程序 <span aria-hidden="true">→</span></a></aside><section class="blog-download" aria-labelledby="blog-download-heading"><h2 id="blog-download-heading">下載 Mac 版或行動版</h2><p>先在要管理的 Mac 上安裝浮光面板，再用浮光遠控從外部連線。</p><div class="blog-download-grid"><div class="blog-download-card"><h3>浮光面板 macOS 版</h3><p>在 Mac 上啟動本機監控服務，提供網頁控制面板與系統管理模組。</p><div class="blog-download-actions"><a class="blog-download-button" href="https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg"><span>下載 DMG</span></a><a class="blog-download-button" href="https://github.com/chentao1006/homebrew-tap"><span>Homebrew Cask</span></a></div><code class="blog-command">brew install --cask chentao1006/tap/flux-monitor</code></div><div class="blog-download-card"><h3>Flux Remote</h3><p>透過浮光面板連線至你的 Mac，在外也能查看狀態和執行操作。</p><div class="blog-download-actions"><a class="blog-badge" href="https://apps.apple.com/app/flux-remote/id6761290185"><img src="/public/app-store-badge-zh-tw.svg" alt="在 App Store 下載"></a><a class="blog-badge" href="https://play.google.com/store/apps/details?id=com.ct106.flux_remote"><img src="/public/google-play-zh-tw.png" alt="在 Google Play 下載"></a><a class="blog-download-button" href="https://github.com/chentao1006/FluxMonitor#installation--setup"><span>設定指南</span></a></div></div></div></section></article></main>

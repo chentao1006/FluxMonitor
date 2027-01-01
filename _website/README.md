@@ -29,7 +29,7 @@ publication date and complete localized editorial copy (including a separate sub
 released product, link to existing localized guides where appropriate, and
 do not use unreleased features or invented personal experience. The generator
 builds static article pages, language-specific lists (newest first),
-reciprocal alternates and official-icon sharing metadata. Every article ends with the download CTA from the localized homepage, including the original App Store and Google Play badges, DMG, and Homebrew command. Short lead text remains the SEO description, separate from the long listing summary.
+reciprocal alternates, Open Graph/Twitter locale and actual 512px app icon sharing metadata, and Blog/BlogPosting plus BreadcrumbList JSON-LD. Add localized concise SEO copy to ARTICLE_SEO for each new slug; the existing lead is a safe fallback. Dates come from the editorial date, authorship uses the public product brand, and the breadcrumb URLs match the real localized home, blog and article navigation. Every article ends with the download CTA from the localized homepage, including the original App Store and Google Play badges, DMG, and Homebrew command. Short lead text remains the SEO description, separate from the long listing summary.
 
 ```sh
 python3 _website/build_blog.py

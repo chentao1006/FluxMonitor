@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mac mini running slowly? Check these things before restarting | Flux Monitor</title>
+<title>Flux Monitor | Mac mini running slowly? Check these things before restarting</title>
 <link rel="canonical" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/mac-mini-slow-before-restarting/">
@@ -14,11 +14,11 @@
 <link rel="alternate" hreflang="fr" href="https://flux.ct106.com/blog/fr/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="it" href="https://flux.ct106.com/blog/it/mac-mini-slow-before-restarting/">
 <link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
-<meta name="description" content="When a Mac that runs services becomes slow, restarting may erase useful clues. A short, read-only inspection can narrow down the problem.">
+<meta name="description" content="Mac mini slow? Before restarting, use Flux Monitor to inspect CPU, memory, disk, network, processes, listening ports and Docker logs without changing settings.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Flux Monitor">
-<meta property="og:title" content="Mac mini running slowly? Check these things before restarting">
-<meta property="og:description" content="When a Mac that runs services becomes slow, restarting may erase useful clues. A short, read-only inspection can narrow down the problem.">
+<meta property="og:title" content="Flux Monitor | Mac mini running slowly? Check these things before restarting">
+<meta property="og:description" content="Mac mini slow? Before restarting, use Flux Monitor to inspect CPU, memory, disk, network, processes, listening ports and Docker logs without changing settings.">
 <meta property="og:url" content="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
 <meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
@@ -26,18 +26,28 @@
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Flux Monitor app icon">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Mac mini running slowly? Check these things before restarting">
-<meta name="twitter:description" content="When a Mac that runs services becomes slow, restarting may erase useful clues. A short, read-only inspection can narrow down the problem.">
+<meta name="twitter:title" content="Flux Monitor | Mac mini running slowly? Check these things before restarting">
+<meta name="twitter:description" content="Mac mini slow? Before restarting, use Flux Monitor to inspect CPU, memory, disk, network, processes, listening ports and Docker logs without changing settings.">
 <meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
 <meta name="twitter:image:alt" content="Flux Monitor app icon">
-<meta property="article:published_time" content="2027-01-01T00:00:00+08:00">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
 <link rel="icon" href="/public/logo.png">
 <link rel="stylesheet" href="/guides/brand.css">
 <link rel="stylesheet" href="/guides/guide.css">
 <link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "name": "Mac mini running slowly? Check these things before restarting", "description": "When a Mac that runs services becomes slow, restarting may erase useful clues. A short, read-only inspection can narrow down the problem.", "url": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/", "inLanguage": "en", "image": "https://flux.ct106.com/public/share-app-icon.png", "headline": "Mac mini running slowly? Check these things before restarting", "datePublished": "2027-01-01", "mainEntityOfPage": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/", "author": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/#article", "name": "Mac mini running slowly? Check these things before restarting", "description": "Mac mini slow? Before restarting, use Flux Monitor to inspect CPU, memory, disk, network, processes, listening ports and Docker logs without changing settings.", "url": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/", "inLanguage": "en", "image": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}, "publisher": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "headline": "Mac mini running slowly? Check these things before restarting", "datePublished": "2027-01-01", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/"}, "author": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "Blog", "@id": "https://flux.ct106.com/blog/en/#blog", "url": "https://flux.ct106.com/blog/en/", "name": "The Flux Monitor blog"}}, {"@type": "BreadcrumbList", "@id": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Flux Monitor", "item": "https://flux.ct106.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://flux.ct106.com/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "Mac mini running slowly? Check these things before restarting", "item": "https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/"}]}]}</script>
 </head>
 <body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/#features">Features</a><a href="/#download">Download</a><a href="/guides/en/">Guides</a><a href="/blog/en/" class="guide-current" aria-current="page">Blog</a><details class="guide-language"><summary aria-label="Language: English"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> English</summary><ul><li><a href="/blog/en/mac-mini-slow-before-restarting/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/blog/zh-hans/mac-mini-slow-before-restarting/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/blog/zh-hant/mac-mini-slow-before-restarting/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/blog/ja/mac-mini-slow-before-restarting/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/blog/de/mac-mini-slow-before-restarting/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/blog/es/mac-mini-slow-before-restarting/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/mac-mini-slow-before-restarting/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/mac-mini-slow-before-restarting/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/mac-mini-slow-before-restarting/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
 <main class="blog-shell blog-detail"><div class="blog-overline"><a href="/blog/en/">All articles</a><time datetime="2027-01-01">2027-01-01</time></div><h1>Mac mini running slowly? Check these things before restarting</h1><p class="blog-lead">When a Mac that runs services becomes slow, restarting may erase useful clues. A short, read-only inspection can narrow down the problem.</p><article class="blog-article"><section><h2>Start with the whole system</h2><p>Open System Overview in Flux Monitor on the Mac. Compare CPU, memory, disk usage and network traffic while the computer is slow and during a normal period. A busy CPU reading on its own does not tell you which service is responsible. If disk space is low, check that before restarting a database or container.</p></section><section><h2>Find the affected service</h2><p>Open Processes and inspect resource usage. If a web service fails to start or responds incorrectly, open Ports and look for the actual listening process on the expected port. Do not stop an unfamiliar process just because it is busy. Confirm its role and whether another service depends on it first.</p></section><section><h2>Use logs to decide what to do next</h2><p>Review the relevant logs around the time of the problem; for a Docker workload, check the container status and logs if Docker is installed. Save the error and timestamp before making changes. Flux Remote can help you inspect a reachable Mac from your phone, but a connection failure alone does not prove the Mac is down. A restart is a deliberate next step, not a diagnosis.</p></section><aside class="blog-next"><a href="/guides/en/find-process-using-port/">Find the process using a port <span aria-hidden="true">→</span></a></aside><section class="blog-download" aria-labelledby="blog-download-heading"><h2 id="blog-download-heading">Download by role.</h2><p>Install Flux Monitor on the Mac you want to manage. Use Flux Remote to connect and control
