@@ -20,3 +20,24 @@ Each supported language uses Apple’s official App Store badge and Google’s
 corresponding Google Play artwork.
 Google Play PNGs are trimmed only at fully transparent edges to align their
 visible black badge with the App Store badge; no artwork pixels are modified.
+
+## Blog publishing
+
+The blog is a distinct section alongside Guides. Add a new unique slug, ISO
+publication date and complete localized editorial copy to
+`blog_content.py`'s ARTICLES collection. Check each claim against the
+released product, link to existing localized guides where appropriate, and
+do not use unreleased features or invented personal experience. The generator
+builds static article pages, language-specific lists (newest first),
+reciprocal alternates and official-icon sharing metadata.
+
+```sh
+python3 _website/build_blog.py
+python3 _website/build.py
+python3 _website/build_blog.py --check
+python3 _website/build.py --check
+python3 _website/test.py
+python3 _website/test_blog.py
+```
+
+Commit the editorial source, generated pages and sitemap together.

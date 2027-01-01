@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac mini が遅い？再起動する前に確認したいこと | Flux Monitor</title>
+<link rel="canonical" href="https://flux.ct106.com/blog/ja/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/blog/zh-hant/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="ja" href="https://flux.ct106.com/blog/ja/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="ko" href="https://flux.ct106.com/blog/ko/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="de" href="https://flux.ct106.com/blog/de/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="es" href="https://flux.ct106.com/blog/es/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="fr" href="https://flux.ct106.com/blog/fr/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="it" href="https://flux.ct106.com/blog/it/mac-mini-slow-before-restarting/">
+<link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/mac-mini-slow-before-restarting/">
+<meta name="description" content="サービスを運用する Mac が遅くなったとき、再起動すると重要な手がかりが失われることがあります。まずは設定を変更せず状態を確認しましょう。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Flux Monitor">
+<meta property="og:title" content="Mac mini が遅い？再起動する前に確認したいこと">
+<meta property="og:description" content="サービスを運用する Mac が遅くなったとき、再起動すると重要な手がかりが失われることがあります。まずは設定を変更せず状態を確認しましょう。">
+<meta property="og:url" content="https://flux.ct106.com/blog/ja/mac-mini-slow-before-restarting/">
+<meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Flux Monitor のアプリアイコン">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mac mini が遅い？再起動する前に確認したいこと">
+<meta name="twitter:description" content="サービスを運用する Mac が遅くなったとき、再起動すると重要な手がかりが失われることがあります。まずは設定を変更せず状態を確認しましょう。">
+<meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta name="twitter:image:alt" content="Flux Monitor のアプリアイコン">
+<meta property="article:published_time" content="2027-01-01T00:00:00+08:00">
+<link rel="icon" href="/public/logo.png">
+<link rel="stylesheet" href="/guides/brand.css">
+<link rel="stylesheet" href="/guides/guide.css">
+<link rel="stylesheet" href="/blog/site.css">
+<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "name": "Mac mini が遅い？再起動する前に確認したいこと", "description": "サービスを運用する Mac が遅くなったとき、再起動すると重要な手がかりが失われることがあります。まずは設定を変更せず状態を確認しましょう。", "url": "https://flux.ct106.com/blog/ja/mac-mini-slow-before-restarting/", "inLanguage": "ja", "image": "https://flux.ct106.com/public/share-app-icon.png", "headline": "Mac mini が遅い？再起動する前に確認したいこと", "datePublished": "2027-01-01", "mainEntityOfPage": "https://flux.ct106.com/blog/ja/mac-mini-slow-before-restarting/", "author": {"@type": "Organization", "name": "Flux Monitor", "url": "https://flux.ct106.com/"}}</script>
+</head>
+<body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>Flux Monitor</span></a><nav class="guide-links"><a href="/#features">機能</a><a href="/#download">ダウンロード</a><a href="/guides/ja/">ガイド</a><a href="/blog/ja/" class="guide-current" aria-current="page">ブログ</a><details class="guide-language"><summary aria-label="言語: 日本語"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 日本語</summary><ul><li><a href="/blog/en/mac-mini-slow-before-restarting/" lang="en" hreflang="en">English</a></li><li><a href="/blog/zh-hans/mac-mini-slow-before-restarting/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/blog/zh-hant/mac-mini-slow-before-restarting/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/blog/ja/mac-mini-slow-before-restarting/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="/blog/de/mac-mini-slow-before-restarting/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/blog/es/mac-mini-slow-before-restarting/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/mac-mini-slow-before-restarting/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/mac-mini-slow-before-restarting/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/mac-mini-slow-before-restarting/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
+<main class="blog-shell"><div class="blog-overline"><a href="/blog/ja/">すべての記事</a><time datetime="2027-01-01">2027-01-01</time></div><h1>Mac mini が遅い？再起動する前に確認したいこと</h1><p class="blog-lead">サービスを運用する Mac が遅くなったとき、再起動すると重要な手がかりが失われることがあります。まずは設定を変更せず状態を確認しましょう。</p><article class="blog-article"><section><h2>システム全体を見る</h2><p>Mac で Flux Monitor のシステム概要を開き、通常時と問題発生時の CPU、メモリ、ディスク使用量、ネットワーク通信量を比較します。CPU 使用率だけでは原因のサービスはわかりません。空き容量が少ない場合はデータベースやコンテナの再起動前に確認します。</p></section><section><h2>該当するサービスを探す</h2><p>プロセス一覧でリソース使用量を調べます。Web サービスが起動しない場合はポート一覧で、対象のポートで実際に待ち受けているプロセスを確認します。使用率が高いだけで停止せず、役割と依存関係を先に調べてください。</p></section><section><h2>ログから次の対応を決める</h2><p>障害時刻付近のログを確認します。Docker を導入している場合はコンテナの状態とログも調べましょう。変更前にエラーと時刻を記録します。接続可能な Mac であれば Flux Remote からも確認できますが、接続に失敗しただけで Mac の停止を判断することはできません。再起動は診断の結果として選ぶ手段です。</p></section><aside class="blog-next"><a href="/guides/ja/find-process-using-port/">ポートを使用しているプロセスを調べる <span aria-hidden="true">→</span></a></aside></article></main>
+<footer class="guide-footer"><div class="guide-footer-inner"><a href="/ja/"><img src="/public/logo.png" width="28" height="28" alt="">Flux Monitor</a><a href="/blog/ja/">ブログ</a></div></footer>
+</body>
+</html>

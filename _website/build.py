@@ -205,6 +205,11 @@ def flux_gallery(s,loc):
 def render(loc,path):
     s,t,d=(flux_page if FLUX else noti_page)(loc)
     if FLUX:
+        from blog_content import POST
+        blog_url='/blog/'+('zh-hans' if loc=='zh' else loc)+'/'
+        anchor=rf'(<a href="{guides_path(loc)}" class="nav-link guides-nav">[^<]*</a>)'
+        s,count=re.subn(anchor,lambda m:m[0]+'\n            <a href="'+blog_url+'" class="nav-link guides-nav">'+escape(POST[loc][0])+'</a>',s,count=1)
+        assert count==1,loc
         s=flux_gallery(s,loc)
         # Official localized artwork. Keep the fallback language explicit.
         badges={
@@ -269,6 +274,13 @@ def sitemap():
             target=f'  <url><loc>{BASE}/</loc></url>\n'
             assert target in txt
             txt=txt.replace(target,target+row,1)
+    if FLUX:
+        from blog_content import ARTICLES
+        for locale in LANGS:
+            for slug in ('',*(a[0]+'/' for a in ARTICLES)):
+                url=BASE+'/blog/'+('zh-hans' if locale=='zh' else locale)+'/'+slug
+                row=f'  <url><loc>{url}</loc></url>'
+                if row not in txt: txt=txt.replace('</urlset>',row+'\n</urlset>')
     return txt
 
 def main():
