@@ -277,7 +277,7 @@ def sitemap():
     if FLUX:
         from blog_content import ARTICLES
         for locale in LANGS:
-            for slug in ('',*(a[0]+'/' for a in ARTICLES)):
+            for slug in ('',*(a[0]+'/' for a in ARTICLES if locale in a[2])):
                 url=BASE+'/blog/'+('zh-hans' if locale=='zh' else locale)+'/'+slug
                 row=f'  <url><loc>{url}</loc></url>'
                 if row not in txt: txt=txt.replace('</urlset>',row+'\n</urlset>')

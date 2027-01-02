@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮光面板 | 浮光远控连不上 Mac？先检查家里的局域网</title>
+<link rel="canonical" href="https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/">
+<link rel="alternate" hreflang="en" href="https://flux.ct106.com/blog/en/flux-remote-connect-on-home-network/">
+<link rel="alternate" hreflang="zh-Hans" href="https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/">
+<link rel="alternate" hreflang="zh-Hant" href="https://flux.ct106.com/blog/zh-hant/flux-remote-connect-on-home-network/">
+<link rel="alternate" hreflang="x-default" href="https://flux.ct106.com/blog/en/flux-remote-connect-on-home-network/">
+<meta name="description" content="浮光远控连不上 Mac？区分本机地址和局域网地址，通过浮光面板安全开启局域网访问，并从手机浏览器验证连接。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="浮光面板">
+<meta property="og:title" content="浮光面板 | 浮光远控连不上 Mac？先检查家里的局域网">
+<meta property="og:description" content="浮光远控连不上 Mac？区分本机地址和局域网地址，通过浮光面板安全开启局域网访问，并从手机浏览器验证连接。">
+<meta property="og:url" content="https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/">
+<meta property="og:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:secure_url" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="浮光面板 应用图标">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="浮光面板 | 浮光远控连不上 Mac？先检查家里的局域网">
+<meta name="twitter:description" content="浮光远控连不上 Mac？区分本机地址和局域网地址，通过浮光面板安全开启局域网访问，并从手机浏览器验证连接。">
+<meta name="twitter:image" content="https://flux.ct106.com/public/share-app-icon.png">
+<meta name="twitter:image:alt" content="浮光面板 应用图标">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<link rel="image_src" href="https://flux.ct106.com/public/share-app-icon.png">
+<link rel="icon" href="/public/logo.png">
+<link rel="stylesheet" href="/guides/brand.css">
+<link rel="stylesheet" href="/guides/guide.css">
+<link rel="stylesheet" href="/blog/site.css?v=20270101-blog-layout2">
+<link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/#article", "name": "浮光远控连不上 Mac？先检查家里的局域网", "description": "浮光远控连不上 Mac？区分本机地址和局域网地址，通过浮光面板安全开启局域网访问，并从手机浏览器验证连接。", "url": "https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/", "inLanguage": "zh-Hans", "image": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}, "publisher": {"@type": "Organization", "name": "浮光面板", "url": "https://flux.ct106.com/zh-hans/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "headline": "浮光远控连不上 Mac？先检查家里的局域网", "datePublished": "2027-01-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/"}, "author": {"@type": "Organization", "name": "浮光面板", "url": "https://flux.ct106.com/zh-hans/", "logo": {"@type": "ImageObject", "url": "https://flux.ct106.com/public/share-app-icon.png", "width": 512, "height": 512}}, "isPartOf": {"@type": "Blog", "@id": "https://flux.ct106.com/blog/zh-hans/#blog", "url": "https://flux.ct106.com/blog/zh-hans/", "name": "浮光面板博客"}}, {"@type": "BreadcrumbList", "@id": "https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "浮光面板", "item": "https://flux.ct106.com/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "博客", "item": "https://flux.ct106.com/blog/zh-hans/"}, {"@type": "ListItem", "position": 3, "name": "浮光远控连不上 Mac？先检查家里的局域网", "item": "https://flux.ct106.com/blog/zh-hans/flux-remote-connect-on-home-network/"}]}]}</script>
+</head>
+<body class="flux-guide"><header class="guide-nav"><div class="guide-nav-inner"><a href="/zh-hans/" class="logo-container guide-brand"><img src="/public/logo.png" width="40" height="40" alt=""><span>浮光面板</span></a><nav class="guide-links"><a href="/zh-hans/#features">功能</a><a href="/zh-hans/#download">下载</a><a href="/guides/zh-hans/">使用指南</a><a href="/blog/zh-hans/" class="guide-current" aria-current="page">博客</a><details class="guide-language"><summary aria-label="语言: 简体中文"><svg class="language-globe" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 简体中文</summary><ul><li><a href="/blog/en/flux-remote-connect-on-home-network/" lang="en" hreflang="en">English</a></li><li><a href="/blog/zh-hans/flux-remote-connect-on-home-network/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li><li><a href="/blog/zh-hant/flux-remote-connect-on-home-network/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li><li><a href="/blog/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/blog/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/blog/es/" lang="es" hreflang="es">Español</a></li><li><a href="/blog/fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="/blog/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/blog/ko/" lang="ko" hreflang="ko">한국어</a></li></ul></details></nav></div></header>
+<main class="blog-shell blog-detail"><div class="blog-overline"><a href="/blog/zh-hans/">全部文章</a><time datetime="2027-01-02">2027-01-02</time></div><h1>浮光远控连不上 Mac？先检查家里的局域网</h1><p class="blog-lead">浮光远控是浮光面板的手机客户端，可以连接 Mac 上的系统与服务监控面板。在从外网访问之前，值得先确认手机能否在可信的家庭局域网内访问 Mac。</p><article class="blog-article"><section><h2>Mac 自己能打开，不代表手机也能打开</h2><p>如果 Mac 上的浮光面板能够正常打开，手机却连不上，先看服务地址。启动器默认仅监听 127.0.0.1，这个地址指向各设备自身的回环接口。在手机上输入它，不会指向 Mac。即便两台设备已经连到同一个 Wi-Fi，这个区别仍然存在。</p></section><section><h2>按需要开启局域网访问</h2><p>在 Mac 启动器的服务界面，先停止正在运行的服务，才可以修改服务配置。设置独立的强密码，开启「允许局域网访问」，然后重新启动服务。启动器的服务地址区域此时会显示本机局域网 IP。这样会监听所有 IPv4 接口，因此应在可信网络内使用，并留意 Mac 防火墙与其他网络访问控制。</p></section><section><h2>先用手机浏览器验证，再配置远控</h2><p>手机连接可信的家庭网络后，在浏览器输入启动器显示的局域网服务地址，包含端口。如果能打开面板，再用这个地址和账号密码配置浮光远控。如果不能打开，就检查 Mac 是否处于唤醒状态、服务是否运行、实际 IP 是否变化，以及网络是否允许设备之间通信。访客 Wi-Fi 可能隔离设备，不要为了排查局域网连接问题而直接对互联网开放端口。</p></section><section><h2>区分局域网与公网访问</h2><p>浮光面板的公网访问功能有独立配置。如果手机在家里已经能够连接，但切换蜂窝数据就失效，那是另一个网络可达性问题：私有局域网 IP 通常不能从外网直接访问。先建立可用的局域网连接，既有明确的排查基准，也能避免过早暴露可以管理系统服务的面板。</p></section><aside class="blog-next"><a href="/guides/zh-hans/find-process-using-port/">如何定位端口占用进程 <span aria-hidden="true">→</span></a></aside><section class="blog-download" aria-labelledby="blog-download-heading"><h2 id="blog-download-heading">按使用端下载。</h2><p>要被管理的 Mac 安装浮光启动器；使用浮光远控进行远程操作。</p><div class="blog-download-grid"><div class="blog-download-card"><h3>浮光启动器 macOS 端</h3><p>运行在你的 Mac 上。负责启动本地监控服务、保持控制面板可用，并提供这台机器的管理模块。</p><div class="blog-download-actions"><a class="blog-download-button" href="https://github.com/chentao1006/FluxMonitor/releases/latest/download/FluxMonitor.dmg"><span>下载 DMG</span></a><a class="blog-download-button" href="https://github.com/chentao1006/homebrew-tap"><span>Homebrew Cask</span></a></div><code class="blog-command">brew install --cask chentao1006/tap/flux-monitor</code></div><div class="blog-download-card"><h3>浮光远控</h3><p>连接浮光启动器后，可以离开电脑查看状态并执行常用操作。</p><div class="blog-download-actions"><a class="blog-badge" href="https://apps.apple.com/app/flux-remote/id6761290185"><img src="/public/app-store-badge-zh-cn.svg" alt="在 App Store 下载"></a><a class="blog-badge" href="https://play.google.com/store/apps/details?id=com.ct106.flux_remote"><img src="/public/google-play-zh-cn.png" alt="在 Google Play 下载"></a><a class="blog-download-button" href="https://github.com/chentao1006/FluxMonitor#installation--setup"><span>查看配置说明</span></a></div></div></div></section></article></main>
+<footer class="guide-footer"><div class="guide-footer-inner"><a href="/zh-hans/"><img src="/public/logo.png" width="28" height="28" alt="">浮光面板</a><a href="/blog/zh-hans/">博客</a></div></footer>
+</body>
+</html>

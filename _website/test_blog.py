@@ -12,7 +12,7 @@ icon=BASE+'/public/share-app-icon.png'
 raw_icon=(ROOT/'public/share-app-icon.png').read_bytes()
 assert raw_icon[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',raw_icon[16:24])==(512,512)
 locale_values={'en':'en_US','zh':'zh_CN','zh-hant':'zh_TW','de':'de_DE','es':'es_ES','fr':'fr_FR','it':'it_IT','ja':'ja_JP','ko':'ko_KR'}
-assert {v for v in urls if '/blog/' in v}=={BASE+blog_path(l,slug) for l in LANGS for slug in ('',*(a[0] for a in ARTICLES))}
+assert {v for v in urls if '/blog/' in v}=={BASE+blog_path(l,slug) for l in LANGS for slug in ('',*(a[0] for a in ARTICLES if l in a[2]))}
 def audit_seo(loc,slug,s):
     tags=Parsed(s).tags
     tag=LANGS[loc][0]
@@ -29,7 +29,7 @@ def audit_seo(loc,slug,s):
         assert meta(key)==[value],(loc,slug,key,meta(key))
     assert desc and desc!=row[8] and len(desc)<220
     assert meta('og:image:alt')==meta('twitter:image:alt') and meta('og:image:alt')[0]
-    assert set(meta('og:locale:alternate'))==set(locale_values.values())-{locale_values[loc]}
+    assert set(meta('og:locale:alternate'))=={locale_values[l] for l in (article[2] if article else LANGS) if l!=loc}
     assert [a['href'] for t,a,*_ in tags if a.get('rel')=='image_src']==[icon]
     assert not any('noindex' in v.lower() for v in meta('robots'))
     graph=[json.loads(s[y:z]) for t,a,x,y,z,w in tags if t=='script' and a.get('type')=='application/ld+json'][0]
@@ -47,7 +47,7 @@ def audit_seo(loc,slug,s):
         assert meta('article:published_time')==[article[1]]
         assert any(a.get('datetime')==article[1] for t,a,*_ in tags if t=='time')
     else:
-        assert main['blogPost']==[{'@id':BASE+blog_path(loc,item_slug)+'#article'} for item_slug,_,_ in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True)]
+        assert main['blogPost']==[{'@id':BASE+blog_path(loc,item_slug)+'#article'} for item_slug,_,copy in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True) if loc in copy]
     assert [(item['name'],item['item']) for item in crumb['itemListElement']]==expected
     assert [item['position'] for item in crumb['itemListElement']]==list(range(1,len(expected)+1))
 
@@ -55,7 +55,7 @@ for loc,(tag,_,home) in LANGS.items():
     assert f'href="{blog_path(loc)}"' in (ROOT/home.lstrip('/')/'index.html').read_text()
     for p in (ROOT/guides_path(loc).lstrip('/')).rglob('index.html'):
         assert f'href="{blog_path(loc)}"' in p.read_text(),p
-    for slug in ('',*(a[0] for a in ARTICLES)):
+    for slug in ('',*(a[0] for a in ARTICLES if loc in a[2])):
         path=blog_path(loc,slug)
         s=(ROOT/path.lstrip('/')/'index.html').read_text()
         tags=Parsed(s).tags
@@ -63,7 +63,7 @@ for loc,(tag,_,home) in LANGS.items():
         assert [a.get('lang') for t,a,*_ in tags if t=='html']==[tag]
         assert [a['href'] for t,a,*_ in tags if a.get('rel')=='canonical']==[BASE+path]
         assert BASE+path in urls
-        assert {a['hreflang']:a['href'] for t,a,*_ in tags if a.get('rel')=='alternate'}=={v[0]:BASE+blog_path(l,slug) for l,v in LANGS.items()}|{'x-default':BASE+blog_path('en',slug)}
+        assert {a['hreflang']:a['href'] for t,a,*_ in tags if a.get('rel')=='alternate'}=={v[0]:BASE+blog_path(l,slug) for l,v in LANGS.items() if not slug or l in next(a[2] for a in ARTICLES if a[0]==slug)}|{'x-default':BASE+blog_path('en',slug)}
         assert [a['content'] for t,a,*_ in tags if a.get('property')=='og:image']==[BASE+'/public/share-app-icon.png']
         for t,a,*_ in tags:
             for k in ('href','src'):
@@ -93,5 +93,6 @@ for loc,(tag,_,home) in LANGS.items():
             assert f'<h1>{escape(POST[loc][0])}</h1>' in s
             assert 'class="blog-read"' not in s
             for _,_,copy in ARTICLES:
+                if loc not in copy: continue
                 assert f'<p class="blog-summary">{escape(copy[loc][8])}</p>' in s
 print(f'Blog navigation, article assets, canonical/hreflang and sitemap verified in {len(LANGS)} locales.')

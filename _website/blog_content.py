@@ -86,3 +86,44 @@ ARTICLE_SEO = {
         'it': 'Mac mini lento? Prima di riavviare, esamina CPU, memoria, disco, rete, processi, porte e log Docker con Flux Monitor senza modificare la configurazione.',
     }
 }
+
+# Audited against v1.5.10 (32e2694): ServiceView.swift disables settings while
+# running, displays local IP links only with LAN enabled; ProcessManager.swift
+# binds 127.0.0.1 or 0.0.0.0; i18n.swift supplies the exact launcher labels.
+LAN_SLUG = "flux-remote-connect-on-home-network"
+LAN_DATE = "2027-01-02"
+LAN_POST = {
+'en': [*POST['en'][:3], "Can’t connect to your Mac from Flux Remote? Start with your home network",
+"Flux Remote is the mobile companion to Flux Monitor, a Mac dashboard for system resources and running services. Before trying to connect from outside your home, verify that your phone can reach the dashboard on a trusted local network.",
+[
+("A working dashboard does not always mean a reachable server", "If Flux Monitor opens on the Mac but your phone cannot connect, first check the server address. The default launcher configuration listens only on 127.0.0.1, which refers to the loopback interface of each device. Entering that address on a phone does not reach the Mac. The distinction matters even if both devices are connected to the same Wi-Fi."),
+("Prepare local access deliberately", "In the Mac launcher’s service view, stop the running service before changing Service Configuration. Set a strong, unique password and enable Allow LAN access. Start the service again. The launcher now shows local IP addresses alongside the loopback address. This enables listening on all IPv4 interfaces, so use this option only on a trusted network, and consider the Mac’s firewall and other network access controls."),
+("Test from a phone before changing anything else", "On the phone, while it is connected to the trusted home network, open the Mac’s displayed LAN address including its port in a browser. If that works, use the same server address and credentials in Flux Remote. If it fails, confirm the Mac is awake, the service is running, the network allows communication between devices, and the address has not changed. A guest Wi-Fi network may isolate devices. Do not open ports on the internet just to solve a local connection issue."),
+("Keep local and public access separate", "Flux Monitor’s public access feature is configured separately from LAN access. If the mobile client works at home, but fails over cellular data, that is a different reachability question. A private LAN address is not normally routable from outside the network. Establishing a working local connection gives you a reliable starting point without prematurely exposing a dashboard that can manage system services.")
+], POST['en'][6], POST['en'][7],
+"Flux Remote lets a phone connect to Flux Monitor, the dashboard running on a Mac. If the page opens normally on the Mac but the phone cannot reach it, the first problem to investigate is the difference between a local-only address and an address that other devices can access. The Mac launcher defaults to listening on its own loopback interface, so simply copying its loopback address into the mobile client is not enough. This article explains how to enable local access intentionally using the existing launcher controls, how to choose an appropriate address and check it in the phone’s browser, and how to distinguish a connection failure from a service that has actually stopped. It also outlines sensible precautions: use a trusted network, set strong credentials, check for guest-network isolation and do not open public ports as a shortcut. Testing locally first separates issues involving Wi-Fi and the Mac’s network configuration from the separate question of remote access over cellular data or another internet connection."],
+'zh': [*POST['zh'][:3], "浮光远控连不上 Mac？先检查家里的局域网",
+"浮光远控是浮光面板的手机客户端，可以连接 Mac 上的系统与服务监控面板。在从外网访问之前，值得先确认手机能否在可信的家庭局域网内访问 Mac。",
+[
+("Mac 自己能打开，不代表手机也能打开", "如果 Mac 上的浮光面板能够正常打开，手机却连不上，先看服务地址。启动器默认仅监听 127.0.0.1，这个地址指向各设备自身的回环接口。在手机上输入它，不会指向 Mac。即便两台设备已经连到同一个 Wi-Fi，这个区别仍然存在。"),
+("按需要开启局域网访问", "在 Mac 启动器的服务界面，先停止正在运行的服务，才可以修改服务配置。设置独立的强密码，开启「允许局域网访问」，然后重新启动服务。启动器的服务地址区域此时会显示本机局域网 IP。这样会监听所有 IPv4 接口，因此应在可信网络内使用，并留意 Mac 防火墙与其他网络访问控制。"),
+("先用手机浏览器验证，再配置远控", "手机连接可信的家庭网络后，在浏览器输入启动器显示的局域网服务地址，包含端口。如果能打开面板，再用这个地址和账号密码配置浮光远控。如果不能打开，就检查 Mac 是否处于唤醒状态、服务是否运行、实际 IP 是否变化，以及网络是否允许设备之间通信。访客 Wi-Fi 可能隔离设备，不要为了排查局域网连接问题而直接对互联网开放端口。"),
+("区分局域网与公网访问", "浮光面板的公网访问功能有独立配置。如果手机在家里已经能够连接，但切换蜂窝数据就失效，那是另一个网络可达性问题：私有局域网 IP 通常不能从外网直接访问。先建立可用的局域网连接，既有明确的排查基准，也能避免过早暴露可以管理系统服务的面板。")
+], POST['zh'][6], POST['zh'][7],
+"浮光远控可以让手机连接运行在 Mac 上的浮光面板，但有时候 Mac 本机明明可以打开面板，手机却始终连不上。此时先别急着改端口、重启电脑或开启公网隧道，而应区分本机回环地址和局域网地址。启动器默认只接受本机连接，把这个地址直接填到手机里，并不能访问另一台设备。本文从这个实际情景出发，介绍如何在可信家庭网络中通过浮光面板已有的服务配置开启局域网访问，怎样选择正确的服务地址，以及为什么应该先在手机浏览器中验证连接，再配置远控。文中还解释了访客网络隔离、地址变化、服务运行状态及防火墙等可能影响连接的因素，并提醒在启用网络访问时使用独立的强密码。最后区分家中网络与蜂窝数据的访问条件，从而避免把连接失败等同于服务器故障，也不必为了一个局域网问题盲目向互联网暴露系统管理面板。"],
+'zh-hant': [*POST['zh-hant'][:3], "浮光遠控連不上 Mac？先檢查家裡的區域網路",
+"浮光遠控是浮光面板的行動客戶端，可以連接 Mac 上的系統與服務監控面板。在從外部網路存取之前，先確認手機能否在可信任的家庭區域網路內存取 Mac。",
+[
+("Mac 自己可以開啟，不代表手機也可以", "若 Mac 上的浮光面板可以正常開啟，手機卻無法連線，先檢查服務位址。啟動器預設僅監聽 127.0.0.1，這個位址指向各裝置自身的回送介面。在手機輸入它並不會連到 Mac，即使兩部裝置已連接同一個 Wi-Fi。"),
+("按需要啟用區域網路存取", "在 Mac 啟動器的服務介面，先停止執行中的服務，才可以變更服務設定。設定獨立的高強度密碼，啟用「允許區域網路存取」，再啟動服務。啟動器的服務位址區域會顯示本機區域網路 IP。這會監聽所有 IPv4 介面，請只在可信任的網路使用，並留意 Mac 防火牆與其他網路存取控制。"),
+("先從手機瀏覽器驗證，再設定遠控", "手機連接可信任的家庭網路後，在瀏覽器輸入啟動器顯示的區域網路服務位址及連接埠。若能開啟面板，再用相同位址和帳號密碼設定浮光遠控。若無法開啟，請檢查 Mac 是否已喚醒、服務是否執行、實際 IP 是否改變，以及網路是否允許裝置之間通訊。訪客 Wi-Fi 可能隔離裝置，請勿為了解決區域網路問題而對網際網路開放連接埠。"),
+("區分區域網路與公開網路存取", "浮光面板的公開網路存取功能另有設定。如果手機在家可以連線，改用行動網路後便無法連線，這是另一個網路可達性問題：私人區域網路 IP 通常無法從外部網路直接存取。先建立可用的區域網路連線，可以提供明確的排查基準，避免過早暴露能夠管理系統服務的面板。")
+], POST['zh-hant'][6], POST['zh-hant'][7],
+"浮光遠控可以讓手機連接執行於 Mac 上的浮光面板，但有時 Mac 本機明明可以開啟面板，手機卻始終無法連線。此時不要急著變更連接埠、重新啟動電腦或啟用公開網路通道，而應分辨本機回送位址和區域網路位址。啟動器預設只接受本機連線，把這個位址直接填入手機並不能存取另一部裝置。本文從這個實際情境出發，介紹如何在可信任的家庭網路中，透過浮光面板既有的服務設定開啟區域網路存取、如何選擇正確的服務位址，以及為什麼應先在手機瀏覽器驗證連線，再設定遠控。文中亦說明訪客網路隔離、位址改變、服務執行狀態及防火牆等可能影響連線的因素，提醒啟用網路存取時使用獨立的高強度密碼。最後區分家庭網路和行動網路的存取條件，避免把連線失敗視為伺服器故障，也不必為了解決區域網路問題而對網際網路暴露系統管理面板。"]
+}
+ARTICLES.append((LAN_SLUG, LAN_DATE, LAN_POST))
+ARTICLE_SEO[LAN_SLUG] = {
+'en': 'Flux Remote can’t reach your Mac? Check loopback versus LAN addresses, enable local access securely, and test the connection from your phone.',
+'zh': '浮光远控连不上 Mac？区分本机地址和局域网地址，通过浮光面板安全开启局域网访问，并从手机浏览器验证连接。',
+'zh-hant': '浮光遠控連不上 Mac？分辨本機位址與區域網路位址，透過浮光面板安全啟用區域網路存取，並從手機瀏覽器測試連線。'
+}

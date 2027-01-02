@@ -12,7 +12,7 @@ def blog_path(loc, slug=''):
 def nav_link(loc, cls=''):
     return f'<a href="{blog_path(loc)}"{cls}>{escape(POST[loc][0])}</a>'
 
-def nav(loc, slug):
+def nav(loc, slug, available):
     guide=(ROOT/guides_path(loc).lstrip('/')/'index.html').read_text()
     header=guide.split('<body class="flux-guide">',1)[1].split('</header>',1)[0]+'</header>'
     header=re.sub(r'<a class="guide-current" href="([^"]+)">',r'<a href="\1">',header)
@@ -20,7 +20,7 @@ def nav(loc, slug):
     header=header.replace('<details class="guide-language">',nav_link(loc,' class="guide-current" aria-current="page"')+'<details class="guide-language">')
     # Keep native language picker on corresponding blog page, not guide/home.
     for other, (tag, label, path) in LANGS.items():
-        header=header.replace(f'<li><a href="{guides_path(other)}"',f'<li><a href="{blog_path(other, slug)}"')
+        header=header.replace(f'<li><a href="{guides_path(other)}"',f'<li><a href="{blog_path(other, slug if other in available else "")}"')
     # Preserve the reader's language on product/feature/download links.
     home=canonical_path(loc)
     header=header.replace('href="/"',f'href="{home}"').replace('href="/#features"',f'href="{home}#features"').replace('href="/#download"',f'href="{home}#download"')
@@ -60,6 +60,7 @@ def download_cta(loc):
 
 def page(loc, entry=None):
     article=entry is not None
+    available=set(entry[2]) if article else set(LANGS)
     slug,date,tables=entry if article else ('','',POST)
     label, blog_title, blog_desc, article_title, lead, sections, guide_label, all_articles, long_summary = tables[loc]
     brand='浮光面板' if loc in ('zh','zh-hant') else 'Flux Monitor'
@@ -72,7 +73,7 @@ def page(loc, entry=None):
     tag=LANGS[loc][0]
     def meta(k,v):
         return f'<meta {("property" if k.startswith(("og:","article:")) else "name")}="{escape(k)}" content="{escape(v,quote=True)}">'
-    links='\n'.join(f'<link rel="alternate" hreflang="{t}" href="{BASE+blog_path(l,slug)}">' for l,(t,_,_) in LANGS.items())
+    links='\n'.join(f'<link rel="alternate" hreflang="{t}" href="{BASE+blog_path(l,slug)}">' for l,(t,_,_) in LANGS.items() if l in available)
     links+=f'\n<link rel="alternate" hreflang="x-default" href="{BASE+blog_path("en",slug)}">'
     og_locales={'en':'en_US','zh':'zh_CN','zh-hant':'zh_TW','de':'de_DE','es':'es_ES','fr':'fr_FR','it':'it_IT','ja':'ja_JP','ko':'ko_KR'}
     metadata={'description':desc,'og:type':'article' if article else 'website','og:site_name':brand,'og:title':search_title,'og:description':desc,'og:url':url,'og:image':icon,'og:image:secure_url':icon,'og:image:type':'image/png','og:image:width':'512','og:image:height':'512','og:image:alt':alt,'og:locale':og_locales[loc],'twitter:card':'summary','twitter:title':search_title,'twitter:description':desc,'twitter:image':icon,'twitter:image:alt':alt}
@@ -86,12 +87,12 @@ def page(loc, entry=None):
     if article:
         main.update(headline=article_title,datePublished=date,mainEntityOfPage={'@type':'WebPage','@id':url},author=publisher,isPartOf={'@type':'Blog','@id':blog_id,'url':blog_url,'name':blog_title})
     else:
-        main['blogPost']=[{'@id':BASE+blog_path(loc,item_slug)+'#article'} for item_slug,_,_ in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True)]
+        main['blogPost']=[{'@id':BASE+blog_path(loc,item_slug)+'#article'} for item_slug,_,copy in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True) if loc in copy]
     trail=[(brand,BASE+canonical_path(loc)),(label,blog_url)]
     if article: trail.append((article_title,url))
     breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumbs','itemListElement':[{'@type':'ListItem','position':n,'name':text,'item':href} for n,(text,href) in enumerate(trail,1)]}
     structured={'@context':'https://schema.org','@graph':[main,breadcrumb]}
-    locale_meta='\n'.join(meta('og:locale:alternate',value) for key,value in og_locales.items() if key!=loc)
+    locale_meta='\n'.join(meta('og:locale:alternate',value) for key,value in og_locales.items() if key!=loc and key in available)
     if article:
         body=f'<div class="blog-overline"><a href="{blog_path(loc)}">{escape(all_articles)}</a><time datetime="{date}">{date}</time></div><h1>{escape(article_title)}</h1><p class="blog-lead">{escape(lead)}</p><article class="blog-article">'
         for heading, paragraph in sections:
@@ -100,6 +101,7 @@ def page(loc, entry=None):
     else:
         body=f'<h1>{escape(label)}</h1><p class="blog-lead">{escape(blog_desc)}</p>'
         for item_slug,item_date,copy in sorted(ARTICLES,key=lambda a:(a[1],a[0]),reverse=True):
+            if loc not in copy: continue
             _,_,_,item_title,item_lead,*_,item_summary=copy[loc]
             item_url=blog_path(loc,item_slug)
             body+=f'<article class="blog-card"><time datetime="{item_date}">{item_date}</time><h2><a href="{item_url}">{escape(item_title)}</a></h2><p class="blog-summary">{escape(item_summary)}</p></article>'
@@ -122,7 +124,7 @@ def page(loc, entry=None):
 <link rel="stylesheet" href="/language-menu.css?v=20261231"><script src="/language-menu.js?v=20261231b" defer></script>
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
 </head>
-<body class="flux-guide">{nav(loc,slug)}
+<body class="flux-guide">{nav(loc,slug,available)}
 <main class="blog-shell {"blog-detail" if article else "blog-list"}">{body}</main>
 {footer}
 </body>
@@ -132,7 +134,7 @@ def page(loc, entry=None):
 def files():
     assert len({slug for slug,_,_ in ARTICLES})==len(ARTICLES)
     for slug,date,copy in ARTICLES:
-        assert set(copy)==set(LANGS),(slug,set(copy))
+        assert set(copy)<=set(LANGS) and "en" in copy,(slug,set(copy))
         for loc,row in copy.items():
             summary=row[8]
             if loc in ('zh','zh-hant'): assert len(re.findall(r'[\u3400-\u9fff]',summary))>=200,(slug,loc)
@@ -142,6 +144,7 @@ def files():
     for loc in LANGS:
         yield ROOT/blog_path(loc).lstrip('/')/'index.html',page(loc)
         for entry in ARTICLES:
+            if loc not in entry[2]: continue
             yield ROOT/blog_path(loc,entry[0]).lstrip('/')/'index.html',page(loc,entry)
 
 
@@ -155,6 +158,6 @@ def main():
         else:
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(content)
-    print(f'Blog: {len(LANGS)} localized indices and {len(LANGS)*len(ARTICLES)} localized article pages synchronized.')
+    print(f'Blog: {len(LANGS)} localized indices and {sum(len(a[2]) for a in ARTICLES)} localized article pages synchronized.')
 
 if __name__=='__main__': main()
